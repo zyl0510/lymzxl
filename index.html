@@ -2,694 +2,1790 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0d12">
-<title>瞄准实验室 v1.0.0</title>
+<title>瞄准实验室 v1.1.0</title>
 <style>
 :root{
-  --bg:#0b0d12; --txt:#e7ecf5; --dim:#8894ab;
-  --acc:#00e5a0; --acc2:#3aa0ff;
+  --bg:#0b0d12; --panel:#141821; --txt:#e7ecf5; --dim:#8894ab;
+  --acc:#00e5a0; --acc2:#3aa0ff; --gold:#ffd166;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{
   width:100%;height:100%;overflow:hidden;background:var(--bg);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",Arial,sans-serif;
-  color:var(--txt);-webkit-user-select:none;user-select:none;overscroll-behavior:none;
+  color:var(--txt);-webkit-user-select:none;user-select:none;
+  overscroll-behavior:none;touch-action:none;
+  -webkit-text-size-adjust:100%;
 }
-#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;}
+#app{
+  position:absolute;inset:0;overflow:hidden;background:var(--bg);
+  touch-action:none;
+}
+/* 竖屏时强制旋转 90° 模拟横屏 */
+body.force-land #app{
+  left:100vw;top:0;
+  width:100vh;height:100vw;
+  width:100dvh;height:100dvw;
+  transform-origin:0 0;
+  transform:rotate(90deg);
+}
+#game{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;touch-action:none;
+}
 
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10;}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:10;}
 .topbar{
-  position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:0;right:0;
+  position:absolute;top:max(10px, env(safe-area-inset-top));left:0;right:0;
   display:flex;gap:8px;justify-content:center;padding:0 14px;
 }
 .pill{
   background:rgba(20,24,33,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.08);border-radius:14px;
-  padding:6px 14px;display:flex;flex-direction:column;align-items:center;min-width:78px;
+  padding:5px 13px;display:flex;flex-direction:column;align-items:center;min-width:72px;
 }
-.pill b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1.1;}
+.pill b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1.1;}
 .pill i{font-style:normal;font-size:10px;color:var(--dim);letter-spacing:.6px;}
 
 #btnScope{
-  position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom) + 34px);
-  width:66px;height:66px;border-radius:50%;pointer-events:auto;
+  position:absolute;left:max(18px, env(safe-area-inset-left));
+  bottom:max(28px, env(safe-area-inset-bottom));
+  width:64px;height:64px;border-radius:50%;pointer-events:auto;
   background:rgba(20,24,33,.78);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.12);color:var(--txt);
-  font-size:15px;font-weight:700;
+  font-size:15px;font-weight:700;touch-action:manipulation;
   display:flex;align-items:center;justify-content:center;
 }
 #btnScope:active{transform:scale(.92);}
 
 #btnFire{
-  position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 26px);
-  width:92px;height:92px;border-radius:50%;pointer-events:auto;
+  position:absolute;right:max(20px, env(safe-area-inset-right));
+  bottom:max(22px, env(safe-area-inset-bottom));
+  width:88px;height:88px;border-radius:50%;pointer-events:auto;
   background:radial-gradient(circle at 35% 28%, rgba(255,90,100,.38), rgba(255,60,70,.10));
   border:2px solid rgba(255,90,100,.55);color:#ff6b78;
-  font-size:17px;font-weight:800;letter-spacing:2px;
+  font-size:16px;font-weight:800;letter-spacing:2px;touch-action:manipulation;
   display:flex;align-items:center;justify-content:center;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 #btnFire:active,#btnFire.on{transform:scale(.93);background:rgba(255,90,100,.42);}
 
 #btnGear{
-  position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;
+  position:absolute;top:max(10px, env(safe-area-inset-top));
+  right:max(14px, env(safe-area-inset-right));
   width:40px;height:40px;border-radius:12px;pointer-events:auto;
   background:rgba(20,24,33,.78);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.10);color:var(--dim);
-  font-size:17px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;
 }
 
 .overlay{
-  position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
-  background:rgba(6,8,12,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  padding:24px;transition:opacity .25s;
+  position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,8,12,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:16px;transition:opacity .22s;
 }
 .overlay.hide{opacity:0;pointer-events:none;}
 .card{
-  width:100%;max-width:400px;background:linear-gradient(160deg,#161b26,#0f131b);
-  border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 22px;
-  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  width:100%;max-width:420px;max-height:92%;overflow-y:auto;
+  background:linear-gradient(160deg,#161b26,#0f131b);
+  border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:20px 20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);touch-action:pan-y;
 }
-.card h1{font-size:26px;font-weight:800;letter-spacing:1px;margin-bottom:6px;
+.card h1{font-size:23px;font-weight:800;letter-spacing:1px;margin-bottom:5px;
   background:linear-gradient(90deg,#00e5a0,#3aa0ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.card .sub{font-size:12px;color:var(--dim);margin-bottom:20px;line-height:1.6;}
-.modes{display:flex;gap:8px;margin-bottom:20px;}
+.card .sub{font-size:12px;color:var(--dim);margin-bottom:14px;line-height:1.55;}
+.modes{display:flex;gap:8px;margin-bottom:14px;}
 .modes button{
-  flex:1;padding:11px 0;border-radius:12px;border:1px solid rgba(255,255,255,.09);
+  flex:1;padding:10px 0;border-radius:12px;border:1px solid rgba(255,255,255,.09);
   background:rgba(255,255,255,.03);color:var(--dim);font-size:13px;font-weight:600;
+  touch-action:manipulation;
 }
 .modes button.active{
   background:linear-gradient(135deg,rgba(0,229,160,.18),rgba(58,160,255,.14));
   border-color:rgba(0,229,160,.45);color:var(--acc);
 }
 .primary{
-  width:100%;padding:15px;border-radius:14px;border:none;
+  width:100%;padding:14px;border-radius:14px;border:none;
   background:linear-gradient(135deg,#00e5a0,#00b4d8);color:#04140f;
-  font-size:16px;font-weight:800;letter-spacing:2px;
+  font-size:16px;font-weight:800;letter-spacing:2px;touch-action:manipulation;
   box-shadow:0 8px 26px rgba(0,229,160,.28);
 }
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.primary:active{transform:scale(.98);}
+.ghost{
+  width:100%;padding:11px;border-radius:12px;margin-top:8px;
+  border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);
+  color:#b8c2d4;font-size:13px;font-weight:600;touch-action:manipulation;
+}
+.mini-row{display:flex;gap:8px;margin-bottom:14px;}
+.mini-row .ghost{margin-top:0;flex:1;}
+
+.best-strip{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.28);
+  border-radius:12px;padding:9px 12px;margin-bottom:14px;font-size:12px;
+}
+.best-strip b{color:var(--gold);font-size:15px;}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
 .stat-grid .s{
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
-  border-radius:12px;padding:12px;text-align:center;
+  border-radius:12px;padding:10px;text-align:center;
 }
-.stat-grid .s b{display:block;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums;}
+.stat-grid .s b{display:block;font-size:21px;color:var(--acc);font-variant-numeric:tabular-nums;}
 .stat-grid .s i{font-style:normal;font-size:11px;color:var(--dim);}
 
 .panel{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:86vh;
+  position:absolute;left:0;right:0;bottom:0;z-index:40;max-height:88%;
   background:#10141c;border-top:1px solid rgba(255,255,255,.1);
-  border-radius:22px 22px 0 0;display:flex;flex-direction:column;
-  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  border-radius:20px 20px 0 0;display:flex;flex-direction:column;
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  touch-action:pan-y;
 }
 .panel.open{transform:translateY(0);}
 .ph{display:flex;align-items:center;justify-content:space-between;
-  padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.07);}
-.ph h3{font-size:15px;font-weight:700;}
+  padding:13px 18px 10px;border-bottom:1px solid rgba(255,255,255,.07);flex:0 0 auto;}
+.ph h3{font-size:14px;font-weight:700;}
 .ph button{width:30px;height:30px;border-radius:9px;border:none;
-  background:rgba(255,255,255,.06);color:var(--dim);font-size:14px;}
-.pb{padding:16px 20px calc(env(safe-area-inset-bottom) + 26px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-.grp{margin-bottom:20px;}
-.grp>label{display:block;font-size:12px;color:var(--dim);margin-bottom:9px;font-weight:600;}
-.hint{font-size:10.5px;color:#5c6678;margin-top:7px;line-height:1.55;}
+  background:rgba(255,255,255,.06);color:var(--dim);font-size:14px;touch-action:manipulation;}
+.pb{padding:14px 18px max(24px, env(safe-area-inset-bottom));overflow-y:auto;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;flex:1 1 auto;}
+.grp{margin-bottom:16px;}
+.grp>label{display:block;font-size:12px;color:var(--dim);margin-bottom:8px;font-weight:600;}
+.hint{font-size:10.5px;color:#5c6678;margin-top:6px;line-height:1.5;}
 .seg{display:flex;gap:6px;flex-wrap:wrap;}
 .seg button{
-  flex:1 1 auto;min-width:62px;padding:10px 6px;border-radius:10px;
+  flex:1 1 auto;min-width:58px;padding:9px 6px;border-radius:10px;
   border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);
-  color:var(--dim);font-size:12.5px;font-weight:600;
+  color:var(--dim);font-size:12px;font-weight:600;touch-action:manipulation;
 }
 .seg button.on{
   background:linear-gradient(135deg,rgba(0,229,160,.20),rgba(58,160,255,.12));
   border-color:rgba(0,229,160,.5);color:var(--acc);
 }
-.row{display:flex;align-items:center;gap:10px;margin-bottom:11px;}
-.row .rn{width:62px;font-size:12.5px;color:#b8c2d4;flex:0 0 auto;}
-.row .rv{width:38px;text-align:right;font-size:12.5px;color:var(--acc);flex:0 0 auto;}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#00e5a0,#3aa0ff);}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-7px;}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.row .rn{width:60px;font-size:12px;color:#b8c2d4;flex:0 0 auto;}
+.row .rv{width:36px;text-align:right;font-size:12px;color:var(--acc);flex:0 0 auto;}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:22px;background:transparent;
+  touch-action:pan-x;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;background:linear-gradient(90deg,#00e5a0,#3aa0ff);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:#fff;margin-top:-7px;box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+.rec-best{
+  background:linear-gradient(135deg,rgba(255,209,102,.16),rgba(255,160,60,.06));
+  border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:12px;
+  margin-bottom:12px;
+}
+.rec-best .tag{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:4px;}
+.rec-best .val{font-size:20px;font-weight:800;color:#fff;}
+.rec-best .meta{font-size:11px;color:var(--dim);margin-top:3px;}
+.rec-item{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:10px 12px;margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.rec-item .l{font-size:12px;color:#c8d2e2;}
+.rec-item .l small{display:block;color:var(--dim);font-size:10.5px;margin-top:2px;}
+.rec-item .r{text-align:right;font-size:15px;font-weight:700;color:var(--acc);}
+.rec-item .r small{display:block;color:var(--dim);font-size:10px;font-weight:400;}
+
+.log-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px;}
+.log-item{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#cdd6e5;
+}
+.log-item b{color:var(--acc);}
+.log-ver{font-size:11px;color:var(--dim);margin-bottom:10px;}
+.badge-new{
+  display:inline-block;font-size:10px;font-weight:800;color:#04140f;
+  background:var(--acc);border-radius:6px;padding:1px 6px;margin-left:6px;
+  vertical-align:middle;
+}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
+<div id="app">
+  <canvas id="game"></canvas>
 
-<div id="hud">
-  <div class="topbar">
-    <div class="pill"><b id="uiScore">0</b><i>分数</i></div>
-    <div class="pill"><b id="uiTime">30</b><i>时间</i></div>
-    <div class="pill"><b id="uiAcc">—</b><i>命中率</i></div>
-  </div>
-  <button id="btnScope">1x</button>
-  <button id="btnFire">开火</button>
-  <button id="btnGear">⚙</button>
-</div>
-
-<div id="startScreen" class="overlay">
-  <div class="card">
-    <h1>瞄准实验室</h1>
-    <p class="sub">v1.0.0 · 和平精英灵敏度算法<br>拖动屏幕转动视角，准星始终位于屏幕中心</p>
-    <div class="modes" id="modeSel">
-      <button data-mode="static" class="active">静态靶</button>
-      <button data-mode="flick">甩枪</button>
-      <button data-mode="track">追踪</button>
+  <div id="hud">
+    <div class="topbar">
+      <div class="pill"><b id="uiScore">0</b><i>分数</i></div>
+      <div class="pill"><b id="uiTime">30</b><i>时间</i></div>
+      <div class="pill"><b id="uiAcc">—</b><i>命中率</i></div>
     </div>
-    <button id="btnStart" class="primary">开 始 训 练</button>
+    <button id="btnScope">1x</button>
+    <button id="btnFire">开火</button>
+    <button id="btnGear">⚙</button>
   </div>
-</div>
 
-<div id="endScreen" class="overlay hide">
-  <div class="card">
-    <h1 id="endTitle">训练结束</h1>
-    <p class="sub" id="endSub">—</p>
-    <div class="stat-grid">
-      <div class="s"><b id="esScore">0</b><i>总分</i></div>
-      <div class="s"><b id="esAcc">0%</b><i>命中率</i></div>
-      <div class="s"><b id="esHead">0</b><i>爆头</i></div>
-      <div class="s"><b id="esShots">0</b><i>开火次数</i></div>
-    </div>
-    <button id="btnAgain" class="primary">再 来 一 局</button>
-  </div>
-</div>
+  <!-- 开始界面 -->
+  <div id="startScreen" class="overlay">
+    <div class="card">
+      <h1>瞄准实验室 <span class="badge-new">v1.1</span></h1>
+      <p class="sub">和平精英灵敏度算法 · 强制横屏 · 枪械与音效<br>拖动屏幕转动视角，准星位于屏幕中心</p>
 
-<div id="panel" class="panel">
-  <div class="ph">
-    <h3>设置 · 和平精英灵敏度算法</h3>
-    <button id="pclose">✕</button>
-  </div>
-  <div class="pb">
-    <div class="grp">
-      <label>运行平台</label>
-      <div class="seg" data-key="platform">
-        <button data-v="ios">iOS</button>
-        <button data-v="android">Android</button>
+      <div class="best-strip" id="startBestStrip">
+        <span>生涯最高纪录</span>
+        <b id="startBestVal">暂无</b>
       </div>
-      <p class="hint">iOS：60 / 80 / 120 帧；Android：60 / 80 / 120 / 144 / 165 / 185 帧</p>
-    </div>
-    <div class="grp">
-      <label>帧率档位</label>
-      <div class="seg" data-key="fps" id="segFps"></div>
-      <p class="hint">帧率越高，输入采样越密，视角转动越跟手。</p>
-    </div>
-    <div class="grp">
-      <label>渲染分辨率</label>
-      <div class="seg" data-key="res">
-        <button data-v="native">原生</button>
-        <button data-v="1080p">1080p</button>
+
+      <div class="modes" id="modeSel">
+        <button data-mode="static" class="active">静态靶</button>
+        <button data-mode="flick">甩枪</button>
+        <button data-mode="track">追踪</button>
+      </div>
+
+      <button id="btnStart" class="primary">开 始 训 练</button>
+
+      <div class="mini-row" style="margin-top:10px;">
+        <button id="btnRecords" class="ghost">📋 训练留档</button>
+        <button id="btnChangelog" class="ghost">📢 更新公告</button>
       </div>
     </div>
-    <div class="grp">
-      <label>训练时长</label>
-      <div class="seg" data-key="duration">
-        <button data-v="30">30 秒</button>
-        <button data-v="60">60 秒</button>
+  </div>
+
+  <!-- 结算界面 -->
+  <div id="endScreen" class="overlay hide">
+    <div class="card">
+      <h1 id="endTitle">训练结束</h1>
+      <p class="sub" id="endSub">—</p>
+      <div class="stat-grid">
+        <div class="s"><b id="esScore">0</b><i>总分</i></div>
+        <div class="s"><b id="esAcc">0%</b><i>命中率</i></div>
+        <div class="s"><b id="esHead">0</b><i>爆头</i></div>
+        <div class="s"><b id="esShots">0</b><i>开火次数</i></div>
+      </div>
+      <p class="sub" id="endArchiveNote" style="margin-bottom:12px;">—</p>
+      <button id="btnAgain" class="primary">再 来 一 局</button>
+      <div class="mini-row" style="margin-top:10px;">
+        <button id="btnEndRecords" class="ghost">查看留档</button>
+        <button id="btnHome" class="ghost">返回主页</button>
       </div>
     </div>
-    <div class="grp">
-      <label>倍镜 / 镜头灵敏度（1 - 300）</label>
-      <div id="sensList"></div>
-      <p class="hint">每像素旋转角度 = (FOV ÷ 屏宽) × (灵敏度 ÷ 100)</p>
+  </div>
+
+  <!-- 训练留档界面 -->
+  <div id="recordsScreen" class="overlay hide">
+    <div class="card">
+      <h1>训练留档</h1>
+      <p class="sub">限时 30 秒 · 上限留档 5 次 · 只保留生涯最高纪录永久有效</p>
+      <div id="careerBestBox"></div>
+      <div id="recordList"></div>
+      <button id="btnRecClose" class="primary">返 回</button>
+    </div>
+  </div>
+
+  <!-- 更新公告界面 -->
+  <div id="updateScreen" class="overlay hide">
+    <div class="card">
+      <h1>更新公告 <span class="badge-new">v1.1.0</span></h1>
+      <div class="log-ver">本次更新内容</div>
+      <div class="log-list" id="logList"></div>
+      <button id="btnLogClose" class="primary">我 知 道 了</button>
+    </div>
+  </div>
+
+  <!-- 设置面板 -->
+  <div id="panel" class="panel">
+    <div class="ph">
+      <h3>设置 · 灵敏度与性能</h3>
+      <button id="pclose">✕</button>
+    </div>
+    <div class="pb">
+      <div class="grp">
+        <label>运行平台</label>
+        <div class="seg" data-key="platform">
+          <button data-v="ios">iOS</button>
+          <button data-v="android">Android</button>
+        </div>
+        <p class="hint">iOS：60 / 80 / 120 帧；Android：60 / 90 / 120 / 不限</p>
+      </div>
+
+      <div class="grp">
+        <label>帧率档位</label>
+        <div class="seg" data-key="fps" id="segFps"></div>
+        <p class="hint">帧率越高，输入采样越密、视角越跟手；“不限”使用设备原生刷新率。</p>
+      </div>
+
+      <div class="grp">
+        <label>渲染分辨率</label>
+        <div class="seg" data-key="res">
+          <button data-v="native">原生</button>
+          <button data-v="1080p">1080p</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <label>训练模式时长</label>
+        <div class="seg" data-key="duration">
+          <button data-v="30">30 秒（留档）</button>
+          <button data-v="60">60 秒（练习）</button>
+        </div>
+        <p class="hint">训练留档限时 30 秒，最多保存 5 条历史记录，生涯最高纪录永久保留。</p>
+      </div>
+
+      <div class="grp">
+        <label>倍镜 / 镜头灵敏度（1 - 300）</label>
+        <div id="sensList"></div>
+        <p class="hint">每像素旋转角度 = (FOV ÷ 屏幕宽) × (灵敏度 ÷ 100)</p>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
+/* =========================================================
+   瞄准实验室 AimLab v1.1.0
+   - 和平精英灵敏度逻辑
+   - iOS 60/80/120 | Android 60/90/120/不限
+   - 强制横屏 + 禁缩放
+   - 枪械模型 + WebAudio 音效
+   - 30s 留档（最多5次，生涯最高永久保留）
+   ========================================================= */
+
+const APP_VERSION = '1.1.0';
 const TAU = Math.PI * 2;
-const FPS_OPTIONS = { ios:[60,80,120], android:[60,80,120,144,165,185] };
-const SCOPES = [
-  {id:'hip',label:'不开镜',zoom:'1x',fov:90},
-  {id:'red',label:'红点',zoom:'1x',fov:62},
-  {id:'x2',label:'2倍镜',zoom:'2x',fov:45},
-  {id:'x3',label:'3倍镜',zoom:'3x',fov:32},
-  {id:'x4',label:'4倍镜',zoom:'4x',fov:24},
-  {id:'x6',label:'6倍镜',zoom:'6x',fov:16},
-  {id:'x8',label:'8倍镜',zoom:'8x',fov:12}
+
+const FPS_OPTIONS = {
+  ios: [60, 80, 120],
+  android: [60, 90, 120, 'unlimited']
+};
+
+const FPS_LABEL = {
+  60:'60', 80:'80', 90:'90', 120:'120', 'unlimited':'不限'
+};
+
+const CHANGELOG = [
+  {
+    ver: '1.1.0',
+    items: [
+      '<b>Android 帧率档位</b>调整为 60 / 90 / 120 / 不限',
+      '<b>强制横屏</b>运行，并在游玩时禁用双指缩放、双击缩放',
+      '新增第一人称<b>枪械模型</b>（后坐力 / 枪口焰 / 倍镜）与实时<b>音效</b>',
+      '新增<b>训练留档</b>：限时 30 秒、上限留档 5 次、永久保留生涯最高纪录'
+    ]
+  }
 ];
+
+const SCOPES = [
+  {id:'hip', label:'不开镜', zoom:'1x', fov:90},
+  {id:'red', label:'红点',   zoom:'1x', fov:62},
+  {id:'x2',  label:'2倍镜',  zoom:'2x', fov:45},
+  {id:'x3',  label:'3倍镜',  zoom:'3x', fov:32},
+  {id:'x4',  label:'4倍镜',  zoom:'4x', fov:24},
+  {id:'x6',  label:'6倍镜',  zoom:'6x', fov:16},
+  {id:'x8',  label:'8倍镜',  zoom:'8x', fov:12}
+];
+
 const MODES = {
-  static:{name:'静态靶',keep:3,life:2.8},
-  flick:{name:'甩枪',keep:1,life:6.0},
-  track:{name:'追踪',keep:1,life:999}
+  static: {name:'静态靶', keep:3, life:2.8, desc:'多目标刷新，练反应与转移'},
+  flick:  {name:'甩枪',   keep:1, life:6.0, desc:'单目标闪现，练大幅度甩枪'},
+  track:  {name:'追踪',   keep:1, life:999, desc:'按住开火持续跟枪'}
 };
 
 const S = {
-  platform:'ios', fps:60, res:'native', duration:30,
-  scope:'hip', mode:'static',
-  sens:{hip:100,red:100,x2:100,x3:100,x4:100,x6:100,x8:100}
+  platform: 'ios',
+  fps: 60,
+  res: 'native',
+  duration: 30,
+  scope: 'hip',
+  mode: 'static',
+  sens: {hip:100, red:100, x2:100, x3:100, x4:100, x6:100, x8:100}
 };
 
-const cam={yaw:0,pitch:0};
-const game={running:false,time:0,score:0,shots:0,hits:0,heads:0,combo:0};
-let targets=[], effects=[];
-let W=0,H=0,PR=1;
+const cam = {yaw:0, pitch:0};
+const game = {
+  running:false, time:0, score:0, shots:0, hits:0, heads:0, combo:0
+};
 
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d',{alpha:false});
+let targets = [];
+let effects = [];
+let W = 0, H = 0, PR = 1;
 
-function resize(){
-  const w=window.innerWidth, h=window.innerHeight;
-  W=w;H=h;
-  let pr=window.devicePixelRatio||1;
-  if(S.res==='1080p') pr=Math.min(pr,1080/h);
-  PR=pr;
-  canvas.width=Math.max(1,Math.round(w*pr));
-  canvas.height=Math.max(1,Math.round(h*pr));
-  canvas.style.width=w+'px';
-  canvas.style.height=h+'px';
-  ctx.setTransform(pr,0,0,pr,0,0);
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d', {alpha:false});
+
+/* ---------------- 音频（WebAudio 合成） ---------------- */
+let actx = null;
+let noiseBuf = null;
+
+function ensureAudio(){
+  try{
+    if (!actx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) actx = new AC();
+    }
+    if (actx && actx.state === 'suspended'){
+      actx.resume().catch(()=>{});
+    }
+  }catch(_){}
 }
 
-const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
-function normDeg(a){a%=360;if(a>=180)a-=360;if(a<-180)a+=360;return a;}
-function getFov(){return (SCOPES.find(x=>x.id===S.scope)||SCOPES[0]).fov;}
-function getSens(){return clamp(S.sens[S.scope]??100,1,300)/100;}
+function getNoise(){
+  if (!actx) return null;
+  if (!noiseBuf){
+    noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.25), actx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i=0;i<d.length;i++) d[i] = Math.random()*2 - 1;
+  }
+  return noiseBuf;
+}
 
-function applyLook(dx,dy){
-  const fov=getFov(), ppd=W/fov, sens=getSens();
-  cam.yaw += (dx/ppd)*sens;
-  cam.pitch -= (dy/ppd)*sens;
-  cam.pitch = clamp(cam.pitch,-80,80);
+function playShot(scopeId){
+  if (!actx) return;
+  const t = actx.currentTime;
+  const heavy = scopeId !== 'hip' && scopeId !== 'red';
+
+  const src = actx.createBufferSource();
+  src.buffer = getNoise();
+  const flt = actx.createBiquadFilter();
+  flt.type = 'lowpass';
+  flt.frequency.setValueAtTime(heavy ? 2100 : 2800, t);
+  flt.frequency.exponentialRampToValueAtTime(280, t + 0.14);
+
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(heavy ? 0.42 : 0.36, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+
+  src.connect(flt).connect(g).connect(actx.destination);
+  src.start(t); src.stop(t + 0.18);
+
+  const osc = actx.createOscillator();
+  const og = actx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(180, t);
+  osc.frequency.exponentialRampToValueAtTime(42, t + 0.10);
+  og.gain.setValueAtTime(0.30, t);
+  og.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+  osc.connect(og).connect(actx.destination);
+  osc.start(t); osc.stop(t + 0.15);
+}
+
+function playHit(head){
+  if (!actx) return;
+  const t = actx.currentTime;
+  const freqs = head ? [1960, 2640] : [1320];
+  freqs.forEach((f, i)=>{
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(f * 1.22, t + 0.05);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(head ? 0.26 : 0.18, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09 + i * 0.03);
+    o.connect(g).connect(actx.destination);
+    o.start(t + i * 0.014);
+    o.stop(t + 0.14 + i * 0.03);
+  });
+}
+
+function playMiss(){
+  if (!actx) return;
+  const t = actx.currentTime;
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  o.type = 'square';
+  o.frequency.setValueAtTime(180, t);
+  g.gain.setValueAtTime(0.07, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+  o.connect(g).connect(actx.destination);
+  o.start(t); o.stop(t + 0.06);
+}
+
+function playClick(freq = 620){
+  if (!actx) return;
+  const t = actx.currentTime;
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.10, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  o.connect(g).connect(actx.destination);
+  o.start(t); o.stop(t + 0.05);
+}
+
+/* ---------------- 尺寸 / 强制横屏 ---------------- */
+function isPortrait(){ return window.innerHeight > window.innerWidth; }
+
+function applyOrientation(){
+  const portrait = isPortrait();
+  document.body.classList.toggle('force-land', portrait);
+
+  if (portrait){
+    W = window.innerHeight;
+    H = window.innerWidth;
+  } else {
+    W = window.innerWidth;
+    H = window.innerHeight;
+  }
+  resizeCanvas();
+}
+
+function resizeCanvas(){
+  let pr = window.devicePixelRatio || 1;
+  if (S.res === '1080p'){
+    pr = Math.min(pr, 1080 / Math.max(1, H));
+  }
+  PR = Math.max(0.5, pr);
+
+  canvas.width = Math.max(1, Math.round(W * PR));
+  canvas.height = Math.max(1, Math.round(H * PR));
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(PR, 0, 0, PR, 0, 0);
+}
+
+async function tryForceLandscapeLock(){
+  try{
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement){
+      await document.documentElement.requestFullscreen({navigationUI:'hide'});
+    }
+  }catch(_){}
+  try{
+    if (screen.orientation && screen.orientation.lock){
+      await screen.orientation.lock('landscape');
+    }
+  }catch(_){}
+}
+
+/* ---------------- 禁用缩放 / 手势 ---------------- */
+['gesturestart','gesturechange','gestureend'].forEach(ev=>{
+  document.addEventListener(ev, e=>e.preventDefault(), {passive:false});
+});
+
+document.addEventListener('touchmove', e=>{
+  if (e.touches && e.touches.length > 1) e.preventDefault();
+}, {passive:false});
+
+document.addEventListener('dblclick', e=>e.preventDefault(), {passive:false});
+document.addEventListener('contextmenu', e=>e.preventDefault());
+document.addEventListener('wheel', e=>{
+  if (e.ctrlKey) e.preventDefault();
+}, {passive:false});
+
+let lastTapEnd = 0;
+document.addEventListener('touchend', e=>{
+  const now = Date.now();
+  const tag = (e.target && e.target.tagName) || '';
+  const isControl = tag === 'INPUT' || tag === 'BUTTON';
+  if (!isControl && now - lastTapEnd <= 300){
+    e.preventDefault();
+  }
+  lastTapEnd = now;
+}, {passive:false});
+
+/* ---------------- 基础工具 ---------------- */
+const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
+function normDeg(a){ a%=360; if(a>=180)a-=360; if(a<-180)a+=360; return a; }
+function getFov(){ return (SCOPES.find(x=>x.id===S.scope)||SCOPES[0]).fov; }
+function getSens(){ return clamp(S.sens[S.scope] ?? 100, 1, 300) / 100; }
+
+/* ---------------- 灵敏度算法 ---------------- */
+function applyLook(dx, dy){
+  const fov = getFov();
+  const ppd = W / fov;
+  const sens = getSens();
+  cam.yaw += (dx / ppd) * sens;
+  cam.pitch -= (dy / ppd) * sens;
+  cam.pitch = clamp(cam.pitch, -80, 80);
   cam.yaw = normDeg(cam.yaw);
 }
 
+/* ---------------- 枪械视觉状态 ---------------- */
+let recoil = 0;
+let flash = 0;
+let gunSway = {x:0, y:0};
+let lastShotAt = 0;
+
+/* ---------------- 靶子 ---------------- */
 function spawnTarget(){
-  const fov=getFov(), ppd=W/fov;
-  const maxYawOff=Math.min((W/2-70)/ppd,fov*0.44);
-  const maxPitchOff=Math.min((H/2-130)/ppd,fov*0.38);
-  const yaw=cam.yaw+(Math.random()*2-1)*maxYawOff;
-  const pitch=clamp(cam.pitch+(Math.random()*2-1)*maxPitchOff,-78,78);
-  const t={yaw,pitch,originYaw:yaw,r:fov*0.08,age:0,life:MODES[S.mode].life,vYaw:0,vPitch:0};
-  if(S.mode==='track'){
-    t.vYaw=(Math.random()<.5?-1:1)*(16+Math.random()*16);
-    t.vPitch=(Math.random()*2-1)*5;
+  const fov = getFov();
+  const ppd = W / fov;
+
+  const maxYawOff = Math.min((W/2 - 70)/ppd, fov * 0.44);
+  const maxPitchOff = Math.min((H/2 - 110)/ppd, fov * 0.38);
+
+  const yaw = cam.yaw + (Math.random()*2 - 1) * maxYawOff;
+  const pitch = clamp(cam.pitch + (Math.random()*2 - 1) * maxPitchOff, -78, 78);
+
+  const t = {
+    yaw, pitch, originYaw:yaw,
+    r: fov * 0.08,
+    age: 0,
+    life: MODES[S.mode].life,
+    vYaw: 0, vPitch: 0
+  };
+
+  if (S.mode === 'track'){
+    t.vYaw = (Math.random() < 0.5 ? -1 : 1) * (16 + Math.random()*16);
+    t.vPitch = (Math.random()*2 - 1) * 5;
   }
+
   targets.push(t);
   return t;
 }
 
 function maintainTargets(){
-  if(!game.running)return;
-  const keep=MODES[S.mode].keep;
-  while(targets.length<keep) spawnTarget();
+  if (!game.running) return;
+  const keep = MODES[S.mode].keep;
+  while (targets.length < keep) spawnTarget();
 }
 
 function project(t){
-  const fov=getFov(), ppd=W/fov;
-  const dyaw=normDeg(t.yaw-cam.yaw);
-  const dpitch=t.pitch-cam.pitch;
-  const sx=W/2+dyaw*ppd;
-  const sy=H/2-dpitch*ppd;
-  const R=t.r*ppd;
-  return {sx,sy,R,visible:sx>-R*2&&sx<W+R*2&&sy>-R*2&&sy<H+R*2};
+  const fov = getFov();
+  const ppd = W / fov;
+  const dyaw = normDeg(t.yaw - cam.yaw);
+  const dpitch = t.pitch - cam.pitch;
+  const sx = W/2 + dyaw * ppd;
+  const sy = H/2 - dpitch * ppd;
+  const R = t.r * ppd;
+  return {
+    sx, sy, R,
+    visible: sx > -R*2 && sx < W + R*2 && sy > -R*2 && sy < H + R*2
+  };
 }
 
-function addEffect(type,x,y,extra){effects.push({type,x,y,t:0,dur:type==='score'?0.75:0.35,extra});}
+function addEffect(type, x, y, extra){
+  effects.push({
+    type, x, y, t:0,
+    dur: type === 'score' ? 0.75 : 0.35,
+    extra
+  });
+}
 
+/* ---------------- 开火 ---------------- */
 function fire(){
-  if(!game.running||S.mode==='track')return;
+  if (!game.running || S.mode === 'track') return;
+
+  ensureAudio();
+  const now = performance.now();
+  if (now - lastShotAt < 65) return;
+  lastShotAt = now;
+
   game.shots++;
-  let best=null;
-  for(const t of targets){
-    const p=project(t);
-    if(!p.visible)continue;
-    const d=Math.hypot(p.sx-W/2,p.sy-H/2);
-    if(d<p.R&&(!best||d<best.d)) best={t,d,R:p.R,sx:p.sx,sy:p.sy};
+
+  // 枪械后坐力 & 枪口焰 & 音效
+  recoil = Math.min(1, recoil + 0.62);
+  flash = 1;
+  playShot(S.scope);
+
+  // 轻微真实后坐力（模拟压枪需求）
+  const kick = 0.16 * (S.scope === 'hip' || S.scope === 'red' ? 1 : 0.72);
+  cam.pitch = clamp(cam.pitch + kick, -80, 80);
+  cam.yaw = normDeg(cam.yaw + (Math.random() - 0.5) * 0.10);
+
+  let best = null;
+  for (const t of targets){
+    const p = project(t);
+    if (!p.visible) continue;
+    const d = Math.hypot(p.sx - W/2, p.sy - H/2);
+    if (d < p.R && (!best || d < best.d)){
+      best = {t, d, R:p.R, sx:p.sx, sy:p.sy};
+    }
   }
-  if(best){
-    const head=best.d<best.R*0.30;
-    game.hits++; if(head)game.heads++; game.combo++;
-    const pts=(head?100:50)+Math.min(game.combo,10)*5;
-    game.score+=pts;
-    addEffect('hit',best.sx,best.sy,head);
-    addEffect('score',best.sx,best.sy,{text:'+'+pts,head});
-    const idx=targets.indexOf(best.t); if(idx>=0)targets.splice(idx,1);
-  }else{
-    game.combo=0; addEffect('miss',W/2,H/2);
+
+  if (best){
+    const head = best.d < best.R * 0.30;
+    game.hits++;
+    if (head) game.heads++;
+    game.combo++;
+
+    const pts = (head ? 100 : 50) + Math.min(game.combo, 10) * 5;
+    game.score += pts;
+
+    playHit(head);
+    addEffect('hit', best.sx, best.sy, head);
+    addEffect('score', best.sx, best.sy, {text:'+' + pts, head});
+
+    const idx = targets.indexOf(best.t);
+    if (idx >= 0) targets.splice(idx, 1);
+  } else {
+    game.combo = 0;
+    playMiss();
+    addEffect('miss', W/2, H/2);
   }
 }
 
-let lookPointer=null,lastPX=0,lastPY=0,downX=0,downY=0,downT=0;
-const dragBuf={dx:0,dy:0};
+/* ---------------- 输入（支持旋转后的坐标映射） ---------------- */
+let lookPointer = null;
+let lastPX = 0, lastPY = 0;
+let downX = 0, downY = 0, downT = 0;
+const dragBuf = {dx:0, dy:0};
 
-canvas.addEventListener('pointerdown',e=>{
-  if(lookPointer!==null)return;
-  lookPointer=e.pointerId;
-  lastPX=e.clientX;lastPY=e.clientY;
-  downX=e.clientX;downY=e.clientY;downT=performance.now();
-  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
-},{passive:true});
+function toLocalDelta(sx, sy){
+  if (document.body.classList.contains('force-land')){
+    return {dx: sy, dy: -sx};
+  }
+  return {dx: sx, dy: sy};
+}
 
-canvas.addEventListener('pointermove',e=>{
-  if(e.pointerId!==lookPointer)return;
-  dragBuf.dx+=e.clientX-lastPX;
-  dragBuf.dy+=e.clientY-lastPY;
-  lastPX=e.clientX;lastPY=e.clientY;
-},{passive:true});
+canvas.addEventListener('pointerdown', e=>{
+  ensureAudio();
+  if (lookPointer !== null) return;
+  lookPointer = e.pointerId;
+  lastPX = e.clientX;
+  lastPY = e.clientY;
+  downX = e.clientX;
+  downY = e.clientY;
+  downT = performance.now();
+  try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+}, {passive:true});
 
-canvas.addEventListener('pointerup',e=>{
-  if(e.pointerId!==lookPointer)return;
-  lookPointer=null;
-  const dur=performance.now()-downT;
-  const dist=Math.hypot(e.clientX-downX,e.clientY-downY);
-  if(dist<10&&dur<260) fire();
-},{passive:true});
+canvas.addEventListener('pointermove', e=>{
+  if (e.pointerId !== lookPointer) return;
+  const sx = e.clientX - lastPX;
+  const sy = e.clientY - lastPY;
+  lastPX = e.clientX;
+  lastPY = e.clientY;
 
-canvas.addEventListener('pointercancel',e=>{
-  if(e.pointerId===lookPointer) lookPointer=null;
+  const ld = toLocalDelta(sx, sy);
+  dragBuf.dx += ld.dx;
+  dragBuf.dy += ld.dy;
+
+  gunSway.x = clamp(gunSway.x - ld.dx * 0.12, -18, 18);
+  gunSway.y = clamp(gunSway.y - ld.dy * 0.10, -12, 12);
+}, {passive:true});
+
+canvas.addEventListener('pointerup', e=>{
+  if (e.pointerId !== lookPointer) return;
+  lookPointer = null;
+
+  const dur = performance.now() - downT;
+  const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+
+  if (dist < 10 && dur < 260){
+    if (S.mode === 'track'){
+      // 追踪模式下轻点也触发一次射击音效/视觉
+      recoil = Math.min(1, recoil + 0.4);
+      flash = 1;
+      ensureAudio();
+      playShot(S.scope);
+    } else {
+      fire();
+    }
+  }
+}, {passive:true});
+
+canvas.addEventListener('pointercancel', e=>{
+  if (e.pointerId === lookPointer) lookPointer = null;
 });
 
-let isFiring=false,fireCD=0;
-const btnFire=document.getElementById('btnFire');
-btnFire.addEventListener('pointerdown',e=>{
-  e.preventDefault(); isFiring=true; btnFire.classList.add('on');
-  fireCD=0; fire();
-});
-const stopFire=()=>{isFiring=false;btnFire.classList.remove('on');};
-btnFire.addEventListener('pointerup',stopFire);
-btnFire.addEventListener('pointercancel',stopFire);
-btnFire.addEventListener('pointerleave',stopFire);
+/* 开火按钮 */
+let isFiring = false;
+let fireCD = 0;
+const btnFire = document.getElementById('btnFire');
 
-let lastFrame=performance.now();
+btnFire.addEventListener('pointerdown', e=>{
+  e.preventDefault();
+  ensureAudio();
+  isFiring = true;
+  btnFire.classList.add('on');
+  fireCD = 0;
+  if (S.mode === 'track'){
+    recoil = Math.min(1, recoil + 0.4);
+    flash = 1;
+    playShot(S.scope);
+  } else {
+    fire();
+  }
+}, {passive:false});
+
+const stopFire = ()=>{ isFiring = false; btnFire.classList.remove('on'); };
+btnFire.addEventListener('pointerup', stopFire);
+btnFire.addEventListener('pointercancel', stopFire);
+btnFire.addEventListener('pointerleave', stopFire);
+
+/* ---------------- 帧循环 ---------------- */
+let lastFrame = performance.now();
 
 function tick(dt){
-  if(dragBuf.dx!==0||dragBuf.dy!==0){
-    applyLook(dragBuf.dx,dragBuf.dy);
-    dragBuf.dx=0;dragBuf.dy=0;
+  // 输入采样应用
+  if (dragBuf.dx !== 0 || dragBuf.dy !== 0){
+    applyLook(dragBuf.dx, dragBuf.dy);
+    dragBuf.dx = 0;
+    dragBuf.dy = 0;
   }
-  if(game.running){
-    game.time-=dt;
-    if(game.time<=0){game.time=0;endGame();}
-  }
-  if(isFiring&&game.running&&S.mode!=='track'){
-    fireCD-=dt;
-    if(fireCD<=0){fireCD=0.10;fire();}
-  }
-  for(let i=targets.length-1;i>=0;i--){
-    const t=targets[i];
-    t.age+=dt;
-    if(t.vYaw||t.vPitch){
-      t.yaw+=t.vYaw*dt;
-      t.pitch+=t.vPitch*dt;
-      if(S.mode==='track'&&Math.abs(normDeg(t.yaw-t.originYaw))>22) t.vYaw*=-1;
-      t.pitch=clamp(t.pitch,-75,75);
-    }
-    if(t.age>t.life){
-      targets.splice(i,1);
-      if(S.mode==='static') game.combo=0;
+
+  // 枪械状态衰减
+  recoil = Math.max(0, recoil - dt * 7.5);
+  flash = Math.max(0, flash - dt * 15);
+  gunSway.x *= Math.pow(0.08, dt);
+  gunSway.y *= Math.pow(0.08, dt);
+
+  // 时间
+  if (game.running){
+    game.time -= dt;
+    if (game.time <= 0){
+      game.time = 0;
+      endGame();
     }
   }
+
+  // 连发
+  if (isFiring && game.running && S.mode !== 'track'){
+    fireCD -= dt;
+    if (fireCD <= 0){
+      fireCD = 0.10;
+      fire();
+    }
+  }
+
+  // 靶子移动与生命周期
+  for (let i = targets.length - 1; i >= 0; i--){
+    const t = targets[i];
+    t.age += dt;
+
+    if (t.vYaw || t.vPitch){
+      t.yaw += t.vYaw * dt;
+      t.pitch += t.vPitch * dt;
+
+      if (S.mode === 'track' && Math.abs(normDeg(t.yaw - t.originYaw)) > 22){
+        t.vYaw *= -1;
+      }
+      t.pitch = clamp(t.pitch, -75, 75);
+    }
+
+    if (t.age > t.life){
+      targets.splice(i, 1);
+      if (S.mode === 'static') game.combo = 0;
+    }
+  }
+
   maintainTargets();
 
-  if(game.running&&S.mode==='track'&&isFiring){
-    for(const t of targets){
-      const p=project(t);
-      if(!p.visible)continue;
-      const d=Math.hypot(p.sx-W/2,p.sy-H/2);
-      if(d<p.R){
-        game.score+=dt*60*(1-(d/p.R)*0.45);
-        game.hits++;game.shots++;
+  // 追踪模式持续判定
+  if (game.running && S.mode === 'track' && isFiring){
+    for (const t of targets){
+      const p = project(t);
+      if (!p.visible) continue;
+      const d = Math.hypot(p.sx - W/2, p.sy - H/2);
+      if (d < p.R){
+        game.score += dt * 60 * (1 - (d / p.R) * 0.45);
+        game.hits++;
+        game.shots++;
       }
     }
   }
 
-  for(let i=effects.length-1;i>=0;i--){
-    effects[i].t+=dt;
-    if(effects[i].t>effects[i].dur) effects.splice(i,1);
+  // 特效
+  for (let i = effects.length - 1; i >= 0; i--){
+    effects[i].t += dt;
+    if (effects[i].t > effects[i].dur) effects.splice(i, 1);
   }
+
   updateHUD();
 }
 
 function loop(now){
   requestAnimationFrame(loop);
-  const interval=1000/S.fps;
-  const delta=now-lastFrame;
-  if(delta<interval*0.85) return;
-  let dt=delta/1000;
-  if(dt>0.1) dt=0.1;
-  lastFrame=now;
+
+  const unlimited = S.fps === 'unlimited';
+  const interval = unlimited ? 0 : 1000 / Number(S.fps);
+  const delta = now - lastFrame;
+
+  if (!unlimited && delta < interval * 0.85) return;
+
+  let dt = delta / 1000;
+  if (dt > 0.1) dt = 0.1;
+  lastFrame = now;
+
   tick(dt);
   render();
 }
 
+/* ---------------- 渲染 ---------------- */
 function render(){
-  const fov=getFov(), ppd=W/fov;
-  ctx.setTransform(PR,0,0,PR,0,0);
-  ctx.fillStyle='#0e1117';
-  ctx.fillRect(0,0,W,H);
+  const fov = getFov();
+  const ppd = W / fov;
 
-  const horizon=H/2+cam.pitch*ppd;
-  const skyH=clamp(horizon,0,H);
-  if(skyH>0){
-    const sg=ctx.createLinearGradient(0,0,0,skyH);
-    sg.addColorStop(0,'#0a1020');sg.addColorStop(1,'#16233a');
-    ctx.fillStyle=sg;ctx.fillRect(0,0,W,skyH);
+  ctx.setTransform(PR, 0, 0, PR, 0, 0);
+  ctx.fillStyle = '#0e1117';
+  ctx.fillRect(0, 0, W, H);
+
+  const horizon = H/2 + cam.pitch * ppd;
+  const skyH = clamp(horizon, 0, H);
+
+  if (skyH > 0){
+    const sg = ctx.createLinearGradient(0, 0, 0, skyH);
+    sg.addColorStop(0, '#0a1020');
+    sg.addColorStop(1, '#16233a');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, skyH);
   }
 
-  ctx.lineWidth=1;
-  ctx.strokeStyle='rgba(70,110,170,0.13)';
+  // 网格
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(70,110,170,0.13)';
   ctx.beginPath();
-  for(let p=-80;p<=80;p+=10){
-    const y=H/2-(p-cam.pitch)*ppd;
-    if(y<-2||y>H+2)continue;
-    ctx.moveTo(0,y);ctx.lineTo(W,y);
+  for (let p = -80; p <= 80; p += 10){
+    const y = H/2 - (p - cam.pitch) * ppd;
+    if (y < -2 || y > H + 2) continue;
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
   }
   ctx.stroke();
 
-  ctx.strokeStyle='rgba(70,110,170,0.10)';
+  ctx.strokeStyle = 'rgba(70,110,170,0.10)';
   ctx.beginPath();
-  for(let a=-180;a<=180;a+=15){
-    const dx=normDeg(a-cam.yaw);
-    const x=W/2+dx*ppd;
-    if(x<-2||x>W+2)continue;
-    ctx.moveTo(x,0);ctx.lineTo(x,H);
+  for (let a = -180; a <= 180; a += 15){
+    const dx = normDeg(a - cam.yaw);
+    const x = W/2 + dx * ppd;
+    if (x < -2 || x > W + 2) continue;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
   }
   ctx.stroke();
 
-  for(const t of targets){
-    const p=project(t);
-    if(p.visible) drawTarget(p.sx,p.sy,p.R);
+  // 地平线
+  if (skyH > 0 && skyH < H){
+    const hg = ctx.createLinearGradient(0, skyH - 40, 0, skyH + 40);
+    hg.addColorStop(0, 'rgba(0,229,160,0)');
+    hg.addColorStop(0.5, 'rgba(0,229,160,0.07)');
+    hg.addColorStop(1, 'rgba(0,229,160,0)');
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, skyH - 40, W, 80);
   }
 
-  for(const ef of effects){
-    const k=ef.t/ef.dur;
-    if(ef.type==='hit'){
-      const R=14+k*34;
-      ctx.strokeStyle=ef.extra?`rgba(255,80,90,${1-k})`:`rgba(0,229,160,${1-k})`;
-      ctx.lineWidth=2.5*(1-k)+0.6;
-      ctx.beginPath();ctx.arc(ef.x,ef.y,R,0,TAU);ctx.stroke();
-      if(ef.extra){
+  // 靶子
+  for (const t of targets){
+    const p = project(t);
+    if (p.visible) drawTarget(p.sx, p.sy, p.R);
+  }
+
+  // 特效
+  for (const ef of effects){
+    const k = ef.t / ef.dur;
+    if (ef.type === 'hit'){
+      const R = 14 + k * 34;
+      ctx.strokeStyle = ef.extra
+        ? `rgba(255,80,90,${1-k})`
+        : `rgba(0,229,160,${1-k})`;
+      ctx.lineWidth = 2.5 * (1-k) + 0.6;
+      ctx.beginPath();
+      ctx.arc(ef.x, ef.y, R, 0, TAU);
+      ctx.stroke();
+
+      if (ef.extra){
         ctx.beginPath();
-        ctx.moveTo(ef.x-R,ef.y);ctx.lineTo(ef.x+R,ef.y);
-        ctx.moveTo(ef.x,ef.y-R);ctx.lineTo(ef.x,ef.y+R);
+        ctx.moveTo(ef.x - R, ef.y); ctx.lineTo(ef.x + R, ef.y);
+        ctx.moveTo(ef.x, ef.y - R); ctx.lineTo(ef.x, ef.y + R);
         ctx.stroke();
       }
-    }else if(ef.type==='score'){
-      ctx.globalAlpha=1-k;
-      ctx.font=`700 ${ef.extra.head?20:16}px -apple-system,sans-serif`;
-      ctx.textAlign='center';
-      ctx.fillStyle=ef.extra.head?'#ff6b78':'#00e5a0';
-      ctx.fillText(ef.extra.text,ef.x,ef.y-26-k*42);
-      ctx.globalAlpha=1;
-    }else if(ef.type==='miss'){
-      ctx.strokeStyle=`rgba(255,255,255,${0.35*(1-k)})`;
-      ctx.lineWidth=2;
-      const r=6+k*12;
+    } else if (ef.type === 'score'){
+      ctx.globalAlpha = 1 - k;
+      ctx.font = `700 ${ef.extra.head ? 20 : 16}px -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = ef.extra.head ? '#ff6b78' : '#00e5a0';
+      ctx.fillText(ef.extra.text, ef.x, ef.y - 26 - k * 42);
+      ctx.globalAlpha = 1;
+    } else if (ef.type === 'miss'){
+      ctx.strokeStyle = `rgba(255,255,255,${0.35 * (1-k)})`;
+      ctx.lineWidth = 2;
+      const r = 6 + k * 12;
       ctx.beginPath();
-      ctx.moveTo(W/2-r,H/2-r);ctx.lineTo(W/2+r,H/2+r);
-      ctx.moveTo(W/2+r,H/2-r);ctx.lineTo(W/2-r,H/2+r);
+      ctx.moveTo(W/2 - r, H/2 - r); ctx.lineTo(W/2 + r, H/2 + r);
+      ctx.moveTo(W/2 + r, H/2 - r); ctx.lineTo(W/2 - r, H/2 + r);
       ctx.stroke();
     }
   }
 
-  drawCrosshair();
+  // 枪械模型（高倍镜时略微收起）
+  if (S.scope !== 'x2' && S.scope !== 'x3' && S.scope !== 'x4' && S.scope !== 'x6' && S.scope !== 'x8'){
+    drawWeapon();
+  } else {
+    drawWeapon(true);
+  }
 
-  if(S.scope!=='hip'){
-    const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.30,W/2,H/2,Math.max(W,H)*0.72);
-    vg.addColorStop(0,'rgba(0,0,0,0)');
-    vg.addColorStop(1,'rgba(0,0,0,0.55)');
-    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  // 准星 / 倍镜
+  drawSight();
+
+  // 高倍镜暗角
+  if (S.scope !== 'hip' && S.scope !== 'red'){
+    drawScopeOverlay();
   }
 }
 
-function drawTarget(sx,sy,R){
-  ctx.beginPath();ctx.arc(sx,sy,R*1.14,0,TAU);
-  ctx.fillStyle='rgba(0,229,160,0.05)';ctx.fill();
-
-  const g=ctx.createRadialGradient(sx-R*0.32,sy-R*0.32,R*0.08,sx,sy,R);
-  g.addColorStop(0,'#ffffff');g.addColorStop(1,'#c3ccda');
-  ctx.beginPath();ctx.arc(sx,sy,R,0,TAU);
-  ctx.fillStyle=g;ctx.fill();
-  ctx.lineWidth=Math.max(1.4,R*0.075);
-  ctx.strokeStyle='#1b2230';ctx.stroke();
-
-  ctx.beginPath();ctx.arc(sx,sy,R*0.66,0,TAU);
-  ctx.fillStyle='#ff3b4e';ctx.fill();
-
-  ctx.beginPath();ctx.arc(sx,sy,R*0.42,0,TAU);
-  ctx.fillStyle='#ffffff';ctx.fill();
-
-  ctx.beginPath();ctx.arc(sx,sy,R*0.20,0,TAU);
-  ctx.fillStyle='#ff3b4e';ctx.fill();
-}
-
-function drawCrosshair(){
-  const cx=W/2,cy=H/2,gap=4,len=11;
-  ctx.strokeStyle='rgba(0,255,180,0.92)';
-  ctx.lineWidth=2;ctx.lineCap='round';
+function drawTarget(sx, sy, R){
   ctx.beginPath();
-  ctx.moveTo(cx-gap-len,cy);ctx.lineTo(cx-gap,cy);
-  ctx.moveTo(cx+gap,cy);ctx.lineTo(cx+gap+len,cy);
-  ctx.moveTo(cx,cy-gap-len);ctx.lineTo(cx,cy-gap);
-  ctx.moveTo(cx,cy+gap);ctx.lineTo(cx,cy+gap+len);
+  ctx.arc(sx, sy, R * 1.14, 0, TAU);
+  ctx.fillStyle = 'rgba(0,229,160,0.05)';
+  ctx.fill();
+
+  const g = ctx.createRadialGradient(
+    sx - R*0.32, sy - R*0.32, R*0.08, sx, sy, R
+  );
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(1, '#c3ccda');
+
+  ctx.beginPath();
+  ctx.arc(sx, sy, R, 0, TAU);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.lineWidth = Math.max(1.4, R * 0.075);
+  ctx.strokeStyle = '#1b2230';
   ctx.stroke();
-  ctx.fillStyle='rgba(0,255,180,0.95)';
-  ctx.beginPath();ctx.arc(cx,cy,1.6,0,TAU);ctx.fill();
-  ctx.strokeStyle='rgba(0,255,180,0.18)';
-  ctx.lineWidth=1;
-  ctx.beginPath();ctx.arc(cx,cy,22,0,TAU);ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(sx, sy, R * 0.66, 0, TAU);
+  ctx.fillStyle = '#ff3b4e'; ctx.fill();
+
+  ctx.beginPath(); ctx.arc(sx, sy, R * 0.42, 0, TAU);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+
+  ctx.beginPath(); ctx.arc(sx, sy, R * 0.20, 0, TAU);
+  ctx.fillStyle = '#ff3b4e'; ctx.fill();
 }
 
-const uiScore=document.getElementById('uiScore');
-const uiTime=document.getElementById('uiTime');
-const uiAcc=document.getElementById('uiAcc');
-const hudCache={score:-1,time:-1,acc:''};
+/* ---------------- 第一人称枪械模型 ---------------- */
+function drawWeapon(scopedSmall){
+  const t = performance.now() / 1000;
+  const breatheX = Math.sin(t * 1.7) * 3.2;
+  const breatheY = Math.cos(t * 2.2) * 2.4;
+
+  const scale = clamp(H / 500, 0.72, 1.15);
+
+  let baseX = W - 190 * scale + breatheX + gunSway.x;
+  let baseY = H - 78 * scale + breatheY + gunSway.y + recoil * 16;
+
+  if (scopedSmall){
+    baseX -= 70 * scale;
+    baseY += 28 * scale;
+  } else if (S.scope === 'red'){
+    baseX -= 24 * scale;
+    baseY += 6 * scale;
+  }
+
+  ctx.save();
+  ctx.translate(baseX, baseY);
+  ctx.scale(scale, scale);
+  ctx.rotate(-0.34 - recoil * 0.08);
+
+  // 枪托
+  ctx.fillStyle = '#171c25';
+  ctx.beginPath();
+  ctx.moveTo(95, -12);
+  ctx.lineTo(178, 8);
+  ctx.lineTo(176, 36);
+  ctx.lineTo(92, 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(120,140,170,.35)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // 机匣
+  const mg = ctx.createLinearGradient(0, -30, 0, 35);
+  mg.addColorStop(0, '#3b4558');
+  mg.addColorStop(0.5, '#242c3a');
+  mg.addColorStop(1, '#141922');
+  ctx.fillStyle = mg;
+
+  ctx.beginPath();
+  ctx.moveTo(-22, -24);
+  ctx.lineTo(98, -20);
+  ctx.lineTo(102, 22);
+  ctx.lineTo(-18, 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(150,175,210,.28)';
+  ctx.stroke();
+
+  // 护木 / 导轨
+  ctx.fillStyle = '#1d2430';
+  ctx.beginPath();
+  ctx.moveTo(-98, -21);
+  ctx.lineTo(-22, -24);
+  ctx.lineTo(-18, 8);
+  ctx.lineTo(-94, 6);
+  ctx.closePath();
+  ctx.fill();
+
+  // 导轨槽
+  ctx.strokeStyle = 'rgba(120,145,180,.35)';
+  ctx.lineWidth = 1.4;
+  for (let x = -92; x <= -28; x += 11){
+    ctx.beginPath();
+    ctx.moveTo(x, -18);
+    ctx.lineTo(x, -4);
+    ctx.stroke();
+  }
+
+  // 枪管
+  ctx.fillStyle = '#2b3444';
+  ctx.beginPath();
+  ctx.moveTo(-162, -16);
+  ctx.lineTo(-96, -16);
+  ctx.lineTo(-96, -2);
+  ctx.lineTo(-162, -4);
+  ctx.closePath();
+  ctx.fill();
+
+  // 枪口
+  ctx.fillStyle = '#11151c';
+  ctx.fillRect(-172, -18, 12, 16);
+
+  // 弹匣
+  ctx.fillStyle = '#202735';
+  ctx.beginPath();
+  ctx.moveTo(12, 18);
+  ctx.lineTo(45, 22);
+  ctx.quadraticCurveTo(54, 55, 40, 82);
+  ctx.lineTo(12, 72);
+  ctx.quadraticCurveTo(22, 44, 12, 18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(130,155,190,.28)';
+  ctx.stroke();
+
+  // 握把
+  ctx.fillStyle = '#191f2a';
+  ctx.beginPath();
+  ctx.moveTo(66, 20);
+  ctx.lineTo(92, 24);
+  ctx.lineTo(82, 76);
+  ctx.lineTo(58, 66);
+  ctx.closePath();
+  ctx.fill();
+
+  // 瞄准镜 / 红点
+  ctx.fillStyle = '#121720';
+  ctx.fillRect(-32, -44, 68, 18);
+  ctx.fillStyle = '#1e2635';
+  ctx.fillRect(-22, -38, 48, 10);
+
+  // 镜片反光
+  const lensG = ctx.createLinearGradient(-26, -42, 18, -28);
+  lensG.addColorStop(0, 'rgba(60,180,255,.35)');
+  lensG.addColorStop(1, 'rgba(0,229,160,.12)');
+  ctx.fillStyle = lensG;
+  ctx.fillRect(-25, -42, 42, 6);
+
+  // 护木侧面装饰
+  ctx.fillStyle = 'rgba(0,229,160,.25)';
+  ctx.fillRect(-72, -13, 26, 3);
+
+  // 枪口焰
+  if (flash > 0.02){
+    const mx = -174;
+    const my = -10;
+    const f = flash;
+
+    const fg = ctx.createRadialGradient(mx, my, 2, mx - 18*f, my, 70*f);
+    fg.addColorStop(0, 'rgba(255,255,255,0.98)');
+    fg.addColorStop(0.25, 'rgba(255,220,110,0.92)');
+    fg.addColorStop(0.65, 'rgba(255,120,40,0.55)');
+    fg.addColorStop(1, 'rgba(255,80,20,0)');
+
+    ctx.fillStyle = fg;
+    ctx.beginPath();
+    ctx.arc(mx - 10*f, my, 64*f, 0, TAU);
+    ctx.fill();
+
+    // 星芒
+    ctx.strokeStyle = `rgba(255,245,200,${0.9*f})`;
+    ctx.lineWidth = 3 * f;
+    ctx.beginPath();
+    for (let i=0;i<5;i++){
+      const ang = (i / 5) * TAU + 0.4;
+      const len = (42 + (i % 2) * 18) * f;
+      ctx.moveTo(mx, my);
+      ctx.lineTo(mx + Math.cos(ang) * len * -1, my + Math.sin(ang) * len * 0.6);
+    }
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/* ---------------- 准星与倍镜 ---------------- */
+function drawSight(){
+  const cx = W/2, cy = H/2;
+  const isHighZoom = ['x2','x3','x4','x6','x8'].includes(S.scope);
+
+  if (S.scope === 'red'){
+    // 红点准星
+    ctx.strokeStyle = 'rgba(0,255,180,0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 18, 0, TAU);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ff3b4e';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2.6, 0, TAU);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255,60,80,0.45)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 6.5, 0, TAU);
+    ctx.stroke();
+    return;
+  }
+
+  if (isHighZoom){
+    // 高倍镜十字线
+    ctx.strokeStyle = 'rgba(210,235,255,0.78)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 120, cy); ctx.lineTo(cx - 18, cy);
+    ctx.moveTo(cx + 18, cy);  ctx.lineTo(cx + 120, cy);
+    ctx.moveTo(cx, cy - 120); ctx.lineTo(cx, cy - 18);
+    ctx.moveTo(cx, cy + 18);  ctx.lineTo(cx, cy + 120);
+    ctx.stroke();
+
+    // 刻度
+    for (let i = 1; i <= 4; i++){
+      const d = i * 22;
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy + d); ctx.lineTo(cx + 4, cy + d);
+      ctx.moveTo(cx - d, cy - 4); ctx.lineTo(cx - d, cy + 4);
+      ctx.moveTo(cx + d, cy - 4); ctx.lineTo(cx + d, cy + 4);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(0,255,180,0.95)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.5, 0, TAU);
+    ctx.fill();
+    return;
+  }
+
+  // 不开镜准星
+  const gap = 4, len = 11;
+  ctx.strokeStyle = 'rgba(0,255,180,0.92)';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - gap - len, cy); ctx.lineTo(cx - gap, cy);
+  ctx.moveTo(cx + gap, cy);       ctx.lineTo(cx + gap + len, cy);
+  ctx.moveTo(cx, cy - gap - len); ctx.lineTo(cx, cy - gap);
+  ctx.moveTo(cx, cy + gap);       ctx.lineTo(cx, cy + gap + len);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(0,255,180,0.95)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 1.6, 0, TAU);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(0,255,180,0.18)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, TAU);
+  ctx.stroke();
+}
+
+function drawScopeOverlay(){
+  const cx = W/2, cy = H/2;
+  const R = Math.min(W, H) * 0.44;
+
+  // 外部暗角遮罩
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, H);
+  ctx.arc(cx, cy, R, 0, TAU, true);
+  ctx.fillStyle = 'rgba(0,0,0,0.78)';
+  ctx.fill('evenodd');
+  ctx.restore();
+
+  // 镜筒边框
+  ctx.strokeStyle = 'rgba(10,14,20,0.95)';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R + 5, 0, TAU);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(110,140,180,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, TAU);
+  ctx.stroke();
+
+  // 镜片轻微暗角
+  const vg = ctx.createRadialGradient(cx, cy, R * 0.45, cx, cy, R);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+  ctx.fillStyle = vg;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, TAU);
+  ctx.fill();
+}
+
+/* ---------------- HUD ---------------- */
+const uiScore = document.getElementById('uiScore');
+const uiTime = document.getElementById('uiTime');
+const uiAcc = document.getElementById('uiAcc');
+const hudCache = {score:-1, time:-1, acc:''};
 
 function updateHUD(){
-  const sc=Math.round(game.score);
-  const tm=Math.ceil(game.time);
-  const acc=game.shots>0?Math.round(game.hits/game.shots*100)+'%':'—';
-  if(sc!==hudCache.score){hudCache.score=sc;uiScore.textContent=sc;}
-  if(tm!==hudCache.time){hudCache.time=tm;uiTime.textContent=tm;}
-  if(acc!==hudCache.acc){hudCache.acc=acc;uiAcc.textContent=acc;}
+  const sc = Math.round(game.score);
+  const tm = Math.ceil(game.time);
+  const acc = game.shots > 0 ? Math.round(game.hits / game.shots * 100) + '%' : '—';
+
+  if (sc !== hudCache.score){ hudCache.score = sc; uiScore.textContent = sc; }
+  if (tm !== hudCache.time){ hudCache.time = tm; uiTime.textContent = tm; }
+  if (acc !== hudCache.acc){ hudCache.acc = acc; uiAcc.textContent = acc; }
 }
 
+/* ---------------- 训练留档系统 ---------------- */
+const RECORD_KEY = 'aimlab.records.v11';
+
+let recordState = {
+  careerBest: null,
+  slots: [] // 最多 5 条
+};
+
+function loadRecords(){
+  try{
+    const raw = localStorage.getItem(RECORD_KEY);
+    if (raw){
+      const o = JSON.parse(raw);
+      if (o && typeof o === 'object'){
+        recordState.careerBest = o.careerBest || null;
+        recordState.slots = Array.isArray(o.slots) ? o.slots.slice(0, 5) : [];
+      }
+    }
+  }catch(_){}
+}
+
+function saveRecords(){
+  try{
+    localStorage.setItem(RECORD_KEY, JSON.stringify(recordState));
+  }catch(_){}
+}
+
+function fmtTime(ts){
+  try{
+    const d = new Date(ts);
+    const mm = String(d.getMonth() + 1).padStart(2,'0');
+    const dd = String(d.getDate()).padStart(2,'0');
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mi = String(d.getMinutes()).padStart(2,'0');
+    return `${mm}-${dd} ${hh}:${mi}`;
+  }catch(_){ return '—'; }
+}
+
+function addArchiveRecord(rec){
+  // 仅 30 秒训练写入留档
+  if (rec.duration !== 30) return { archived:false, newBest:false };
+
+  let newBest = false;
+
+  if (!recordState.careerBest || rec.score > recordState.careerBest.score){
+    recordState.careerBest = Object.assign({}, rec);
+    newBest = true;
+  }
+
+  recordState.slots.unshift(Object.assign({}, rec));
+
+  // 上限 5 次；超出时淘汰最旧且非生涯最高纪录
+  while (recordState.slots.length > 5){
+    let removeIdx = -1;
+    for (let i = recordState.slots.length - 1; i >= 0; i--){
+      const s = recordState.slots[i];
+      const isBest = recordState.careerBest &&
+        s.ts === recordState.careerBest.ts &&
+        s.score === recordState.careerBest.score;
+      if (!isBest){ removeIdx = i; break; }
+    }
+    if (removeIdx < 0) removeIdx = recordState.slots.length - 1;
+    recordState.slots.splice(removeIdx, 1);
+  }
+
+  saveRecords();
+  renderRecordsUI();
+  return { archived:true, newBest };
+}
+
+function renderRecordsUI(){
+  // 开始页生涯最高
+  const startBestVal = document.getElementById('startBestVal');
+  if (recordState.careerBest){
+    const b = recordState.careerBest;
+    startBestVal.textContent = `${b.score} 分 / ${b.acc}%`;
+  } else {
+    startBestVal.textContent = '暂无';
+  }
+
+  // 留档弹窗
+  const bestBox = document.getElementById('careerBestBox');
+  const listBox = document.getElementById('recordList');
+
+  if (recordState.careerBest){
+    const b = recordState.careerBest;
+    bestBox.innerHTML = `
+      <div class="rec-best">
+        <div class="tag">★ 生涯最高纪录（永久保留）</div>
+        <div class="val">${b.score} 分</div>
+        <div class="meta">命中率 ${b.acc}% · 爆头 ${b.heads} · ${b.modeName} · ${b.scopeLabel} · ${fmtTime(b.ts)}</div>
+      </div>
+    `;
+  } else {
+    bestBox.innerHTML = `
+      <div class="rec-best">
+        <div class="tag">★ 生涯最高纪录</div>
+        <div class="val" style="color:#8894ab;font-size:16px;">暂无留档</div>
+        <div class="meta">完成一次 30 秒训练后自动记录</div>
+      </div>
+    `;
+  }
+
+  if (recordState.slots.length === 0){
+    listBox.innerHTML = `<div class="log-item">暂无历史留档（最多保留 5 次）</div>`;
+  } else {
+    listBox.innerHTML = recordState.slots.map((r, idx)=>{
+      const isBest = recordState.careerBest &&
+        r.ts === recordState.careerBest.ts &&
+        r.score === recordState.careerBest.score;
+      return `
+        <div class="rec-item">
+          <div class="l">
+            #${idx + 1} ${isBest ? '★ 生涯最高' : r.modeName}
+            <small>${r.scopeLabel} · ${r.fpsLabel} · ${fmtTime(r.ts)}</small>
+          </div>
+          <div class="r">
+            ${r.score}
+            <small>${r.acc}% · 爆头${r.heads}</small>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+/* ---------------- 游戏流程 ---------------- */
 function startGame(){
-  targets=[];effects=[];cam.yaw=0;cam.pitch=0;
-  game.running=true;game.time=S.duration;
-  game.score=0;game.shots=0;game.hits=0;game.heads=0;game.combo=0;
-  hudCache.score=-1;hudCache.time=-1;hudCache.acc='';
+  ensureAudio();
+  tryForceLandscapeLock();
+
+  targets = [];
+  effects = [];
+  cam.yaw = 0;
+  cam.pitch = 0;
+  recoil = 0;
+  flash = 0;
+  gunSway = {x:0, y:0};
+
+  game.running = true;
+  game.time = S.duration;
+  game.score = 0;
+  game.shots = 0;
+  game.hits = 0;
+  game.heads = 0;
+  game.combo = 0;
+
+  hudCache.score = -1;
+  hudCache.time = -1;
+  hudCache.acc = '';
+
   document.getElementById('startScreen').classList.add('hide');
   document.getElementById('endScreen').classList.add('hide');
-  maintainTargets();updateHUD();
+  document.getElementById('recordsScreen').classList.add('hide');
+  document.getElementById('panel').classList.remove('open');
+
+  applyOrientation();
+  maintainTargets();
+  updateHUD();
 }
 
 function endGame(){
-  game.running=false;targets=[];
-  const acc=game.shots>0?Math.round(game.hits/game.shots*100):0;
-  document.getElementById('esScore').textContent=Math.round(game.score);
-  document.getElementById('esAcc').textContent=acc+'%';
-  document.getElementById('esHead').textContent=game.heads;
-  document.getElementById('esShots').textContent=game.shots;
-  document.getElementById('endSub').textContent=
-    `${MODES[S.mode].name} · ${S.platform==='ios'?'iOS':'Android'} ${S.fps}FPS · ${S.res==='native'?'原生':'1080p'}`;
+  if (!game.running) return;
+  game.running = false;
+  stopFire();
+  targets = [];
+
+  const acc = game.shots > 0 ? Math.round(game.hits / game.shots * 100) : 0;
+  const score = Math.round(game.score);
+
+  const modeObj = MODES[S.mode];
+  const scopeObj = SCOPES.find(x=>x.id===S.scope) || SCOPES[0];
+  const fpsLabel = S.fps === 'unlimited' ? '不限' : (S.fps + 'FPS');
+
+  const rec = {
+    ts: Date.now(),
+    score,
+    acc,
+    heads: game.heads,
+    shots: game.shots,
+    hits: game.hits,
+    duration: S.duration,
+    mode: S.mode,
+    modeName: modeObj.name,
+    scope: S.scope,
+    scopeLabel: scopeObj.label + ' ' + scopeObj.zoom,
+    fps: S.fps,
+    fpsLabel,
+    platform: S.platform
+  };
+
+  let archiveRes = { archived:false, newBest:false };
+
+  if (S.duration === 30){
+    archiveRes = addArchiveRecord(rec);
+  }
+
+  document.getElementById('esScore').textContent = score;
+  document.getElementById('esAcc').textContent = acc + '%';
+  document.getElementById('esHead').textContent = game.heads;
+  document.getElementById('esShots').textContent = game.shots;
+
+  document.getElementById('endSub').textContent =
+    `${modeObj.name} · ${S.platform === 'ios' ? 'iOS' : 'Android'} ${S.fps === 'unlimited' ? '不限帧' : S.fps + 'FPS'} · ${S.res === 'native' ? '原生' : '1080p'}`;
+
+  const note = document.getElementById('endArchiveNote');
+  if (S.duration === 30){
+    if (archiveRes.newBest){
+      note.innerHTML = `★ <b style="color:#ffd166;">刷新生涯最高纪录！</b> 已存入留档（上限 5 次，生涯最高永久保留）`;
+    } else {
+      note.textContent = '已存入训练留档（上限 5 次，仅生涯最高纪录永久保留）';
+    }
+  } else {
+    note.textContent = '60 秒练习模式不计入留档；切回 30 秒模式可保存纪录';
+  }
+
+  renderRecordsUI();
   document.getElementById('endScreen').classList.remove('hide');
 }
 
-function save(){try{localStorage.setItem('aimlab.settings.v1',JSON.stringify(S));}catch(_){}}
-function load(){
+function goHome(){
+  game.running = false;
+  stopFire();
+  targets = [];
+  document.getElementById('endScreen').classList.add('hide');
+  document.getElementById('recordsScreen').classList.add('hide');
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('startScreen').classList.remove('hide');
+  renderRecordsUI();
+}
+
+/* ---------------- 设置持久化 ---------------- */
+function saveSettings(){
   try{
-    const raw=localStorage.getItem('aimlab.settings.v1');
-    if(raw){
-      const o=JSON.parse(raw);Object.assign(S,o);
-      S.sens=Object.assign({hip:100,red:100,x2:100,x3:100,x4:100,x6:100,x8:100},o.sens||{});
+    localStorage.setItem('aimlab.settings.v11', JSON.stringify(S));
+  }catch(_){}
+}
+
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem('aimlab.settings.v11') ||
+                localStorage.getItem('aimlab.settings.v1');
+    if (raw){
+      const o = JSON.parse(raw);
+      Object.assign(S, o);
+      S.sens = Object.assign(
+        {hip:100,red:100,x2:100,x3:100,x4:100,x6:100,x8:100},
+        o.sens || {}
+      );
     }
   }catch(_){}
   fixFps();
 }
+
 function fixFps(){
-  const opts=FPS_OPTIONS[S.platform]||FPS_OPTIONS.ios;
-  if(!opts.includes(S.fps)) S.fps=opts[opts.length-1];
+  const opts = FPS_OPTIONS[S.platform] || FPS_OPTIONS.ios;
+  if (!opts.includes(S.fps)){
+    S.fps = opts.includes(120) ? 120 : opts[0];
+  }
 }
 
-const segFps=document.getElementById('segFps');
+/* ---------------- 设置 UI ---------------- */
+const segFps = document.getElementById('segFps');
+
 function renderFpsSeg(){
-  const opts=FPS_OPTIONS[S.platform];
-  segFps.innerHTML='';
+  const opts = FPS_OPTIONS[S.platform];
+  segFps.innerHTML = '';
   opts.forEach(f=>{
-    const b=document.createElement('button');
-    b.dataset.v=f;b.textContent=f;
-    if(f===S.fps)b.classList.add('on');
+    const b = document.createElement('button');
+    b.dataset.v = String(f);
+    b.textContent = FPS_LABEL[f] || String(f);
+    if (String(f) === String(S.fps)) b.classList.add('on');
     segFps.appendChild(b);
   });
 }
 
 function renderSensList(){
-  const wrap=document.getElementById('sensList');
-  wrap.innerHTML='';
+  const wrap = document.getElementById('sensList');
+  wrap.innerHTML = '';
   SCOPES.forEach(sc=>{
-    const row=document.createElement('div');
-    row.className='row';
-    row.innerHTML=`<span class="rn">${sc.label}</span>
-      <input type="range" min="1" max="300" step="1" value="${S.sens[sc.id]}" data-scope="${sc.id}">
-      <span class="rv" data-val="${sc.id}">${S.sens[sc.id]}</span>`;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML =
+      `<span class="rn">${sc.label}</span>` +
+      `<input type="range" min="1" max="300" step="1" value="${S.sens[sc.id]}" data-scope="${sc.id}">` +
+      `<span class="rv" data-val="${sc.id}">${S.sens[sc.id]}</span>`;
     wrap.appendChild(row);
   });
 }
 
 function syncUI(){
   document.querySelectorAll('.seg').forEach(seg=>{
-    const key=seg.dataset.key;
-    if(key==='fps')return;
+    const key = seg.dataset.key;
+    if (key === 'fps') return;
     seg.querySelectorAll('button').forEach(b=>{
-      b.classList.toggle('on',b.dataset.v===String(S[key]));
+      b.classList.toggle('on', b.dataset.v === String(S[key]));
     });
   });
   renderFpsSeg();
-  const sc=SCOPES.find(x=>x.id===S.scope)||SCOPES[0];
-  document.getElementById('btnScope').textContent=sc.zoom;
+
+  const sc = SCOPES.find(x=>x.id===S.scope) || SCOPES[0];
+  document.getElementById('btnScope').textContent = sc.zoom;
+
   document.querySelectorAll('#modeSel button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.mode===S.mode);
+    b.classList.toggle('active', b.dataset.mode === S.mode);
   });
 }
 
+/* ---------------- 更新公告 ---------------- */
+function renderChangelog(){
+  const box = document.getElementById('logList');
+  box.innerHTML = '';
+  CHANGELOG.forEach(entry=>{
+    entry.items.forEach(txt=>{
+      const d = document.createElement('div');
+      d.className = 'log-item';
+      d.innerHTML = txt;
+      box.appendChild(d);
+    });
+  });
+}
+
+function showChangelog(markSeen){
+  renderChangelog();
+  document.getElementById('updateScreen').classList.remove('hide');
+  if (markSeen){
+    try{ localStorage.setItem('aimlab.seenVersion', APP_VERSION); }catch(_){}
+  }
+}
+
+/* ---------------- 事件绑定 ---------------- */
 document.querySelectorAll('.seg').forEach(seg=>{
-  seg.addEventListener('click',e=>{
-    const btn=e.target.closest('button');if(!btn)return;
-    const key=seg.dataset.key;
-    let v=btn.dataset.v;
-    if(key==='fps'||key==='duration') v=parseInt(v,10);
-    S[key]=v;
-    if(key==='platform') fixFps();
-    if(key==='res') resize();
-    syncUI();save();
+  seg.addEventListener('click', e=>{
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const key = seg.dataset.key;
+    let v = btn.dataset.v;
+
+    if (key === 'duration'){
+      v = parseInt(v, 10);
+    } else if (key === 'fps'){
+      v = (v === 'unlimited') ? 'unlimited' : parseInt(v, 10);
+    }
+
+    S[key] = v;
+
+    if (key === 'platform'){
+      fixFps();
+    }
+    if (key === 'res'){
+      resizeCanvas();
+    }
+
+    ensureAudio();
+    playClick(640);
+    syncUI();
+    saveSettings();
   });
 });
 
-document.getElementById('sensList').addEventListener('input',e=>{
-  const el=e.target;if(!el.dataset.scope)return;
-  const id=el.dataset.scope;
-  S.sens[id]=parseInt(el.value,10);
-  const lab=document.querySelector(`[data-val="${id}"]`);
-  if(lab)lab.textContent=el.value;
-  save();
+document.getElementById('sensList').addEventListener('input', e=>{
+  const el = e.target;
+  if (!el.dataset.scope) return;
+  const id = el.dataset.scope;
+  S.sens[id] = parseInt(el.value, 10);
+  const lab = document.querySelector(`[data-val="${id}"]`);
+  if (lab) lab.textContent = el.value;
+  saveSettings();
 });
 
-document.getElementById('btnScope').addEventListener('click',()=>{
-  const i=SCOPES.findIndex(x=>x.id===S.scope);
-  S.scope=SCOPES[(i+1)%SCOPES.length].id;
-  syncUI();save();
+document.getElementById('btnScope').addEventListener('click', ()=>{
+  ensureAudio();
+  playClick(720);
+  const i = SCOPES.findIndex(x=>x.id===S.scope);
+  S.scope = SCOPES[(i + 1) % SCOPES.length].id;
+  syncUI();
+  saveSettings();
 });
 
-document.getElementById('btnGear').addEventListener('click',()=>{
+document.getElementById('btnGear').addEventListener('click', ()=>{
+  ensureAudio();
+  playClick(560);
   document.getElementById('panel').classList.add('open');
 });
-document.getElementById('pclose').addEventListener('click',()=>{
+
+document.getElementById('pclose').addEventListener('click', ()=>{
   document.getElementById('panel').classList.remove('open');
 });
 
-document.getElementById('modeSel').addEventListener('click',e=>{
-  const btn=e.target.closest('button');if(!btn)return;
-  S.mode=btn.dataset.mode;syncUI();save();
+document.getElementById('modeSel').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  ensureAudio();
+  playClick(680);
+  S.mode = btn.dataset.mode;
+  syncUI();
+  saveSettings();
 });
 
-document.getElementById('btnStart').addEventListener('click',startGame);
-document.getElementById('btnAgain').addEventListener('click',startGame);
+document.getElementById('btnStart').addEventListener('click', startGame);
+document.getElementById('btnAgain').addEventListener('click', startGame);
+document.getElementById('btnHome').addEventListener('click', goHome);
 
-window.addEventListener('resize',resize);
-window.addEventListener('orientationchange',()=>setTimeout(resize,180));
+document.getElementById('btnRecords').addEventListener('click', ()=>{
+  renderRecordsUI();
+  document.getElementById('recordsScreen').classList.remove('hide');
+});
+document.getElementById('btnEndRecords').addEventListener('click', ()=>{
+  renderRecordsUI();
+  document.getElementById('recordsScreen').classList.remove('hide');
+});
+document.getElementById('btnRecClose').addEventListener('click', ()=>{
+  document.getElementById('recordsScreen').classList.add('hide');
+});
 
-load();resize();renderFpsSeg();renderSensList();syncUI();updateHUD();
+document.getElementById('btnChangelog').addEventListener('click', ()=>{
+  showChangelog(false);
+});
+document.getElementById('btnLogClose').addEventListener('click', ()=>{
+  document.getElementById('updateScreen').classList.add('hide');
+});
+
+/* ---------------- 窗口变化 ---------------- */
+window.addEventListener('resize', ()=>{
+  applyOrientation();
+});
+window.addEventListener('orientationchange', ()=>{
+  setTimeout(applyOrientation, 180);
+});
+
+/* ---------------- 启动 ---------------- */
+loadSettings();
+loadRecords();
+applyOrientation();
+renderFpsSeg();
+renderSensList();
+syncUI();
+renderRecordsUI();
+updateHUD();
+
+// 每次版本更新首次进入自动弹公告
+try{
+  const seen = localStorage.getItem('aimlab.seenVersion');
+  if (seen !== APP_VERSION){
+    showChangelog(true);
+  }
+}catch(_){}
+
 requestAnimationFrame(loop);
 </script>
 </body>
