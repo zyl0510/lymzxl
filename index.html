@@ -1,1135 +1,341 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>芮娜 · 单机网页版</title>
+<title>NEON VEIL</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;color:#e8e8f0;touch-action:none;user-select:none;-webkit-user-select:none}
-  #game{position:fixed;inset:0;display:block}
-  .hud{position:fixed;pointer-events:none;z-index:10;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-  #topBar{top:env(safe-area-inset-top,8px);left:0;right:0;display:flex;justify-content:center;gap:18px;font-size:13px;letter-spacing:.5px;opacity:.9}
-  #hpBar{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:150px;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;z-index:11}
-  #hpFill{height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ff8fa3);transition:width .12s;border-radius:4px}
-  #hpText{position:fixed;left:14px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px;z-index:11;opacity:.85}
-  #crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;z-index:9;pointer-events:none}
-  #crosshair::before,#crosshair::after{content:"";position:absolute;background:#7dffb3;box-shadow:0 0 4px rgba(125,255,179,.8)}
-  #crosshair::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
-  #crosshair::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
-  #ammo{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:15px;z-index:11;text-align:right}
-  #ammo span{font-size:22px;color:#7dffb3}
-  /* 触控按钮 */
-  .btn{position:fixed;z-index:20;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.22);color:#e8e8f0;font-size:13px;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;touch-action:none}
-  .btn:active{background:rgba(125,255,179,.22);border-color:#7dffb3}
-  #fireBtn{right:20px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:74px;height:74px;font-size:15px;background:rgba(255,77,109,.18);border-color:rgba(255,77,109,.5)}
-  #reloadBtn{right:104px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:11px}
-  #cBtn{left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:50px;height:50px;font-size:11px}
-  #qBtn{left:50%;bottom:calc(156px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:50px;height:50px;font-size:11px}
-  #eBtn{left:calc(50% + 58px);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:50px;height:50px;font-size:11px}
-  #xBtn{right:20px;bottom:calc(176px + env(safe-area-inset-bottom,0px));width:58px;height:58px;font-size:12px;background:rgba(170,100,255,.18);border-color:rgba(170,100,255,.55)}
-  #joystick{position:fixed;left:26px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);z-index:20;touch-action:none}
-  #stick{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.35);transform:translate(-50%,-50%);transition:transform .04s}
-  /* 开始 / 结算 */
-  #overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1a1025,#07070c);text-align:center;padding:24px}
-  #overlay h1{font-size:30px;letter-spacing:2px;margin-bottom:6px;color:#c9a6ff}
-  #overlay p{font-size:13px;opacity:.75;margin-bottom:20px;line-height:1.6;max-width:340px}
-  #startBtn{padding:14px 44px;border-radius:30px;border:1.5px solid #7dffb3;background:rgba(125,255,179,.12);color:#7dffb3;font-size:16px;font-weight:700;letter-spacing:1px;pointer-events:auto}
-  #startBtn:active{background:rgba(125,255,179,.25)}
-  #result{display:none;margin-top:16px;font-size:13px;line-height:1.8;opacity:.9}
-  #empressOverlay{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:inset 0 0 120px rgba(150,80,255,.55)}
-  #empressOverlay.on{opacity:1}
-  .abilityHud{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(214px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:11;font-size:10px;letter-spacing:.5px;opacity:.75}
-  .abilityHud span{padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.08)}
-  .abilityHud span.ready{color:#7dffb3}
-  .abilityHud span.cooldown{color:#ff8fa3;opacity:.6}
-  #toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:30;font-size:13px;font-weight:700;color:#7dffb3;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;white-space:nowrap}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b16;touch-action:none;font-family:-apple-system,sans-serif}
+canvas{width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;color:white}
+.top{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:3px;color:#d7c4ff}
+.stats{text-align:right;font-size:12px}
+#hint{position:absolute;top:14%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:#d9d1ff}
+#bottom{position:absolute;bottom:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end}
+.panel{background:#11182acc;border:1px solid #b9a1ff55;border-radius:12px;padding:10px}
+.small{font-size:10px;color:#aaa7c4}
+.bar{height:6px;background:#302b47;border-radius:9px;margin-top:5px;width:110px;overflow:hidden}
+.fill{height:100%;background:#a77aff;width:100%}
+#skills{display:flex;gap:9px;pointer-events:auto}
+.skill{width:60px;height:60px;border-radius:50%;border:1px solid #d4c2ff88;background:#29203f;color:white;font-size:11px}
+.skill b{display:block;font-size:18px;color:#d8c5ff}
+#stick{position:fixed;left:24px;bottom:30px;width:116px;height:116px;border-radius:50%;background:#c8b7ff18;border:1px solid #d6caff55;touch-action:none}
+#nub{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#bda2ff88;border:1px solid white}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#090b19ee;color:white;text-align:center;z-index:5}
+.card{padding:28px;border:1px solid #bca4ff66;border-radius:18px;background:#111426;width:85%;max-width:420px}
+h1{letter-spacing:5px;color:#d9c4ff}
+.sub{font-size:13px;color:#b8b4ce;line-height:1.8}
+#play{margin-top:18px;border:0;border-radius:9px;padding:13px 30px;background:#9668e9;color:white;font-weight:bold}
+#rotate{display:none;position:fixed;inset:0;z-index:8;background:#080b16;color:white;place-items:center;text-align:center}
+@media(orientation:portrait){#rotate{display:grid}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
-
-<div class="hud" id="topBar">
-  <span id="roundLabel">回合 1</span>
-  <span id="enemyLabel">敌人 0</span>
-  <span id="timerLabel">01:40</span>
+<div id="hud">
+<div class="top">
+<div class="logo">NEON VEIL / SOLO</div>
+<div class="stats"><span id="score">能量 0</span><br><span id="clock">01:30</span></div>
 </div>
-
-<div id="crosshair"></div>
-<div id="hpBar"><div id="hpFill"></div></div>
-<div id="hpText">HP 100</div>
-<div id="ammo"><span id="ammoCur">25</span> / <span id="ammoMax">25</span></div>
-
-<div id="joystick"><div id="stick"></div></div>
-<button class="btn" id="fireBtn">开火</button>
-<button class="btn" id="reloadBtn">换弹</button>
-<button class="btn" id="cBtn">睥睨</button>
-<button class="btn" id="qBtn">噬尽</button>
-<button class="btn" id="eBtn">逐散</button>
-<button class="btn" id="xBtn">女皇</button>
-
-<div class="abilityHud">
-  <span id="cdC">C 睥睨</span>
-  <span id="cdQ">Q 噬尽</span>
-  <span id="cdE">E 逐散</span>
-  <span id="cdX">X 女皇</span>
+<div id="hint">收集光球 · 躲避机器人 · 使用技能</div>
+<div id="bottom">
+<div class="panel">
+<div class="small">护盾能量</div>
+<div class="bar"><div class="fill" id="health"></div></div>
+<div class="small" id="status">状态稳定</div>
 </div>
-
-<div id="empressOverlay"></div>
-<div id="toast"></div>
-
-<div id="overlay">
-  <h1>芮娜 · REYNA</h1>
-  <p>
-    单机网页版 · 请横屏游玩<br>
-    左半屏摇杆移动 · 右半屏拖拽瞄准<br>
-    右下角按钮：开火 / 换弹 / 技能<br><br>
-    <b>核心机制</b>：对敌人造成伤害后 3 秒内击杀，留下魂珠；靠近魂珠按 Q 治疗，按 E 进入无形。<br>
-    女皇旨令激活时，噬尽自动施放，魂珠无限。
-  </p>
-  <button id="startBtn">开始游戏</button>
-  <div id="result"></div>
+<div id="skills">
+<button class="skill" id="dash"><b>✦</b>闪跃</button>
+<button class="skill" id="pulse"><b>◉</b>脉冲</button>
 </div>
-
+</div>
+</div>
+<div id="stick"><div id="nub"></div></div>
+<div id="start">
+<div class="card">
+<h1>NEON VEIL</h1>
+<div class="sub">雾港 · 训练区<br>收集能量核心，躲避巡游机器人。<br>原创单机竞技体验</div>
+<button id="play">进入训练场</button>
+<div class="sub">建议横屏游玩</div>
+</div>
+</div>
+<div id="rotate">请将 iPhone 横过来</div>
 <script>
-// ============================================================
-// 芮娜 单机网页版 · 单文件实现
-// 目标：在 iOS Safari 触屏上还原 Valorant 芮娜的核心单机循环
-// 技术：Three.js 不可用（单文件限制），使用原生 Canvas 2D + 简化的伪 3D 射线投射
-// 为什么不用 Three.js：iOS Safari 对 WebGL 内存和单文件体积敏感，
-// 且 Pointer Lock 不可用，纯 2D 射线投射在移动端帧率更稳、代码更短、可离线运行。
-// ============================================================
+(()=>{
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+let W,H,dpr,last=0,elapsed=0,score=0,energy=100;
+let active=false;
+const player={x:0,y:0,vx:0,vy:0,face:0,inv:0};
+let bots=[],orbs=[],particles=[];
+let joy={x:0,y:0},keys={},audio=null;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-
-// ---------- 世界常量 ----------
-const TILE = 4;                 // 每格 4 米
-const MAP_W = 24, MAP_H = 24;   // 24x24 格竞技场
-const PLAYER_SPEED = 5.4;       // m/s，Vandal 跑速
-const PLAYER_RADIUS = 0.45;     // 米
-const FOV = Math.PI / 2.6;      // 约 69°
-const MOVE_ACCEL = 40;
-
-// 芮娜技能数值（交叉核对来源）
-const REYNA = {
-  hp: 100,
-  maxOverheal: 150,
-  devourHeal: 50,
-  devourDuration: 3.0,          // 标准 3s，女皇下 2.5s
-  devourDurationEmpress: 2.5,
-  overhealDuration: 10.0,
-  dismissDuration: 1.5,
-  leerHp: 60,
-  leerDuration: 1.6,
-  leerWindup: 0.4,
-  empressDuration: 30.0,
-  empressFireRate: 1.10,
-  empressReloadRate: 1.10,
-  empressEquipRate: 1.10,
-  soulOrbDuration: 3.0,
-};
-
-// Vandal 数值
-const VANDAL = {
-  mag: 25,
-  reserve: 50,
-  fireRate: 9.75,               // 发/秒
-  reloadTime: 2.5,
-  headMul: 4,
-  bodyDmg: 40,
-  legDmg: 34,
-  runSpeed: 5.4,
-};
-
-// ---------- 游戏状态 ----------
-let W, H, dpr;
-let map = [];                   // 0 空地，1 墙，2 掩体，3 包点标记
-let player = {
-  x: 3.5 * TILE, y: 3.5 * TILE,
-  dir: 0,                       // 朝向弧度
-  vx: 0, vy: 0,
-  hp: 100, maxHp: 100,
-  armor: 0,
-  ammo: 25, reserve: 50,
-  reloading: 0,
-  fireCooldown: 0,
-  isDead: false,
-};
-let enemies = [];
-let soulOrbs = [];
-let leers = [];                 // 睥睨实体
-let particles = [];
-let round = 1;
-let enemiesToSpawn = 3;
-let enemiesKilledThisRound = 0;
-let roundTimer = 100;
-let gameActive = false;
-let empressUntil = 0;
-let empressActive = false;
-let devourActive = false, devourStart = 0, devourHealRemaining = 0;
-let overhealUntil = 0;
-let dismissUntil = 0;
-let lastTime = 0;
-
-// 输入
-const input = {
-  moveX: 0, moveY: 0,
-  lookDX: 0, lookDY: 0,
-  firing: false,
-  shift: false,
-};
-
-// ---------- 工具 ----------
-function rnd(a, b) { return a + Math.random() * (b - a); }
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-function dist(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
-function normAngle(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
-
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.opacity = '1';
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.style.opacity = '0', 900);
+function resize(){
+dpr=Math.min(devicePixelRatio||1,2);
+W=innerWidth;H=innerHeight;
+canvas.width=W*dpr;
+canvas.height=H*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-
-// ---------- 地图生成 ----------
-// 生成对称竞技场：外围墙、中间掩体、两个包点区域、连接通道
-function generateMap() {
-  map = [];
-  for (let y = 0; y < MAP_H; y++) {
-    const row = [];
-    for (let x = 0; x < MAP_W; x++) {
-      let v = 0;
-      // 外围墙
-      if (x === 0 || y === 0 || x === MAP_W - 1 || y === MAP_H - 1) v = 1;
-      row.push(v);
-    }
-    map.push(row);
-  }
-  // 内部掩体：用对称布局，避免出生点被堵
-  const cx = MAP_W >> 1, cy = MAP_H >> 1;
-  // 四个角区的大掩体
-  for (let y = 3; y <= 5; y++) for (let x = 3; x <= 5; x++) map[y][x] = 2;
-  for (let y = 3; y <= 5; y++) for (let x = MAP_W - 6; x <= MAP_W - 4; x++) map[y][x] = 2;
-  for (let y = MAP_H - 6; y <= MAP_H - 4; y++) for (let x = 3; x <= 5; x++) map[y][x] = 2;
-  for (let y = MAP_H - 6; y <= MAP_H - 4; y++) for (let x = MAP_W - 6; x <= MAP_W - 4; x++) map[y][x] = 2;
-  // 中央十字通道两侧的柱子
-  for (let i = 7; i <= 9; i++) { map[cy - 2][i] = 2; map[cy + 2][i] = 2; map[cy][i] = 0; }
-  for (let i = MAP_W - 10; i <= MAP_W - 8; i++) { map[cy - 2][i] = 2; map[cy + 2][i] = 2; map[cy][i] = 0; }
-  for (let i = 7; i <= 9; i++) { map[i][cx - 2] = 2; map[i][cx + 2] = 2; map[i][cx] = 0; }
-  for (let i = MAP_H - 10; i <= MAP_H - 8; i++) { map[i][cx - 2] = 2; map[i][cx + 2] = 2; map[i][cx] = 0; }
-  // 包点标记（A/B）—— 视觉提示，不参与逻辑
-  map[4][4] = 3; map[MAP_H - 5][MAP_W - 5] = 3;
-  // 清空出生点周围
-  for (let y = 2; y <= 4; y++) for (let x = 2; x <= 4; x++) map[y][x] = 0;
-  return map;
-}
-
-// 圆形碰撞：检查某点是否可站立
-function canStand(x, y, r = PLAYER_RADIUS) {
-  const minX = Math.floor((x - r) / TILE);
-  const maxX = Math.floor((x + r) / TILE);
-  const minY = Math.floor((y - r) / TILE);
-  const maxY = Math.floor((y + r) / TILE);
-  for (let ty = minY; ty <= maxY; ty++) {
-    for (let tx = minX; tx <= maxX; tx++) {
-      if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return false;
-      const cell = map[ty][tx];
-      if (cell === 1 || cell === 2) {
-        // 圆与方格 AABB 的最近点距离
-        const cx = clamp(x, tx * TILE, (tx + 1) * TILE);
-        const cy = clamp(y, ty * TILE, (ty + 1) * TILE);
-        if (dist(x, y, cx, cy) < r) return false;
-      }
-    }
-  }
-  return true;
-}
-
-// 射线与地图求交：返回最近命中距离和命中类型
-function castRay(ox, oy, angle, maxDist = 40) {
-  const dx = Math.cos(angle), dy = Math.sin(angle);
-  let d = 0;
-  const step = 0.08;
-  while (d < maxDist) {
-    d += step;
-    const x = ox + dx * d, y = oy + dy * d;
-    const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
-    if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return { dist: d, type: 1, x, y };
-    const cell = map[ty][tx];
-    if (cell === 1 || cell === 2) return { dist: d, type: cell, x, y };
-  }
-  return { dist: maxDist, type: 0, x: ox + dx * maxDist, y: oy + dy * maxDist };
-}
-
-// 视线是否被墙阻挡
-function hasLOS(ax, ay, bx, by) {
-  const d = dist(ax, ay, bx, by);
-  if (d < 0.01) return true;
-  const steps = Math.ceil(d / 0.25);
-  for (let i = 1; i < steps; i++) {
-    const t = i / steps;
-    const x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
-    const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
-    if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return false;
-    if (map[ty][tx] === 1 || map[ty][tx] === 2) return false;
-  }
-  return true;
-}
-
-// ---------- 玩家 ----------
-function resetPlayerForRound() {
-  player.x = 3.5 * TILE;
-  player.y = 3.5 * TILE;
-  player.dir = 0;
-  player.vx = 0; player.vy = 0;
-  player.hp = 100; player.maxHp = 100;
-  player.armor = 0;
-  player.ammo = VANDAL.mag;
-  player.reserve = VANDAL.reserve;
-  player.reloading = 0;
-  player.fireCooldown = 0;
-  player.isDead = false;
-  devourActive = false; devourHealRemaining = 0;
-  overhealUntil = 0;
-  dismissUntil = 0;
-  empressActive = false;
-  empressUntil = 0;
-  document.getElementById('empressOverlay').classList.remove('on');
-}
-
-function updatePlayer(dt) {
-  if (player.isDead) return;
-
-  // 女皇状态检查
-  const now = performance.now() / 1000;
-  if (empressActive && now > empressUntil) {
-    empressActive = false;
-    document.getElementById('empressOverlay').classList.remove('on');
-    toast('女皇旨令结束');
-  }
-
-  // 逐散：无形期间不能移动？Valorant 中逐散期间可以移动但不能射击/使用技能。
-  // 这里保留“可以移动”，但禁止开火和施放其他技能。
-  const intangible = now < dismissUntil;
-
-  // 移动
-  const speed = input.shift ? PLAYER_SPEED * 0.55 : PLAYER_SPEED;
-  const moveLen = Math.hypot(input.moveX, input.moveY);
-  if (moveLen > 0.05 && !intangible) {
-    const nx = input.moveX / moveLen, ny = input.moveY / moveLen;
-    // 相机朝向的“前方”是 (cos(dir), sin(dir))，右方是 (-sin(dir), cos(dir))
-    const fwdX = Math.cos(player.dir), fwdY = Math.sin(player.dir);
-    const rightX = -fwdY, rightY = fwdX;
-    const wx = (fwdX * ny + rightX * nx) * speed;
-    const wy = (fwdY * ny + rightY * nx) * speed;
-    const targetVx = wx, targetVy = wy;
-    const acc = MOVE_ACCEL * dt;
-    player.vx += clamp(targetVx - player.vx, -acc, acc);
-    player.vy += clamp(targetVy - player.vy, -acc, acc);
-  } else {
-    player.vx *= Math.pow(0.0001, dt);
-    player.vy *= Math.pow(0.0001, dt);
-  }
-
-  // 碰撞与位移
-  const stepX = player.vx * dt, stepY = player.vy * dt;
-  if (canStand(player.x + stepX, player.y)) player.x += stepX;
-  else player.vx = 0;
-  if (canStand(player.x, player.y + stepY)) player.y += stepY;
-  else player.vy = 0;
-
-  // 噬尽治疗：每秒 50/3 ≈ 16.67 HP
-  if (devourActive) {
-    const healRate = REYNA.devourHeal / (empressActive ? REYNA.devourDurationEmpress : REYNA.devourDuration);
-    const heal = Math.min(devourHealRemaining, healRate * dt);
-    devourHealRemaining -= heal;
-    applyHeal(heal);
-    if (devourHealRemaining <= 0.01) devourActive = false;
-  }
-
-  // 过量治疗到期
-  if (overhealUntil > 0 && now > overhealUntil && !empressActive) {
-    overhealUntil = 0;
-    if (player.hp > 100) player.hp = 100;
-  }
-
-  // 换弹
-  if (player.reloading > 0) {
-    player.reloading -= dt;
-    if (player.reloading <= 0) {
-      const need = VANDAL.mag - player.ammo;
-      const take = Math.min(need, player.reserve);
-      player.ammo += take;
-      player.reserve -= take;
-    }
-  }
-
-  // 开火冷却
-  if (player.fireCooldown > 0) player.fireCooldown -= dt;
-
-  // 自动开火
-  if (input.firing && player.fireCooldown <= 0 && player.reloading <= 0 && player.ammo > 0 && !intangible) {
-    fire();
-  }
-
-  // 射击输入已处理，重置每帧的 look 增量
-  input.lookDX = 0; input.lookDY = 0;
-}
-
-function applyHeal(amount) {
-  const cap = empressActive ? 150 : 100;
-  const before = player.hp;
-  player.hp = Math.min(cap, player.hp + amount);
-  if (player.hp > 100) {
-    // 过量治疗
-    if (!empressActive) overhealUntil = performance.now() / 1000 + REYNA.overhealDuration;
-    else overhealUntil = Infinity;
-  }
-  if (player.hp > before && player.hp === cap) {
-    // 已满
-  }
-}
-
-// ---------- 射击 ----------
-function fire() {
-  const rate = VANDAL.fireRate * (empressActive ? REYNA.empressFireRate : 1);
-  player.fireCooldown = 1 / rate;
-  player.ammo--;
-
-  // 散布：静止较小，移动较大
-  const moving = Math.hypot(player.vx, player.vy) > 0.5;
-  const spread = moving ? 0.035 : 0.008;
-  const angle = player.dir + rnd(-spread, spread);
-
-  const ox = player.x, oy = player.y;
-  const maxDist = 45;
-  const ray = castRay(ox, oy, angle, maxDist);
-
-  // 先检测敌人（在射线距离内）
-  let hitEnemy = null, hitDist = ray.dist, hitPart = null;
-  for (const e of enemies) {
-    if (e.dead) continue;
-    const ex = e.x, ey = e.y;
-    const dx = ex - ox, dy = ey - oy;
-    const distToEnemy = Math.hypot(dx, dy);
-    if (distToEnemy > maxDist) continue;
-    const angleTo = Math.atan2(dy, dx);
-    const diff = Math.abs(normAngle(angleTo - angle));
-    const angularRadius = Math.atan2(0.45, distToEnemy) + 0.02;
-    if (diff < angularRadius && distToEnemy < hitDist && hasLOS(ox, oy, ex, ey)) {
-      hitDist = distToEnemy;
-      hitEnemy = e;
-      // 头部判定：敌人头部是一个小圆，位于身体上方。
-      // 在 2D 投射中，用“角度偏差很小 + 距离较远”近似爆头。
-      const headThreshold = Math.atan2(0.18, distToEnemy);
-      hitPart = (diff < headThreshold && distToEnemy > 3) ? 'head' : 'body';
-    }
-  }
-
-  // 伤害
-  if (hitEnemy) {
-    let dmg;
-    if (hitPart === 'head') dmg = VANDAL.bodyDmg * VANDAL.headMul; // 160
-    else if (hitPart === 'leg') dmg = VANDAL.legDmg;
-    else dmg = VANDAL.bodyDmg;
-    hitEnemy.hp -= dmg;
-    hitEnemy.lastDamagedAt = performance.now() / 1000;
-    hitEnemy.flashUntil = performance.now() / 1000 + 0.08;
-    spawnHitParticles(hitEnemy.x, hitEnemy.y, hitPart === 'head');
-    if (hitEnemy.hp <= 0 && !hitEnemy.dead) {
-      killEnemy(hitEnemy, hitPart === 'head');
-    }
-  } else if (ray.type !== 0) {
-    spawnWallParticles(ray.x, ray.y);
-  }
-
-  // 枪口闪光
-  spawnMuzzleParticles(ox, oy, angle);
-
-  if (player.ammo <= 0) {
-    // 自动换弹
-    startReload();
-  }
-
-  updateHud();
-}
-
-function startReload() {
-  if (player.reloading > 0 || player.reserve <= 0 || player.ammo >= VANDAL.mag) return;
-  const rate = empressActive ? REYNA.empressReloadRate : 1;
-  player.reloading = VANDAL.reloadTime / rate;
-}
-
-// ---------- 敌人 ----------
-function spawnEnemiesForRound() {
-  enemies = [];
-  const count = enemiesToSpawn;
-  for (let i = 0; i < count; i++) {
-    let x, y, tries = 0;
-    do {
-      // 在远离玩家的位置生成
-      x = rnd(2, MAP_W - 2) * TILE;
-      y = rnd(2, MAP_H - 2) * TILE;
-      tries++;
-    } while ((!canStand(x, y, 0.5) || dist(x, y, player.x, player.y) < 12) && tries < 200);
-    const hp = 100 + (round - 1) * 15;
-    enemies.push({
-      x, y,
-      hp, maxHp: hp,
-      speed: 2.6 + Math.min(round * 0.15, 1.2),
-      dir: 0,
-      dead: false,
-      fireCooldown: rnd(0.5, 1.5),
-      lastDamagedAt: -99,
-      flashUntil: 0,
-      state: 'patrol',
-      patrolTarget: { x: rnd(2, MAP_W - 2) * TILE, y: rnd(2, MAP_H - 2) * TILE },
-      strafeDir: Math.random() < 0.5 ? 1 : -1,
-      headOffset: 0.55,
-    });
-  }
-  enemiesKilledThisRound = 0;
-  updateHud();
-}
-
-function killEnemy(e, headshot) {
-  e.dead = true;
-  enemiesKilledThisRound++;
-  const now = performance.now() / 1000;
-
-  // 狩魂：对敌人造成伤害后 3 秒内击杀 → 掉落魂珠
-  const recentlyDamaged = (now - e.lastDamagedAt) <= REYNA.soulOrbDuration;
-  if (recentlyDamaged) {
-    soulOrbs.push({
-      x: e.x, y: e.y,
-      expiresAt: now + REYNA.soulOrbDuration,
-      used: false,
-    });
-  }
-
-  // 女皇期间自动噬尽
-  if (empressActive) {
-    devourActive = true;
-    devourHealRemaining = REYNA.devourHeal;
-    // 女皇下不消耗魂珠，直接治疗
-  }
-
-  // 检查回合结束
-  if (enemies.every(en => en.dead)) {
-    roundClear();
-  }
-}
-
-function updateEnemies(dt) {
-  const now = performance.now() / 1000;
-  for (const e of enemies) {
-    if (e.dead) continue;
-
-    const dToPlayer = dist(e.x, e.y, player.x, player.y);
-    const los = hasLOS(e.x, e.y, player.x, player.y);
-
-    // 面向玩家或巡逻方向
-    if (los && dToPlayer < 25) {
-      e.dir = Math.atan2(player.y - e.y, player.x - e.x);
-      e.state = 'engage';
-    } else {
-      e.state = 'patrol';
-    }
-
-    if (e.state === 'engage') {
-      // 保持距离并射击
-      const idealDist = 9;
-      if (dToPlayer > idealDist + 2) {
-        moveEnemy(e, e.dir, e.speed, dt);
-      } else if (dToPlayer < idealDist - 2) {
-        moveEnemy(e, e.dir + Math.PI, e.speed * 0.7, dt);
-      } else {
-        // 横向移动
-        moveEnemy(e, e.dir + Math.PI / 2 * e.strafeDir, e.speed * 0.6, dt);
-      }
-      // 射击
-      e.fireCooldown -= dt;
-      if (e.fireCooldown <= 0 && los && dToPlayer < 28) {
-        enemyFire(e);
-        e.fireCooldown = rnd(0.45, 0.9);
-      }
-    } else {
-      // 巡逻：朝目标点移动，到达后换目标
-      const toTarget = dist(e.x, e.y, e.patrolTarget.x, e.patrolTarget.y);
-      if (toTarget < 1.5) {
-        e.patrolTarget = { x: rnd(2, MAP_W - 2) * TILE, y: rnd(2, MAP_H - 2) * TILE };
-      } else {
-        const ang = Math.atan2(e.patrolTarget.y - e.y, e.patrolTarget.x - e.x);
-        e.dir = ang;
-        moveEnemy(e, ang, e.speed * 0.7, dt);
-      }
-    }
-  }
-}
-
-function moveEnemy(e, angle, speed, dt) {
-  const nx = e.x + Math.cos(angle) * speed * dt;
-  const ny = e.y + Math.sin(angle) * speed * dt;
-  if (canStand(nx, ny, 0.45)) { e.x = nx; e.y = ny; }
-  else {
-    // 尝试滑动
-    if (canStand(nx, e.y, 0.45)) e.x = nx;
-    else if (canStand(e.x, ny, 0.45)) e.y = ny;
-  }
-}
-
-function enemyFire(e) {
-  // 敌人命中概率：距离越远、玩家移动越快，越难命中
-  const d = dist(e.x, e.y, player.x, player.y);
-  const playerMoving = Math.hypot(player.vx, player.vy) > 1.5;
-  let hitChance = clamp(0.55 - d * 0.018, 0.08, 0.5);
-  if (playerMoving) hitChance *= 0.55;
-  if (performance.now() / 1000 < dismissUntil) hitChance = 0; // 逐散无形免疫伤害
-
-  if (Math.random() < hitChance) {
-    const dmg = rnd(18, 28);
-    damagePlayer(dmg);
-  }
-  // 敌人枪口粒子
-  spawnMuzzleParticles(e.x, e.y, e.dir, true);
-}
-
-function damagePlayer(amount) {
-  if (player.isDead) return;
-  const now = performance.now() / 1000;
-  if (now < dismissUntil) return; // 无形
-  player.hp -= amount;
-  if (player.hp <= 0) {
-    player.hp = 0;
-    player.isDead = true;
-    gameOver();
-  }
-  updateHud();
-}
-
-// ---------- 魂珠 / 技能 ----------
-function consumeSoulOrb() {
-  const now = performance.now() / 1000;
-  let nearest = null, nearestD = 6; // 6 米内可吞噬
-  for (const orb of soulOrbs) {
-    if (orb.used) continue;
-    const d = dist(player.x, player.y, orb.x, orb.y);
-    if (d < nearestD) { nearestD = d; nearest = orb; }
-  }
-  if (!nearest) {
-    toast('附近没有魂珠');
-    return false;
-  }
-  nearest.used = true;
-  return true;
-}
-
-function castDevour() {
-  if (player.isDead) return;
-  if (devourActive) return;
-  const now = performance.now() / 1000;
-  if (now < dismissUntil) { toast('逐散中无法使用'); return; }
-  if (empressActive) {
-    // 女皇下自动施放，不需要魂珠
-    devourActive = true;
-    devourHealRemaining = REYNA.devourHeal;
-    toast('噬尽（女皇）');
-    return;
-  }
-  if (consumeSoulOrb()) {
-    devourActive = true;
-    devourHealRemaining = REYNA.devourHeal;
-    toast('噬尽');
-  } else {
-    // 没有魂珠：不消耗，不治疗
-  }
-}
-
-function castDismiss() {
-  if (player.isDead) return;
-  const now = performance.now() / 1000;
-  if (now < dismissUntil) { toast('逐散中'); return; }
-  if (empressActive) {
-    dismissUntil = now + REYNA.dismissDuration;
-    toast('逐散（女皇）');
-    return;
-  }
-  if (consumeSoulOrb()) {
-    dismissUntil = now + REYNA.dismissDuration;
-    toast('逐散 · 无形');
-  }
-}
-
-function castLeer() {
-  if (player.isDead) return;
-  const now = performance.now() / 1000;
-  if (now < dismissUntil) { toast('逐散中无法使用'); return; }
-  // 睥睨：向前投掷虚灵之眼，0.4s 后生效，持续 1.6s，60 HP 可被摧毁
-  const distAhead = 7;
-  const lx = player.x + Math.cos(player.dir) * distAhead;
-  const ly = player.y + Math.sin(player.dir) * distAhead;
-  if (!canStand(lx, ly, 0.2)) { toast('前方无法放置'); return; }
-  leers.push({
-    x: lx, y: ly,
-    hp: REYNA.leerHp,
-    activateAt: now + REYNA.leerWindup,
-    expiresAt: now + REYNA.leerWindup + REYNA.leerDuration,
-    dir: player.dir,
-  });
-  toast('睥睨');
-}
-
-function castEmpress() {
-  if (player.isDead) return;
-  const now = performance.now() / 1000;
-  if (now < dismissUntil) { toast('逐散中无法使用'); return; }
-  if (empressActive) { toast('女皇旨令已激活'); return; }
-  empressActive = true;
-  empressUntil = now + REYNA.empressDuration;
-  document.getElementById('empressOverlay').classList.add('on');
-  toast('女皇旨令 · 魂珠无限');
-  // 女皇激活瞬间，自动触发一次噬尽（如果血量不满）
-  if (player.hp < 150) {
-    devourActive = true;
-    devourHealRemaining = REYNA.devourHeal;
-  }
-}
-
-// 睥睨对敌人的影响：敌人视线被遮挡，命中率降低（简化：敌人 fireCooldown 延长）
-function updateLeers(dt) {
-  const now = performance.now() / 1000;
-  for (const l of leers) {
-    // 敌人可以摧毁睥睨：简化，如果敌人在睥睨附近且视线内，每帧扣血
-    for (const e of enemies) {
-      if (e.dead) continue;
-      const d = dist(e.x, e.y, l.x, l.y);
-      if (d < 12 && hasLOS(e.x, e.y, l.x, l.y)) {
-        l.hp -= 12 * dt; // 敌人射击摧毁
-      }
-    }
-  }
-  leers = leers.filter(l => l.hp > 0 && now < l.expiresAt);
-}
-
-// ---------- 粒子 ----------
-function spawnMuzzleParticles(x, y, angle, enemy = false) {
-  const count = 4;
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x, y,
-      vx: Math.cos(angle + rnd(-0.3, 0.3)) * rnd(2, 8),
-      vy: Math.sin(angle + rnd(-0.3, 0.3)) * rnd(2, 8),
-      life: 0.08,
-      maxLife: 0.08,
-      color: enemy ? '#ffaa44' : '#ffdd88',
-      size: rnd(1, 3),
-    });
-  }
-}
-
-function spawnHitParticles(x, y, headshot) {
-  const count = headshot ? 14 : 7;
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x, y,
-      vx: rnd(-5, 5), vy: rnd(-5, 5),
-      life: 0.35,
-      maxLife: 0.35,
-      color: headshot ? '#ff4466' : '#ff7777',
-      size: rnd(1.5, 4),
-    });
-  }
-}
-
-function spawnWallParticles(x, y) {
-  for (let i = 0; i < 4; i++) {
-    particles.push({
-      x, y,
-      vx: rnd(-3, 3), vy: rnd(-3, 3),
-      life: 0.2,
-      maxLife: 0.2,
-      color: '#cccccc',
-      size: rnd(1, 2.5),
-    });
-  }
-}
-
-function updateParticles(dt) {
-  for (const p of particles) {
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-    p.life -= dt;
-  }
-  particles = particles.filter(p => p.life > 0);
-}
-
-// ---------- 回合 ----------
-function startRound() {
-  resetPlayerForRound();
-  spawnEnemiesForRound();
-  roundTimer = 100;
-  gameActive = true;
-  updateHud();
-}
-
-function roundClear() {
-  gameActive = false;
-  round++;
-  enemiesToSpawn = Math.min(3 + round, 10);
-  toast(`回合 ${round} · 敌人 ${enemiesToSpawn}`);
-  setTimeout(() => {
-    if (!player.isDead) startRound();
-  }, 1200);
-}
-
-function gameOver() {
-  gameActive = false;
-  const res = document.getElementById('result');
-  res.style.display = 'block';
-  res.innerHTML = `你倒下了。<br>存活回合：<b>${round}</b><br><br>点击“开始游戏”重新开始`;
-  document.getElementById('overlay').style.display = 'flex';
-}
-
-// ---------- HUD ----------
-function updateHud() {
-  document.getElementById('hpFill').style.width = clamp(player.hp / player.maxHp * 100, 0, 100) + '%';
-  document.getElementById('hpText').textContent = `HP ${Math.ceil(player.hp)}`;
-  document.getElementById('ammoCur').textContent = player.ammo;
-  document.getElementById('ammoMax').textContent = player.ammo + player.reserve;
-  document.getElementById('roundLabel').textContent = `回合 ${round}`;
-  const alive = enemies.filter(e => !e.dead).length;
-  document.getElementById('enemyLabel').textContent = `敌人 ${alive}`;
-  document.getElementById('timerLabel').textContent = formatTime(roundTimer);
-}
-
-function formatTime(s) {
-  s = Math.max(0, Math.ceil(s));
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-}
-
-// ---------- 渲染（射线投射伪 3D） ----------
-function render() {
-  // 天空/地板渐变
-  const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#0c0c14');
-  grad.addColorStop(0.5, '#151520');
-  grad.addColorStop(1, '#0a0a0f');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  const camX = player.x, camY = player.y;
-  const dir = player.dir;
-  const fov = FOV;
-  const numRays = Math.min(320, Math.floor(W / 2));
-  const rayWidth = W / numRays;
-  const halfFov = fov / 2;
-  const zBuffer = new Array(numRays).fill(Infinity);
-
-  // 天花板
-  ctx.fillStyle = 'rgba(30,30,45,0.9)';
-  ctx.fillRect(0, 0, W, H / 2);
-  // 地板
-  ctx.fillStyle = 'rgba(18,18,28,0.9)';
-  ctx.fillRect(0, H / 2, W, H / 2);
-
-  // 射线投射墙体
-  for (let i = 0; i < numRays; i++) {
-    const angle = dir - halfFov + (i / numRays) * fov;
-    const ray = castRay(camX, camY, angle, 40);
-    const corrected = ray.dist * Math.cos(angle - dir);
-    zBuffer[i] = corrected;
-    const wallHeight = (TILE * H) / (corrected * 2.2);
-    const yTop = H / 2 - wallHeight / 2;
-
-    // 颜色随距离和类型变化
-    let base;
-    if (ray.type === 1) base = [70, 70, 95];
-    else if (ray.type === 2) base = [95, 85, 120];
-    else if (ray.type === 3) base = [120, 90, 160];
-    else continue;
-
-    const shade = clamp(1 - corrected / 35, 0.25, 1);
-    const r = Math.floor(base[0] * shade);
-    const g = Math.floor(base[1] * shade);
-    const b = Math.floor(base[2] * shade);
-    ctx.fillStyle = `rgb(${r},${g},${b})`;
-    ctx.fillRect(i * rayWidth, yTop, rayWidth + 1, wallHeight);
-  }
-
-  // 渲染敌人（按距离排序，远的先画）
-  const drawList = [];
-  for (const e of enemies) {
-    if (e.dead) continue;
-    drawList.push({ type: 'enemy', obj: e });
-  }
-  for (const orb of soulOrbs) {
-    if (!orb.used && orb.expiresAt > performance.now() / 1000) drawList.push({ type: 'orb', obj: orb });
-  }
-  for (const l of leers) drawList.push({ type: 'leer', obj: l });
-
-  drawList.sort((a, b) => {
-    const da = dist(camX, camY, a.obj.x, a.obj.y);
-    const db = dist(camX, camY, b.obj.x, b.obj.y);
-    return db - da;
-  });
-
-  for (const item of drawList) {
-    const o = item.obj;
-    const dx = o.x - camX, dy = o.y - camY;
-    const d = Math.hypot(dx, dy);
-    if (d < 0.3) continue;
-    const angleTo = Math.atan2(dy, dx);
-    const rel = normAngle(angleTo - dir);
-    if (Math.abs(rel) > halfFov + 0.15) continue;
-    const screenX = W / 2 + (rel / halfFov) * (W / 2);
-    const corrected = d * Math.cos(rel);
-    const scale = (TILE * H) / (corrected * 2.2);
-
-    // 检查是否被墙遮挡
-    const rayIndex = clamp(Math.floor(((rel + halfFov) / fov) * numRays), 0, numRays - 1);
-    if (zBuffer[rayIndex] !== undefined && corrected > zBuffer[rayIndex] + 0.5) continue;
-
-    if (item.type === 'enemy') {
-      const e = o;
-      const now = performance.now() / 1000;
-      const flash = now < e.flashUntil;
-      const bodyH = scale * 1.1;
-      const bodyW = scale * 0.55;
-      const yBase = H / 2 + (TILE * H) / (corrected * 2.2) * 0.5;
-      // 身体
-      ctx.fillStyle = flash ? '#ffffff' : '#8b3a5e';
-      ctx.fillRect(screenX - bodyW / 2, yBase - bodyH, bodyW, bodyH);
-      // 头部
-      const headR = bodyW * 0.22;
-      ctx.fillStyle = flash ? '#ffffff' : '#c46a8a';
-      ctx.beginPath();
-      ctx.arc(screenX, yBase - bodyH - headR * 0.6, headR, 0, Math.PI * 2);
-      ctx.fill();
-      // 血条
-      const hpPct = clamp(e.hp / e.maxHp, 0, 1);
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(screenX - bodyW / 2, yBase - bodyH - headR * 2 - 6, bodyW, 4);
-      ctx.fillStyle = hpPct > 0.5 ? '#7dffb3' : hpPct > 0.25 ? '#ffcc66' : '#ff4d6d';
-      ctx.fillRect(screenX - bodyW / 2, yBase - bodyH - headR * 2 - 6, bodyW * hpPct, 4);
-    } else if (item.type === 'orb') {
-      const t = (o.expiresAt - performance.now() / 1000) / REYNA.soulOrbDuration;
-      const r = scale * 0.18 * (0.6 + 0.4 * Math.sin(performance.now() / 150));
-      ctx.fillStyle = `rgba(200,120,255,${0.35 + 0.5 * clamp(t, 0, 1)})`;
-      ctx.beginPath();
-      ctx.arc(screenX, H / 2 + scale * 0.1, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(230,180,255,0.9)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    } else if (item.type === 'leer') {
-      const l = o;
-      const now = performance.now() / 1000;
-      if (now < l.activateAt) continue;
-      const r = scale * 0.25;
-      ctx.fillStyle = 'rgba(180,100,255,0.8)';
-      ctx.beginPath();
-      ctx.arc(screenX, H / 2 - scale * 0.15, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-  }
-
-  // 粒子
-  for (const p of particles) {
-    const dx = p.x - camX, dy = p.y - camY;
-    const d = Math.hypot(dx, dy);
-    if (d < 0.2) continue;
-    const angleTo = Math.atan2(dy, dx);
-    const rel = normAngle(angleTo - dir);
-    if (Math.abs(rel) > halfFov) continue;
-    const sx = W / 2 + (rel / halfFov) * (W / 2);
-    const corrected = d * Math.cos(rel);
-    const scale = (TILE * H) / (corrected * 2.2);
-    const sy = H / 2;
-    const alpha = clamp(p.life / p.maxLife, 0, 1);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = p.color;
-    const size = Math.max(1, p.size * scale / 60);
-    ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
-  }
-  ctx.globalAlpha = 1;
-
-  // 准星颜色：逐散时变紫，女皇时变紫红
-  const nowSec = performance.now() / 1000;
-  const ch = document.getElementById('crosshair');
-  if (nowSec < dismissUntil) ch.style.filter = 'hue-rotate(60deg) brightness(1.5)';
-  else if (empressActive) ch.style.filter = 'hue-rotate(-30deg) brightness(1.3)';
-  else ch.style.filter = 'none';
-}
-
-// ---------- 主循环 ----------
-function loop(ts) {
-  requestAnimationFrame(loop);
-  if (!lastTime) lastTime = ts;
-  let dt = (ts - lastTime) / 1000;
-  lastTime = ts;
-  dt = Math.min(dt, 0.05); // 防止卡顿导致爆炸
-
-  if (gameActive) {
-    roundTimer -= dt;
-    if (roundTimer <= 0) {
-      // 超时：回合失败（简化）
-      player.isDead = true;
-      gameOver();
-    }
-    updatePlayer(dt);
-    updateEnemies(dt);
-    updateLeers(dt);
-    updateParticles(dt);
-
-    // 清理过期魂珠
-    const now = performance.now() / 1000;
-    soulOrbs = soulOrbs.filter(o => !o.used && o.expiresAt > now);
-
-    updateHud();
-  }
-
-  render();
-}
-
-// ---------- 触控输入 ----------
-function setupInput() {
-  // 虚拟摇杆
-  const joy = document.getElementById('joystick');
-  const stick = document.getElementById('stick');
-  let joyActive = false, joyId = null, joyStartX = 0, joyStartY = 0;
-
-  joy.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    joyActive = true;
-    joyId = e.pointerId;
-    const r = joy.getBoundingClientRect();
-    joyStartX = r.left + r.width / 2;
-    joyStartY = r.top + r.height / 2;
-    joy.setPointerCapture(e.pointerId);
-  });
-
-  joy.addEventListener('pointermove', e => {
-    if (!joyActive || e.pointerId !== joyId) return;
-    const dx = e.clientX - joyStartX;
-    const dy = e.clientY - joyStartY;
-    const maxR = joy.clientWidth * 0.36;
-    const len = Math.hypot(dx, dy);
-    const clamped = Math.min(len, maxR);
-    const nx = len > 0.01 ? (dx / len) * clamped : 0;
-    const ny = len > 0.01 ? (dy / len) * clamped : 0;
-    stick.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
-    input.moveX = nx / maxR;
-    input.moveY = -ny / maxR; // 屏幕向上 → 前进
-  });
-
-  const endJoy = e => {
-    if (e.pointerId !== joyId) return;
-    joyActive = false; joyId = null;
-    stick.style.transform = 'translate(-50%,-50%)';
-    input.moveX = 0; input.moveY = 0;
-  };
-  joy.addEventListener('pointerup', endJoy);
-  joy.addEventListener('pointercancel', endJoy);
-
-  // 拖拽视角：除按钮和摇杆外的区域
-  let lookId = null, lastX = 0, lastY = 0;
-  canvas.addEventListener('pointerdown', e => {
-    if (e.target !== canvas) return;
-    lookId = e.pointerId;
-    lastX = e.clientX; lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (e.pointerId !== lookId) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-    const sens = 0.0042;
-    player.dir += dx * sens;
-    // 俯仰不做完整 3D，仅用 dy 微调准星视觉？这里不做 pitch，因为 2D 投射。
-    // 但为了手感，dy 可以影响轻微“视角高度”的模拟，暂不实现。
-  });
-  const endLook = e => { if (e.pointerId === lookId) lookId = null; };
-  canvas.addEventListener('pointerup', endLook);
-  canvas.addEventListener('pointercancel', endLook);
-
-  // 按钮
-  const fireBtn = document.getElementById('fireBtn');
-  fireBtn.addEventListener('pointerdown', e => { e.preventDefault(); input.firing = true; });
-  const endFire = e => { input.firing = false; };
-  fireBtn.addEventListener('pointerup', endFire);
-  fireBtn.addEventListener('pointercancel', endFire);
-  fireBtn.addEventListener('pointerleave', endFire);
-
-  document.getElementById('reloadBtn').addEventListener('pointerdown', e => { e.preventDefault(); startReload(); });
-  document.getElementById('cBtn').addEventListener('pointerdown', e => { e.preventDefault(); castLeer(); });
-  document.getElementById('qBtn').addEventListener('pointerdown', e => { e.preventDefault(); castDevour(); });
-  document.getElementById('eBtn').addEventListener('pointerdown', e => { e.preventDefault(); castDismiss(); });
-  document.getElementById('xBtn').addEventListener('pointerdown', e => { e.preventDefault(); castEmpress(); });
-
-  // 键盘（桌面调试用）
-  const keys = {};
-  window.addEventListener('keydown', e => {
-    keys[e.key.toLowerCase()] = true;
-    if (e.key.toLowerCase() === 'r') startReload();
-    if (e.key.toLowerCase() === 'q') castDevour();
-    if (e.key.toLowerCase() === 'e') castDismiss();
-    if (e.key.toLowerCase() === 'c') castLeer();
-    if (e.key.toLowerCase() === 'x') castEmpress();
-  });
-  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
-
-  // 桌面端用键盘映射到 input（每帧读取）
-  const origUpdate = updatePlayer;
-  updatePlayer = function(dt) {
-    if (keys['w'] || keys['arrowup']) input.moveY = 1;
-    else if (keys['s'] || keys['arrowdown']) input.moveY = -1;
-    if (keys['a'] || keys['arrowleft']) input.moveX = -1;
-    else if (keys['d'] || keys['arrowright']) input.moveX = 1;
-    if (keys['shift']) input.shift = true; else input.shift = false;
-    if (keys[' ']) input.firing = true; else if (!fireBtn._pressed) input.firing = false;
-    origUpdate(dt);
-  };
-}
-
-// ---------- 启动 ----------
-function resize() {
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = window.innerWidth;
-  H = window.innerHeight;
-  canvas.width = Math.floor(W * dpr);
-  canvas.height = Math.floor(H * dpr);
-  canvas.style.width = W + 'px';
-  canvas.style.height = H + 'px';
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-window.addEventListener('resize', resize);
+addEventListener('resize',resize);
 resize();
 
-generateMap();
-setupInput();
+function sound(freq=440,dur=.09){
+if(!audio)return;
+let o=audio.createOscillator();
+let g=audio.createGain();
+o.frequency.value=freq;
+g.gain.setValueAtTime(.04,audio.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
+o.connect(g);g.connect(audio.destination);
+o.start();o.stop(audio.currentTime+dur);
+}
 
-document.getElementById('startBtn').addEventListener('click', () => {
-  document.getElementById('overlay').style.display = 'none';
-  document.getElementById('result').style.display = 'none';
-  round = 1;
-  enemiesToSpawn = 3;
-  startRound();
-  lastTime = 0;
-  requestAnimationFrame(loop);
-});
+function spawnOrb(){
+orbs.push({x:rand(70,W-70),y:rand(70,H-70),r:8,phase:rand(0,6)});
+}
 
-// 初始 HUD
+function reset(){
+elapsed=0;score=0;energy=100;
+player.x=W/2;player.y=H/2;
+player.inv=0;
+bots=[];orbs=[];particles=[];
+for(let i=0;i<4;i++)
+bots.push({x:rand(80,W-80),y:rand(80,H-80),r:13,spd:rand(28,43),phase:rand(0,6)});
+for(let i=0;i<15;i++)spawnOrb();
 updateHud();
+}
+
+function updateHud(){
+document.getElementById('score').textContent='能量 '+score;
+document.getElementById('health').style.width=energy+'%';
+document.getElementById('status').textContent=energy>55?'状态稳定':energy>25?'护盾偏低':'需要恢复';
+}
+
+function burst(x,y,color){
+for(let i=0;i<10;i++)
+particles.push({x,y,vx:rand(-90,90),vy:rand(-90,90),life:rand(.25,.55),color});
+}
+
+function update(dt){
+elapsed+=dt;
+player.inv=Math.max(0,player.inv-dt);
+let ix=joy.x,iy=joy.y;
+if(keys.ArrowLeft||keys.a)ix--;
+if(keys.ArrowRight||keys.d)ix++;
+if(keys.ArrowUp||keys.w)iy--;
+if(keys.ArrowDown||keys.s)iy++;
+let m=Math.hypot(ix,iy);
+if(m>1){ix/=m;iy/=m}
+player.vx+=(ix*235-player.vx)*Math.min(1,dt*9);
+player.vy+=(iy*235-player.vy)*Math.min(1,dt*9);
+player.x=clamp(player.x+player.vx*dt,22,W-22);
+player.y=clamp(player.y+player.vy*dt,22,H-22);
+if(m>.1)player.face=Math.atan2(iy,ix);
+
+for(let b of bots){
+b.phase+=dt;
+let dx=player.x-b.x,dy=player.y-b.y;
+let d=Math.hypot(dx,dy)||1;
+let pace=b.spd*(d<190?1:.45);
+b.x+=dx/d*pace*dt+Math.cos(b.phase)*12*dt;
+b.y+=dy/d*pace*dt+Math.sin(b.phase*1.3)*12*dt;
+b.x=clamp(b.x,20,W-20);
+b.y=clamp(b.y,20,H-20);
+if(d<player.r+b.r+3&&player.inv<=0){
+energy=Math.max(0,energy-12);
+player.inv=1.1;
+player.x=clamp(player.x-dx/d*45,25,W-25);
+player.y=clamp(player.y-dy/d*45,25,H-25);
+sound(125,.18);
+burst(player.x,player.y,'#ff8aaf');
+}
+}
+
+for(let i=orbs.length-1;i>=0;i--){
+let o=orbs[i];o.phase+=dt;
+if(Math.hypot(o.x-player.x,o.y-player.y)<24){
+score+=10;
+energy=Math.min(100,energy+3);
+burst(o.x,o.y,'#b99aff');
+orbs.splice(i,1);
+spawnOrb();
+sound(620,.08);
+}
+}
+
+for(let i=particles.length-1;i>=0;i--){
+let p=particles[i];
+p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+if(p.life<=0)particles.splice(i,1);
+}
+
+if(elapsed>=90||energy<=0){
+active=false;
+document.getElementById('start').style.display='grid';
+document.querySelector('#start h1').textContent='训练结束';
+document.querySelector('#start .sub').innerHTML='本次收集能量：'+score;
+document.getElementById('play').textContent='再次开始';
+}
+updateHud();
+let remaining=Math.max(0,90-elapsed);
+document.getElementById('clock').textContent=
+'0'+Math.floor(remaining/60)+':'+String(Math.floor(remaining%60)).padStart(2,'0');
+}
+
+function draw(){
+ctx.fillStyle='#0a1020';
+ctx.fillRect(0,0,W,H);
+let s=Math.min(W/1280,H/720);
+ctx.save();
+ctx.translate((W-1280*s)/2,(H-720*s)/2);
+ctx.scale(s,s);
+let g=ctx.createLinearGradient(0,0,1280,720);
+g.addColorStop(0,'#17243a');
+g.addColorStop(1,'#101328');
+ctx.fillStyle=g;
+ctx.fillRect(0,0,1280,720);
+
+ctx.strokeStyle='#8e9bb51c';
+for(let x=0;x<1280;x+=40){
+ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,720);ctx.stroke();
+}
+for(let y=0;y<720;y+=40){
+ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1280,y);ctx.stroke();
+}
+
+ctx.fillStyle='#222944';
+ctx.fillRect(80,70,1120,580);
+ctx.strokeStyle='#b1a2ff55';
+ctx.lineWidth=3;
+ctx.strokeRect(80,70,1120,580);
+
+ctx.strokeStyle='#a78bfa44';
+ctx.lineWidth=2;
+ctx.beginPath();ctx.arc(640,360,118,0,Math.PI*2);ctx.stroke();
+
+for(let o of orbs){
+let pulse=1+Math.sin(o.phase*3)*.15;
+ctx.shadowBlur=20;ctx.shadowColor='#b48cff';
+ctx.fillStyle='#d7c2ff';
+ctx.beginPath();ctx.arc(o.x*1280/W,o.y*720/H,o.r*pulse,0,Math.PI*2);ctx.fill();
+ctx.shadowBlur=0;
+}
+
+for(let b of bots){
+let x=b.x*1280/W,y=b.y*720/H;
+ctx.fillStyle='#ff9dbb';
+ctx.shadowBlur=13;ctx.shadowColor='#ff6b9c';
+ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill();
+ctx.shadowBlur=0;
+}
+
+for(let p of particles){
+ctx.globalAlpha=clamp(p.life*2,0,1);
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x*1280/W,p.y*720/H,3,3);
+}
+ctx.globalAlpha=1;
+
+let px=player.x*1280/W,py=player.y*720/H;
+ctx.save();
+ctx.translate(px,py);
+ctx.rotate(player.face);
+ctx.shadowBlur=16;
+ctx.shadowColor='#a77aff';
+ctx.fillStyle=player.inv>0?'white':'#b99aff';
+ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#211735';
+ctx.beginPath();ctx.moveTo(4,-5);ctx.lineTo(23,0);ctx.lineTo(4,5);ctx.fill();
+ctx.restore();
+ctx.restore();
+}
+
+function frame(t){
+if(!last)last=t;
+let dt=Math.min((t-last)/1000,.04);
+last=t;
+if(active)update(dt);
+draw();
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function skillDash(){
+if(!active)return;
+player.x=clamp(player.x+Math.cos(player.face)*105,20,W-20);
+player.y=clamp(player.y+Math.sin(player.face)*105,20,H-20);
+player.inv=.45;
+burst(player.x,player.y,'#c5a5ff');
+sound(260,.13);
+}
+
+function pulse(){
+if(!active)return;
+for(let b of bots){
+let dx=b.x-player.x,dy=b.y-player.y;
+let d=Math.hypot(dx,dy);
+if(d<185){
+let a=Math.atan2(dy,dx);
+b.x=clamp(b.x+Math.cos(a)*115,20,W-20);
+b.y=clamp(b.y+Math.sin(a)*115,20,H-20);
+}
+}
+burst(player.x,player.y,'#67e9e4');
+sound(390,.22);
+}
+
+document.getElementById('dash').onclick=skillDash;
+document.getElementById('pulse').onclick=pulse;
+
+document.getElementById('play').onclick=async()=>{
+try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(e){}
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+audio.resume();
+document.getElementById('start').style.display='none';
+reset();active=true;
+};
+
+addEventListener('keydown',e=>keys[e.key]=true);
+addEventListener('keyup',e=>keys[e.key]=false);
+
+const stick=document.getElementById('stick');
+const nub=document.getElementById('nub');
+let pointer=null;
+
+function moveStick(e){
+let r=stick.getBoundingClientRect();
+let dx=e.clientX-(r.left+r.width/2);
+let dy=e.clientY-(r.top+r.height/2);
+let len=Math.hypot(dx,dy),max=38;
+if(len>max){dx=dx/len*max;dy=dy/len*max}
+joy.x=dx/max;joy.y=dy/max;
+nub.style.transform=`translate(${dx}px,${dy}px)`;
+}
+
+stick.addEventListener('pointerdown',e=>{
+pointer=e.pointerId;
+stick.setPointerCapture(pointer);
+moveStick(e);
+});
+stick.addEventListener('pointermove',e=>{
+if(e.pointerId===pointer)moveStick(e);
+});
+function release(){
+pointer=null;joy.x=joy.y=0;nub.style.transform='';
+}
+stick.addEventListener('pointerup',release);
+stick.addEventListener('pointercancel',release);
+
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+})();
 </script>
 </body>
 </html>
