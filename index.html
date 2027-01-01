@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#080b14">
-<title>节奏大师 Web · v1.1.0</title>
+<title>节奏大师 Web · v1.2.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;color:#e8ecf5;
@@ -16,60 +17,52 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
 .screen{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
 .screen.active{display:flex}
 
-/* ---------- 登录 ---------- */
-#screen-login{align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 20%,#1b2450 0%,#080b14 60%)}
+/* ---------- 纯色 UI ---------- */
+#screen-login{align-items:center;justify-content:center;background:#0d1322}
 .login-box{width:min(92vw,380px);padding:28px 24px;border-radius:20px;
-  background:rgba(20,28,50,.82);border:1px solid rgba(90,130,220,.25);
-  box-shadow:0 20px 60px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
-.login-box h1{margin:0 0 4px;font-size:26px;letter-spacing:2px;text-align:center;
-  background:linear-gradient(90deg,#4dd4ff,#9b7bff,#ff6bd6);-webkit-background-clip:text;
-  background-clip:text;color:transparent}
-.login-box h1 span{font-size:14px;letter-spacing:1px}
+  background:#151f36;border:1px solid #2a3a5c}
+.login-box h1{margin:0 0 4px;font-size:26px;letter-spacing:2px;text-align:center;color:#6ea8ff}
+.login-box h1 span{font-size:14px;letter-spacing:1px;color:#9b7bff}
 .ver{text-align:center;font-size:11px;color:#5a6480;margin:0 0 18px}
 .storage-warn{text-align:center;font-size:11px;color:#ff9f43;margin-top:12px;line-height:1.6;display:none}
 .tabs{display:flex;gap:8px;margin-bottom:16px;background:#0e1524;border-radius:12px;padding:4px}
-.tab{flex:1;padding:9px 0;border:0;border-radius:9px;background:transparent;color:#7b86a3;
+.tab{flex:1;padding:9px 0;border:0;border-radius:9px;background:#0e1524;color:#7b86a3;
   font-size:14px;cursor:pointer;transition:.2s}
-.tab.active{background:linear-gradient(135deg,#2b6bff,#7b4dff);color:#fff;font-weight:600}
+.tab.active{background:#2b6bff;color:#fff;font-weight:600}
 .login-box input{width:100%;padding:13px 14px;margin-bottom:10px;border-radius:11px;
-  border:1px solid #253049;background:#0e1524;color:#e8ecf5;font-size:15px;outline:none;
-  transition:.2s}
-.login-box input:focus{border-color:#4d7fff;box-shadow:0 0 0 3px rgba(77,127,255,.15)}
+  border:1px solid #253049;background:#0e1524;color:#e8ecf5;font-size:15px;outline:none}
+.login-box input:focus{border-color:#4d7fff;box-shadow:0 0 0 3px #1b2a4a}
 .btn{width:100%;padding:13px;border:0;border-radius:11px;font-size:15px;font-weight:600;
   cursor:pointer;background:#1b2540;color:#c3cde3;transition:.18s;font-family:inherit}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(135deg,#2b6bff,#7b4dff);color:#fff;
-  box-shadow:0 6px 20px rgba(60,110,255,.35)}
+.btn.primary{background:#2b6bff;color:#fff}
 .btn.small{width:auto;padding:7px 13px;font-size:12.5px;border-radius:9px}
 .btn.danger{background:#3a1622;color:#ff7b93}
-.btn.ghost{background:#141c30;color:#8fa0c0;border:1px dashed #2b3757}
+.btn.ghost{background:#141c30;color:#8fa0c0;border:1px solid #2b3757}
 .msg{min-height:20px;margin-top:10px;font-size:13px;text-align:center;color:#ff6b8a}
 .msg.ok{color:#5ce0a0}
 
-/* ---------- 通用 ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
   padding-top:calc(14px + env(safe-area-inset-top));gap:10px;flex:0 0 auto}
-.user-chip{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
+.user-chip{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#e8ecf5}
 .user-chip span:first-child{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(135deg,#2b6bff,#9b4dff);font-size:15px}
+  background:#2b6bff;color:#fff;font-size:15px}
 .topbar-btns{display:flex;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:0;background:#141c30;color:#9fb0d0;
   font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.18s;font-family:inherit}
 .icon-btn:active{transform:scale(.93);background:#1d2942}
 
-/* ---------- 菜单 ---------- */
-#screen-menu{background:radial-gradient(circle at 50% 0%,#141d3a 0%,#080b14 55%)}
+#screen-menu{background:#080b14}
 .menu-scroll{flex:1;overflow-y:auto;padding:0 16px 40px;-webkit-overflow-scrolling:touch}
 .section-title{font-size:12px;color:#5f6b88;letter-spacing:2px;margin:8px 0 12px;font-weight:600}
 .chart-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .chart-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;
-  background:rgba(20,28,50,.85);border:1px solid rgba(90,130,220,.16)}
+  background:#121a2e;border:1px solid #23304d}
 .chart-cover{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;
-  font-size:20px;flex:0 0 auto;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  font-size:20px;flex:0 0 auto;color:#fff}
 .chart-info{flex:1;min-width:0}
 .chart-name{font-size:14.5px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis}
+  text-overflow:ellipsis;color:#e8ecf5}
 .chart-name .tag{font-size:10px;padding:1px 6px;border-radius:6px;background:#2b3f6b;color:#8fb0ff;
   font-weight:500;margin-left:4px;vertical-align:middle}
 .chart-meta{font-size:11.5px;color:#65718f;margin-bottom:2px}
@@ -78,28 +71,29 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
 .chart-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
 .chart-actions .btn.small{width:auto;min-width:56px}
 
-/* ---------- 编辑器 ---------- */
 #screen-editor{background:#0a0f1c}
-.ed-title{font-size:15px;font-weight:600;flex:1;text-align:center}
-.ed-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 10px;flex:0 0 auto}
+.ed-title{font-size:15px;font-weight:600;flex:1;text-align:center;color:#e8ecf5}
+.ed-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 8px;flex:0 0 auto}
 .ed-form label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#6b7794}
 .ed-form input,.ed-form select{padding:9px 10px;border-radius:9px;border:1px solid #253049;
   background:#111a2c;color:#e8ecf5;font-size:13.5px;outline:none;font-family:inherit;width:100%}
-.ed-tools{display:flex;align-items:center;gap:10px;padding:0 14px 10px;flex:0 0 auto}
+.ed-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 14px 10px;flex:0 0 auto}
+.ed-tools select,.ed-tools input{padding:7px 9px;border-radius:8px;border:1px solid #253049;
+  background:#111a2c;color:#e8ecf5;font-size:12.5px;outline:none;font-family:inherit}
 .muted{font-size:11.5px;color:#5c6784}
 .ed-grid{flex:1;overflow-y:auto;padding:0 14px 60px;-webkit-overflow-scrolling:touch}
 .ed-row{display:flex;align-items:center;gap:6px;height:22px;margin-bottom:2px}
-.ed-row.beat{background:rgba(255,255,255,.02);border-radius:5px}
-.ed-row.bar{border-top:1px solid rgba(120,160,255,.28);padding-top:2px;height:24px}
+.ed-row.beat{background:#101829;border-radius:5px}
+.ed-row.bar{border-top:1px solid #23365e;padding-top:2px;height:24px}
 .ed-lbl{width:24px;font-size:9.5px;color:#4a5570;text-align:right;flex:0 0 auto}
 .ed-cells{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1}
 .ed-cell{height:17px;border-radius:4px;background:#151e30;border:1px solid #232e46;
   cursor:pointer;transition:.12s;padding:0}
 .ed-cell:active{transform:scale(.92)}
-.ed-cell.on{background:linear-gradient(135deg,#4dd4ff,#6f7dff);border-color:#7fd8ff;
-  box-shadow:0 0 8px rgba(77,212,255,.55)}
+.ed-cell.on-tap{background:#ffffff;border-color:#ffffff}
+.ed-cell.on-hold{background:#8fd8ff;border-color:#b8e8ff}
+.ed-cell.hold-cover{background:#2a4a66;border-color:#3d6c92}
 
-/* ---------- 游戏 ---------- */
 #screen-game{background:#05070e}
 #gameStage{position:absolute;inset:0;overflow:hidden;touch-action:none}
 #gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -107,65 +101,52 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
   padding-top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;
   pointer-events:none}
 .hud-left{display:flex;flex-direction:column;gap:2px}
-#hudScore{font-size:26px;font-weight:800;letter-spacing:1px;
-  text-shadow:0 0 18px rgba(77,212,255,.55);font-variant-numeric:tabular-nums}
-#hudAcc{font-size:12px;color:#7f8dab}
+#hudScore{font-size:26px;font-weight:800;letter-spacing:1px;color:#e8f4ff;font-variant-numeric:tabular-nums}
+#hudAcc{font-size:12px;color:#8fa0c0}
 .hud-right{text-align:right}
-#hudCombo{font-size:30px;font-weight:800;color:#ffd93d;
-  text-shadow:0 0 20px rgba(255,217,61,.6);font-variant-numeric:tabular-nums;line-height:1}
-.hud-combo-label{font-size:10px;color:#7f8dab;letter-spacing:3px}
-#gameProgress{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06)}
-#gameProgressBar{height:100%;width:0%;background:linear-gradient(90deg,#4dd4ff,#9b7bff);
-  box-shadow:0 0 12px rgba(77,212,255,.7);transition:width .1s linear}
+#hudCombo{font-size:30px;font-weight:800;color:#ffd93d;font-variant-numeric:tabular-nums;line-height:1}
+.hud-combo-label{font-size:10px;color:#8fa0c0;letter-spacing:3px}
+#gameProgress{position:absolute;top:0;left:0;right:0;height:3px;background:#0e1524}
+#gameProgressBar{height:100%;width:0%;background:#4dd4ff}
 #gamePauseBtn{position:absolute;top:calc(56px + env(safe-area-inset-top));left:18px;
-  width:34px;height:34px;border-radius:10px;background:rgba(20,30,52,.8);border:1px solid #263048;
+  width:34px;height:34px;border-radius:10px;background:#141e34;border:1px solid #263048;
   color:#8fa0c0;font-size:12px;display:grid;place-items:center;cursor:pointer;z-index:5}
-#pauseOverlay{position:absolute;inset:0;background:rgba(5,7,14,.86);display:none;
+#pauseOverlay{position:absolute;inset:0;background:#05070e;display:none;
   flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:10}
 #pauseOverlay.show{display:flex}
-#pauseOverlay h2{margin:0;font-size:22px;letter-spacing:4px}
+#pauseOverlay h2{margin:0;font-size:22px;letter-spacing:4px;color:#e8ecf5}
 #pauseOverlay .btn{width:180px}
 
-/* ---------- 强制横屏（竖屏设备自动旋转） ---------- */
 body.force-landscape #gameStage{
-  position:fixed;
-  left:50%;top:50%;
-  width:100vh;height:100vw;
-  width:100dvh;height:100dvw;
-  transform:translate(-50%,-50%) rotate(90deg);
-  transform-origin:center center;
+  position:fixed;left:50%;top:50%;
+  width:100vh;height:100vw;width:100dvh;height:100dvw;
+  transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;
 }
 body.force-landscape #gameHud{padding:14px 18px}
 body.force-landscape #gamePauseBtn{top:56px;left:18px}
 
-/* ---------- 结算 ---------- */
-#screen-result{align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 40%,#161f40 0%,#080b14 65%)}
+#screen-result{align-items:center;justify-content:center;background:#0d1322}
 .result-box{width:min(92vw,380px);padding:26px 22px;border-radius:22px;
-  background:rgba(20,28,50,.9);border:1px solid rgba(90,130,220,.25);
-  box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center}
+  background:#151f36;border:1px solid #2a3a5c;text-align:center}
 .result-box h2{margin:0 0 10px;font-size:15px;color:#7f8dab;letter-spacing:3px;font-weight:500}
-.res-rank{font-size:66px;font-weight:900;line-height:1;letter-spacing:2px;
-  background:linear-gradient(180deg,#ffd93d,#ff8a3d);-webkit-background-clip:text;
-  background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,180,60,.5))}
-.res-score{font-size:32px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.res-rank{font-size:66px;font-weight:900;line-height:1;letter-spacing:2px;color:#ffd93d}
+.res-score{font-size:32px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;color:#e8ecf5}
 .res-acc{font-size:13px;color:#7f8dab;margin-bottom:16px}
 .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .res-grid>div{padding:9px 4px;border-radius:11px;background:#0e1524}
-.res-grid span{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.res-grid span{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:#e8ecf5}
 .res-grid em{font-size:9px;font-style:normal;color:#5c6784;letter-spacing:.5px}
 .res-combo{font-size:12.5px;color:#7f8dab;margin-bottom:18px}
 .res-combo b{color:#ffd93d;font-size:16px}
 .res-btns{display:flex;gap:10px}
 .res-btns .btn{flex:1}
 
-/* ---------- 弹窗 ---------- */
-.modal{position:absolute;inset:0;background:rgba(5,7,14,.82);display:none;
+.modal{position:absolute;inset:0;background:#05070e;display:none;
   align-items:center;justify-content:center;z-index:50;padding:18px}
 .modal.show{display:flex}
-.modal-box{width:min(92vw,400px);max-height:82vh;overflow-y:auto;padding:22px;border-radius:20px;
-  background:#121a2e;border:1px solid rgba(90,130,220,.28);-webkit-overflow-scrolling:touch}
-.modal-box h3{margin:0 0 18px;font-size:16px;letter-spacing:1px}
+.modal-box{width:min(92vw,420px);max-height:82vh;overflow-y:auto;padding:22px;border-radius:20px;
+  background:#121a2e;border:1px solid #2a3a5c;-webkit-overflow-scrolling:touch}
+.modal-box h3{margin:0 0 18px;font-size:16px;letter-spacing:1px;color:#e8ecf5}
 .setting-row{margin-bottom:18px}
 .setting-row .lbl{display:flex;justify-content:space-between;font-size:13px;
   margin-bottom:8px;color:#b9c5dc}
@@ -173,19 +154,16 @@ body.force-landscape #gamePauseBtn{top:56px;left:18px}
 .chip-group{display:flex;flex-wrap:wrap;gap:7px}
 .chip{padding:8px 14px;border-radius:10px;border:1px solid #2a3550;background:#0e1524;
   color:#8fa0c0;font-size:13px;cursor:pointer;transition:.16s;font-family:inherit}
-.chip.active{background:linear-gradient(135deg,#2b6bff,#7b4dff);color:#fff;border-color:transparent;
-  box-shadow:0 4px 14px rgba(60,110,255,.35)}
+.chip.active{background:#2b6bff;color:#fff;border-color:#2b6bff}
 input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;
   background:#1e2a44;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;
-  border-radius:50%;background:linear-gradient(135deg,#4dd4ff,#7b4dff);cursor:pointer;
-  box-shadow:0 0 12px rgba(77,212,255,.6)}
+  border-radius:50%;background:#4dd4ff;cursor:pointer}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;
-  background:linear-gradient(135deg,#4dd4ff,#7b4dff);cursor:pointer}
+  background:#4dd4ff;cursor:pointer}
 .modal-btns{display:flex;gap:10px;margin-top:6px}
 .modal-btns .btn{flex:1}
 
-/* 更新公告 */
 .notice-ver{font-size:13px;color:#4dd4ff;letter-spacing:1px;margin-bottom:10px;font-weight:600}
 .notice-list{margin:0;padding-left:20px;color:#c4cfe4;font-size:13.5px;line-height:1.9}
 .notice-list li{margin-bottom:4px}
@@ -195,11 +173,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 <body>
 <div id="app">
 
-  <!-- ============ 登录 ============ -->
+  <!-- 登录 -->
   <section class="screen active" id="screen-login">
     <div class="login-box">
       <h1>节奏大师 <span>Web</span></h1>
-      <p class="ver">v1.1.0</p>
+      <p class="ver">v1.2.0</p>
       <div class="tabs">
         <button class="tab active" data-tab="login">登录</button>
         <button class="tab" data-tab="register">注册</button>
@@ -209,13 +187,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <input id="inpPass2" type="password" placeholder="确认密码" style="display:none" maxlength="32">
       <button id="btnAuth" class="btn primary">登录</button>
       <div id="loginMsg" class="msg"></div>
-      <div id="storageWarn" class="storage-warn">
-        提示：当前环境无法持久保存数据，建议使用系统浏览器打开以获得完整体验
-      </div>
+      <div id="storageWarn" class="storage-warn">提示：当前环境无法持久保存数据，建议使用系统浏览器打开以获得完整体验</div>
     </div>
   </section>
 
-  <!-- ============ 主菜单 ============ -->
+  <!-- 菜单 -->
   <section class="screen" id="screen-menu">
     <header class="topbar">
       <div class="user-chip"><span>♪</span><span id="userName">-</span></div>
@@ -232,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     </div>
   </section>
 
-  <!-- ============ 编辑器 ============ -->
+  <!-- 编辑器 -->
   <section class="screen" id="screen-editor">
     <header class="topbar">
       <button id="edBack" class="icon-btn">←</button>
@@ -253,12 +229,19 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     </div>
     <div class="ed-tools">
       <button id="edPreview" class="btn small">▶ 试玩</button>
+      <select id="edNoteType">
+        <option value="tap">单点</option>
+        <option value="hold">长按</option>
+      </select>
+      <label style="font-size:11px;color:#6b7794">长按长度(拍)
+        <input id="edHoldDur" type="number" min="0.5" max="4" step="0.5" value="1" style="width:56px">
+      </label>
       <span id="edInfo" class="muted"></span>
     </div>
     <div id="edGrid" class="ed-grid"></div>
   </section>
 
-  <!-- ============ 游戏 ============ -->
+  <!-- 游戏 -->
   <section class="screen" id="screen-game">
     <div id="gameStage">
       <canvas id="gameCanvas"></canvas>
@@ -282,7 +265,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     </div>
   </section>
 
-  <!-- ============ 结算 ============ -->
+  <!-- 结算 -->
   <section class="screen" id="screen-result">
     <div class="result-box">
       <h2>演奏完成</h2>
@@ -303,7 +286,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     </div>
   </section>
 
-  <!-- ============ 设置弹窗 ============ -->
+  <!-- 设置 -->
   <div class="modal" id="settingsModal">
     <div class="modal-box">
       <h3>⚙ 设置</h3>
@@ -323,13 +306,44 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <div class="lbl"><span>判定偏移 (ms)</span><b id="lblOffset">0</b></div>
         <input type="range" id="rngOffset" min="-150" max="150" step="5" value="0">
       </div>
+
+      <div class="setting-row">
+        <div class="lbl"><span>音符皮肤</span><b id="lblSkin">经典回归</b></div>
+        <div class="chip-group" id="skinGroup"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="lbl"><span>轨道 X 偏移</span><b id="lblTrackX">0</b></div>
+        <input type="range" id="rngTrackX" min="-100" max="100" step="1" value="0">
+      </div>
+      <div class="setting-row">
+        <div class="lbl"><span>轨道 Y 偏移</span><b id="lblTrackY">0</b></div>
+        <input type="range" id="rngTrackY" min="-160" max="160" step="1" value="0">
+      </div>
+      <div class="setting-row">
+        <div class="lbl"><span>轨道宽度</span><b id="lblTrackW">1.00x</b></div>
+        <input type="range" id="rngTrackW" min="0.70" max="1.15" step="0.01" value="1">
+      </div>
+      <div class="setting-row">
+        <div class="lbl"><span>音符大小</span><b id="lblNoteScale">1.00x</b></div>
+        <input type="range" id="rngNoteScale" min="0.70" max="1.20" step="0.01" value="1">
+      </div>
+
+      <div class="setting-row">
+        <div class="lbl"><span>版本与更新</span><b id="lblVersion">v1.2.0</b></div>
+        <div class="chip-group">
+          <button id="btnCheckUpdate" class="chip">检查更新</button>
+          <button id="chipAutoUpdate" class="chip">实时检测更新</button>
+        </div>
+      </div>
+
       <div class="modal-btns">
         <button id="btnCloseSettings" class="btn primary">完成</button>
       </div>
     </div>
   </div>
 
-  <!-- ============ 更新公告弹窗 ============ -->
+  <!-- 更新公告 -->
   <div class="modal" id="noticeModal">
     <div class="modal-box">
       <h3>📢 更新公告</h3>
@@ -344,28 +358,29 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 
 <script>
 /* ============================================================
-   节奏大师 Web  v1.1.0
-   数据存储键永久不变，确保版本更新后进度不丢失
+   节奏大师 Web  v1.2.0
    ============================================================ */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 
-/* ---------- 存储键（永久不变，禁止加版本号） ---------- */
 const LS = {
   ACCOUNTS: 'rmt_accounts',
   USER:     'rmt_user_',
   SESSION:  'rmt_session'
 };
 
-/* ---------- 更新公告（只写对玩家有影响的内容） ---------- */
 const CHANGELOG = {
-  '1.1.0': [
-    '修复注册成功后无法登录的问题',
-    '对局强制横屏显示，竖屏设备自动旋转',
-    '禁止网页缩放，避免误触影响操作手感'
+  '1.2.0': [
+    '全部界面改为纯色风格，视觉更简洁',
+    '游戏画面升级为液态玻璃质感',
+    '注册后自动登录，账号与操作实时保存',
+    '设置新增检查更新与实时检测更新（支持主屏幕模式）',
+    '新增长按音符（无尾判）',
+    '新增音符皮肤“经典回归”：单点白色正方形 / 长按淡蓝正方形',
+    '设置支持自定义轨道 X/Y 偏移与宽度，音符大小随轨道变化'
   ]
 };
 
-/* ---------- 存储层（带内存回退，修复注册后登录失败） ---------- */
+/* ---------- 存储（键永久不变） ---------- */
 const memStore = {};
 let storageOK = false;
 try {
@@ -390,7 +405,6 @@ function storageRemoveItem(key) {
   try { window.localStorage.removeItem(key); } catch (e) {}
 }
 
-/* ---------- 小工具 ---------- */
 const $  = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
 
@@ -403,10 +417,8 @@ function loadJSON(key, def) {
   } catch (e) { return def; }
 }
 function saveJSON(key, val) {
-  try {
-    storageSetItem(key, JSON.stringify(val));
-    return true;
-  } catch (e) { console.warn('[存储失败]', e); return false; }
+  try { storageSetItem(key, JSON.stringify(val)); return true; }
+  catch (e) { return false; }
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({
@@ -430,8 +442,8 @@ function mulberry32(a) {
   };
 }
 function midi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
-/* 轻量密码哈希（带盐） */
 function hashPassword(pw, salt) {
   const s = salt + '|' + pw + '|rmt';
   let h1 = 0x811c9dc5, h2 = 0x01000193;
@@ -449,7 +461,7 @@ function hashPassword(pw, salt) {
          (h2 >>> 0).toString(16).padStart(8, '0');
 }
 
-/* ---------- 平台检测 ---------- */
+/* ---------- 平台 ---------- */
 function detectPlatform() {
   const ua = navigator.userAgent || '';
   const isIOS = /iPad|iPhone|iPod/.test(ua) ||
@@ -459,15 +471,24 @@ function detectPlatform() {
   return 'other';
 }
 const PLATFORM = detectPlatform();
-
 function fpsChoices() {
   if (PLATFORM === 'ios') return ['120', '80', '60'];
   return ['unlimited', '185', '165', '144', '120', '90', '60'];
 }
-function defaultFps() {
-  return PLATFORM === 'ios' ? '120' : 'unlimited';
-}
+function defaultFps() { return PLATFORM === 'ios' ? '120' : 'unlimited'; }
 function fpsLabel(v) { return v === 'unlimited' ? '不限' : v + ' FPS'; }
+
+/* ---------- 皮肤 ---------- */
+const SKINS = {
+  classic: {
+    id: 'classic',
+    name: '经典回归',
+    tapFill: '#ffffff',
+    tapStroke: '#ffffff',
+    holdFill: '#a8dcff',
+    holdStroke: '#c9ecff'
+  }
+};
 
 /* ============================================================
    账号系统
@@ -479,17 +500,26 @@ function getAccounts() {
 }
 function saveAccounts(a) { saveJSON(LS.ACCOUNTS, a); }
 
+function defaultSettings() {
+  return {
+    fpsLimit: defaultFps(),
+    speed: 5.0,
+    volume: 0.8,
+    offset: 0,
+    skin: 'classic',
+    trackX: 0,
+    trackY: 0,
+    trackWidthScale: 1.0,
+    noteScale: 1.0,
+    autoUpdateCheck: true
+  };
+}
 function defaultUserData(name) {
   return {
     name: name,
     version: APP_VERSION,
     seenVersion: null,
-    settings: {
-      fpsLimit: defaultFps(),
-      speed: 5.0,
-      volume: 0.8,
-      offset: 0
-    },
+    settings: defaultSettings(),
     charts: [],
     best: {},
     progress: {},
@@ -497,8 +527,6 @@ function defaultUserData(name) {
     updatedAt: Date.now()
   };
 }
-
-/* 版本迁移：只补充缺失字段，不删除任何旧数据 */
 function migrateUserData(ud, name) {
   if (!ud || typeof ud !== 'object') return defaultUserData(name);
   const def = defaultUserData(ud.name || name);
@@ -508,6 +536,14 @@ function migrateUserData(ud, name) {
   if (!ud.best || typeof ud.best !== 'object') ud.best = {};
   if (!ud.progress || typeof ud.progress !== 'object') ud.progress = {};
   ud.charts = ud.charts.filter(c => c && c.id && Array.isArray(c.notes));
+  ud.charts.forEach(c => {
+    c.notes = c.notes.filter(n => n && typeof n.lane === 'number' && typeof n.b === 'number');
+    c.notes.forEach(n => {
+      if (n.type === 'hold' && !(n.dur > 0)) n.dur = 1;
+      if (n.type !== 'hold') n.type = 'tap';
+    });
+  });
+  if (!SKINS[ud.settings.skin]) ud.settings.skin = 'classic';
   ud.version = APP_VERSION;
   return ud;
 }
@@ -530,19 +566,21 @@ function createAccount(name, pass) {
   const salt = Math.random().toString(36).slice(2) +
                Date.now().toString(36) +
                Math.random().toString(36).slice(2);
-  accounts[key] = {
+  const acc = {
     displayName: raw,
     salt: salt,
     hash: hashPassword(pass, salt),
     createdAt: Date.now()
   };
+  accounts[key] = acc;
   saveAccounts(accounts);
 
-  const existing = loadJSON(getUserKey(key), null);
-  if (!existing) {
-    saveJSON(getUserKey(key), defaultUserData(raw));
+  let ud = loadJSON(getUserKey(key), null);
+  if (!ud) {
+    ud = defaultUserData(raw);
+    saveJSON(getUserKey(key), ud);
   }
-  return { ok: true, msg: '注册成功，请登录' };
+  return { ok: true, msg: '注册成功，正在登录', key: key, acc: acc };
 }
 
 function loginAccount(name, pass) {
@@ -589,8 +627,17 @@ function makeBuiltin(id, name, bpm, bars, level, seed, tag) {
       let lane = Math.floor(rnd() * 4);
       if (lane === prev) lane = (lane + 1 + Math.floor(rnd() * 3)) % 4;
       prev = lane;
-      notes.push({ b: b + s, lane: lane });
+      notes.push({ b: b + s, lane: lane, type: 'tap' });
     }
+  }
+  // 在星尘列车中加入一个长按音符示例（不重叠）
+  if (id === 'builtin_1') {
+    const startBeat = 8;
+    for (let i = notes.length - 1; i >= 0; i--) {
+      const n = notes[i];
+      if (n.lane === 0 && n.b >= startBeat && n.b < startBeat + 1) notes.splice(i, 1);
+    }
+    notes.push({ b: startBeat, lane: 0, type: 'hold', dur: 1 });
   }
   return {
     id: id, name: name, bpm: bpm, bars: bars,
@@ -628,7 +675,6 @@ function checkOrientation() {
   }
 }
 
-/* ---------- 尝试原生锁定横屏 + 全屏 ---------- */
 function tryNativeLandscape() {
   try {
     const el = document.documentElement;
@@ -656,7 +702,7 @@ function exitNativeLandscape() {
 }
 
 /* ============================================================
-   登录界面
+   登录
    ============================================================ */
 let authMode = 'login';
 
@@ -685,11 +731,10 @@ $('#btnAuth').addEventListener('click', () => {
     msgEl.textContent = r.msg;
     if (r.ok) {
       msgEl.className = 'msg ok';
+      // 注册后直接自动登录
       setTimeout(() => {
-        $$('.tab')[0].click();
-        $('#inpPass').value = '';
-        $('#inpPass2').value = '';
-      }, 700);
+        doLogin(r.key, r.acc);
+      }, 180);
     }
   } else {
     const r = loginAccount(user, pass);
@@ -698,12 +743,8 @@ $('#btnAuth').addEventListener('click', () => {
   }
 });
 
-$('#inpPass').addEventListener('keydown', e => {
-  if (e.key === 'Enter') $('#btnAuth').click();
-});
-$('#inpPass2').addEventListener('keydown', e => {
-  if (e.key === 'Enter') $('#btnAuth').click();
-});
+$('#inpPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnAuth').click(); });
+$('#inpPass2').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnAuth').click(); });
 
 function doLogin(key, acc) {
   currentKey = key;
@@ -713,7 +754,6 @@ function doLogin(key, acc) {
   ud = migrateUserData(ud, acc.displayName);
   userData = ud;
   saveUserData();
-
   saveJSON(LS.SESSION, { key: key, at: Date.now() });
 
   $('#userName').textContent = acc.displayName;
@@ -725,6 +765,7 @@ function doLogin(key, acc) {
     saveUserData();
     setTimeout(() => showNotice(APP_VERSION), 420);
   }
+  startAutoUpdateTimer();
 }
 
 $('#btnLogout').addEventListener('click', () => {
@@ -736,7 +777,6 @@ $('#btnLogout').addEventListener('click', () => {
   show('login');
 });
 
-/* 自动登录 */
 (function autoLogin() {
   const s = loadJSON(LS.SESSION, null);
   if (!s || !s.key) return;
@@ -752,31 +792,85 @@ $('#btnLogout').addEventListener('click', () => {
 function showNotice(version) {
   const list = CHANGELOG[version];
   if (!list) return;
-  let html = '<div class="notice-ver">v' + escapeHtml(version) + '</div>';
-  html += '<ul class="notice-list">';
-  for (let i = 0; i < list.length; i++) {
-    html += '<li>' + escapeHtml(list[i]) + '</li>';
-  }
+  let html = '<div class="notice-ver">v' + escapeHtml(version) + '</div><ul class="notice-list">';
+  for (let i = 0; i < list.length; i++) html += '<li>' + escapeHtml(list[i]) + '</li>';
   html += '</ul>';
   $('#noticeContent').innerHTML = html;
   $('#noticeModal').classList.add('show');
 }
-$('#btnCloseNotice').addEventListener('click', () => {
-  $('#noticeModal').classList.remove('show');
-});
+$('#btnCloseNotice').addEventListener('click', () => $('#noticeModal').classList.remove('show'));
 $('#noticeModal').addEventListener('click', e => {
   if (e.target.id === 'noticeModal') $('#noticeModal').classList.remove('show');
 });
 $('#btnNotice').addEventListener('click', () => showNotice(APP_VERSION));
 
 /* ============================================================
-   谱面列表
+   检查更新
    ============================================================ */
-function coverGradient(id) {
-  const h = hashSeed(id) % 360;
-  return 'linear-gradient(135deg,hsl(' + h + ',80%,58%),hsl(' + ((h + 60) % 360) + ',80%,48%))';
+let lastPromptVersion = '';
+let autoUpdateTimer = null;
+
+function compareVersion(a, b) {
+  const pa = String(a).split('.').map(x => parseInt(x, 10) || 0);
+  const pb = String(b).split('.').map(x => parseInt(x, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x > y) return 1;
+    if (x < y) return -1;
+  }
+  return 0;
 }
 
+async function checkUpdate(silent) {
+  if (location.protocol === 'file:') {
+    if (!silent) alert('当前为本地文件模式，无法检测更新');
+    return;
+  }
+  try {
+    const res = await fetch(location.href, { cache: 'no-store' });
+    const text = await res.text();
+    const m = text.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+    if (!m) {
+      if (!silent) alert('未找到版本信息');
+      return;
+    }
+    const remote = m[1];
+    if (compareVersion(remote, APP_VERSION) > 0) {
+      if (silent && lastPromptVersion === remote) return;
+      lastPromptVersion = remote;
+      if (confirm('发现新版本 v' + remote + '，是否立即刷新更新？')) {
+        location.reload();
+      }
+    } else {
+      if (!silent) alert('当前已是最新版本 v' + APP_VERSION);
+    }
+  } catch (e) {
+    if (!silent) alert('检查更新失败，请检查网络连接');
+  }
+}
+
+function startAutoUpdateTimer() {
+  if (autoUpdateTimer) clearInterval(autoUpdateTimer);
+  autoUpdateTimer = setInterval(() => {
+    if (!userData) return;
+    if (userData.settings.autoUpdateCheck) checkUpdate(true);
+  }, 5 * 60 * 1000);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && userData && userData.settings.autoUpdateCheck) {
+    checkUpdate(true);
+  }
+});
+
+/* ============================================================
+   谱面列表
+   ============================================================ */
+function coverColor(id) {
+  const h = hashSeed(id) % 360;
+  return 'hsl(' + h + ',55%,42%)';
+}
 function allCharts() {
   return BUILTIN_CHARTS.concat(userData ? userData.charts : []);
 }
@@ -794,11 +888,13 @@ function renderChartList() {
     const ch = charts[i];
     const best = userData.best[ch.id];
     const isCustom = !!ch.custom;
+    const hasHold = ch.notes.some(n => n.type === 'hold');
     html += '<div class="chart-card" data-id="' + escapeHtml(ch.id) + '">';
-    html +=   '<div class="chart-cover" style="background:' + coverGradient(ch.id) + '">♪</div>';
+    html +=   '<div class="chart-cover" style="background:' + coverColor(ch.id) + '">♪</div>';
     html +=   '<div class="chart-info">';
     html +=     '<div class="chart-name">' + escapeHtml(ch.name) +
                 (isCustom ? '<span class="tag">自制</span>' : '<span class="tag">' + escapeHtml(ch.tag || '') + '</span>') +
+                (hasHold ? '<span class="tag">含长按</span>' : '') +
                 '</div>';
     html +=     '<div class="chart-meta">BPM ' + ch.bpm + ' · ' + ch.notes.length + ' 音符</div>';
     if (best && best.score) {
@@ -825,7 +921,6 @@ $('#chartList').addEventListener('click', e => {
   if (!btn) return;
   const act = btn.dataset.act;
   const id = btn.dataset.id;
-
   if (act === 'play') {
     const ch = findChart(id);
     if (ch) startGame(ch);
@@ -839,7 +934,6 @@ $('#chartList').addEventListener('click', e => {
     renderChartList();
   }
 });
-
 $('#btnNewChart').addEventListener('click', () => openEditor(null));
 
 /* ============================================================
@@ -866,12 +960,44 @@ function renderSettings() {
   $('#lblVol').textContent = Math.round(s.volume * 100) + '%';
   $('#rngOffset').value = s.offset;
   $('#lblOffset').textContent = s.offset + ' ms';
+
+  // 皮肤
+  let skinHtml = '';
+  Object.keys(SKINS).forEach(id => {
+    const sk = SKINS[id];
+    skinHtml += '<button class="chip' + (s.skin === id ? ' active' : '') +
+                '" data-skin="' + id + '">' + escapeHtml(sk.name) + '</button>';
+  });
+  $('#skinGroup').innerHTML = skinHtml;
+  $('#lblSkin').textContent = SKINS[s.skin] ? SKINS[s.skin].name : '经典回归';
+
+  // 轨道
+  $('#rngTrackX').value = s.trackX;
+  $('#lblTrackX').textContent = s.trackX;
+  $('#rngTrackY').value = s.trackY;
+  $('#lblTrackY').textContent = s.trackY;
+  $('#rngTrackW').value = s.trackWidthScale;
+  $('#lblTrackW').textContent = Number(s.trackWidthScale).toFixed(2) + 'x';
+  $('#rngNoteScale').value = s.noteScale;
+  $('#lblNoteScale').textContent = Number(s.noteScale).toFixed(2) + 'x';
+
+  // 更新
+  $('#lblVersion').textContent = 'v' + APP_VERSION;
+  $('#chipAutoUpdate').classList.toggle('active', !!s.autoUpdateCheck);
+  $('#chipAutoUpdate').textContent = s.autoUpdateCheck ? '实时检测：已开启' : '实时检测：已关闭';
 }
 
 $('#fpsGroup').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (!chip) return;
   userData.settings.fpsLimit = chip.dataset.fps;
+  saveUserData();
+  renderSettings();
+});
+$('#skinGroup').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  userData.settings.skin = chip.dataset.skin;
   saveUserData();
   renderSettings();
 });
@@ -891,20 +1017,46 @@ $('#rngOffset').addEventListener('input', e => {
   $('#lblOffset').textContent = userData.settings.offset + ' ms';
   saveUserData();
 });
+$('#rngTrackX').addEventListener('input', e => {
+  userData.settings.trackX = parseInt(e.target.value, 10);
+  $('#lblTrackX').textContent = userData.settings.trackX;
+  saveUserData();
+});
+$('#rngTrackY').addEventListener('input', e => {
+  userData.settings.trackY = parseInt(e.target.value, 10);
+  $('#lblTrackY').textContent = userData.settings.trackY;
+  saveUserData();
+});
+$('#rngTrackW').addEventListener('input', e => {
+  userData.settings.trackWidthScale = parseFloat(e.target.value);
+  $('#lblTrackW').textContent = userData.settings.trackWidthScale.toFixed(2) + 'x';
+  saveUserData();
+});
+$('#rngNoteScale').addEventListener('input', e => {
+  userData.settings.noteScale = parseFloat(e.target.value);
+  $('#lblNoteScale').textContent = userData.settings.noteScale.toFixed(2) + 'x';
+  saveUserData();
+});
+
+$('#btnCheckUpdate').addEventListener('click', () => checkUpdate(false));
+$('#chipAutoUpdate').addEventListener('click', () => {
+  userData.settings.autoUpdateCheck = !userData.settings.autoUpdateCheck;
+  saveUserData();
+  renderSettings();
+  if (userData.settings.autoUpdateCheck) checkUpdate(true);
+});
 
 $('#btnSettings').addEventListener('click', () => {
   renderSettings();
   $('#settingsModal').classList.add('show');
 });
-$('#btnCloseSettings').addEventListener('click', () => {
-  $('#settingsModal').classList.remove('show');
-});
+$('#btnCloseSettings').addEventListener('click', () => $('#settingsModal').classList.remove('show'));
 $('#settingsModal').addEventListener('click', e => {
   if (e.target.id === 'settingsModal') $('#settingsModal').classList.remove('show');
 });
 
 /* ============================================================
-   谱面编辑器
+   谱面编辑器（支持长按）
    ============================================================ */
 const editor = { chart: null };
 
@@ -936,12 +1088,11 @@ $('#edBack').addEventListener('click', () => {
   renderChartList();
   show('menu');
 });
-
 $('#edName').addEventListener('input', e => { editor.chart.name = e.target.value; });
 $('#edBpm').addEventListener('change', e => {
   let v = parseInt(e.target.value, 10);
   if (isNaN(v)) v = 120;
-  v = Math.max(60, Math.min(240, v));
+  v = clamp(v, 60, 240);
   e.target.value = v;
   editor.chart.bpm = v;
   renderEditor();
@@ -949,11 +1100,14 @@ $('#edBpm').addEventListener('change', e => {
 $('#edBars').addEventListener('change', e => {
   let v = parseInt(e.target.value, 10);
   if (isNaN(v)) v = 16;
-  v = Math.max(4, Math.min(48, v));
+  v = clamp(v, 4, 48);
   e.target.value = v;
   editor.chart.bars = v;
   const maxBeat = v * 4;
-  editor.chart.notes = editor.chart.notes.filter(n => n.b < maxBeat);
+  editor.chart.notes = editor.chart.notes.filter(n => {
+    if (n.type === 'hold') return n.b < maxBeat;
+    return n.b < maxBeat;
+  });
   renderEditor();
 });
 $('#edRes').addEventListener('change', e => {
@@ -970,11 +1124,22 @@ function renderEditor() {
 
   const res = ch.resolution;
   const totalRows = ch.bars * 4 * res;
-  const cellMap = {};
+
+  // 构建单元格状态
+  const startMap = {}; // "r|l" -> type
+  const coverMap = {}; // "r|l" -> true
   for (let i = 0; i < ch.notes.length; i++) {
     const n = ch.notes[i];
-    const r = Math.round(n.b * res);
-    cellMap[r + '|' + n.lane] = true;
+    const r0 = Math.round(n.b * res);
+    if (n.type === 'hold') {
+      const rEnd = Math.round((n.b + (n.dur || 1)) * res);
+      startMap[r0 + '|' + n.lane] = 'hold';
+      for (let rr = r0 + 1; rr < rEnd; rr++) {
+        coverMap[rr + '|' + n.lane] = true;
+      }
+    } else {
+      startMap[r0 + '|' + n.lane] = 'tap';
+    }
   }
 
   let html = '';
@@ -985,13 +1150,67 @@ function renderEditor() {
     html += '<span class="ed-lbl">' + (isBarStart ? (Math.floor(r / (4 * res)) + 1) : '') + '</span>';
     html += '<div class="ed-cells">';
     for (let l = 0; l < 4; l++) {
-      html += '<button class="ed-cell' + (cellMap[r + '|' + l] ? ' on' : '') +
-              '" data-r="' + r + '" data-l="' + l + '"></button>';
+      const key = r + '|' + l;
+      let cls = 'ed-cell';
+      if (startMap[key] === 'tap') cls += ' on-tap';
+      else if (startMap[key] === 'hold') cls += ' on-hold';
+      else if (coverMap[key]) cls += ' hold-cover';
+      html += '<button class="' + cls + '" data-r="' + r + '" data-l="' + l + '"></button>';
     }
     html += '</div></div>';
   }
   $('#edGrid').innerHTML = html;
-  $('#edInfo').textContent = '共 ' + ch.notes.length + ' 个音符 · ' + ch.bars + ' 小节';
+  const holdCount = ch.notes.filter(n => n.type === 'hold').length;
+  $('#edInfo').textContent = '共 ' + ch.notes.length + ' 个音符（长按 ' + holdCount + '）· ' + ch.bars + ' 小节';
+}
+
+function findNoteIndexAt(ch, r, l, res) {
+  // 先找开始点
+  for (let i = 0; i < ch.notes.length; i++) {
+    const n = ch.notes[i];
+    if (n.lane !== l) continue;
+    const r0 = Math.round(n.b * res);
+    if (r0 === r) return i;
+  }
+  // 再找长按覆盖
+  for (let i = 0; i < ch.notes.length; i++) {
+    const n = ch.notes[i];
+    if (n.lane !== l || n.type !== 'hold') continue;
+    const r0 = Math.round(n.b * res);
+    const rEnd = Math.round((n.b + (n.dur || 1)) * res);
+    if (r > r0 && r < rEnd) return i;
+  }
+  return -1;
+}
+
+function canPlaceHold(ch, b, dur, lane) {
+  const bEnd = b + dur;
+  for (let i = 0; i < ch.notes.length; i++) {
+    const n = ch.notes[i];
+    if (n.lane !== lane) continue;
+    if (n.type === 'hold') {
+      const nEnd = n.b + (n.dur || 1);
+      if (b < nEnd && bEnd > n.b) return false;
+    } else {
+      if (n.b >= b && n.b < bEnd) return false;
+      if (Math.abs(n.b - b) < 1e-6) return false;
+    }
+  }
+  return true;
+}
+
+function canPlaceTap(ch, b, lane) {
+  for (let i = 0; i < ch.notes.length; i++) {
+    const n = ch.notes[i];
+    if (n.lane !== lane) continue;
+    if (n.type === 'hold') {
+      const nEnd = n.b + (n.dur || 1);
+      if (b >= n.b && b < nEnd) return false;
+    } else {
+      if (Math.abs(n.b - b) < 1e-6) return false;
+    }
+  }
+  return true;
 }
 
 $('#edGrid').addEventListener('click', e => {
@@ -1001,22 +1220,30 @@ $('#edGrid').addEventListener('click', e => {
   const l = parseInt(cell.dataset.l, 10);
   const ch = editor.chart;
   const res = ch.resolution;
-  const beat = r / res;
 
-  let idx = -1;
-  for (let i = 0; i < ch.notes.length; i++) {
-    const n = ch.notes[i];
-    if (n.lane === l && Math.round(n.b * res) === r) { idx = i; break; }
-  }
-
+  const idx = findNoteIndexAt(ch, r, l, res);
   if (idx >= 0) {
     ch.notes.splice(idx, 1);
-    cell.classList.remove('on');
-  } else {
-    ch.notes.push({ b: beat, lane: l });
-    cell.classList.add('on');
+    renderEditor();
+    return;
   }
-  $('#edInfo').textContent = '共 ' + ch.notes.length + ' 个音符 · ' + ch.bars + ' 小节';
+
+  const type = $('#edNoteType').value;
+  const b = r / res;
+
+  if (type === 'hold') {
+    let dur = parseFloat($('#edHoldDur').value);
+    if (!(dur > 0)) dur = 1;
+    dur = clamp(dur, 0.5, 4);
+    const maxBeat = ch.bars * 4;
+    if (b + dur > maxBeat) { alert('超出谱面长度'); return; }
+    if (!canPlaceHold(ch, b, dur, l)) { alert('该区域已有音符，无法放置长按'); return; }
+    ch.notes.push({ b: b, lane: l, type: 'hold', dur: dur });
+  } else {
+    if (!canPlaceTap(ch, b, l)) { alert('该位置已有音符或处于长按中'); return; }
+    ch.notes.push({ b: b, lane: l, type: 'tap' });
+  }
+  renderEditor();
 });
 
 function saveChart() {
@@ -1051,7 +1278,7 @@ $('#edPreview').addEventListener('click', () => {
 });
 
 /* ============================================================
-   音频引擎
+   音频
    ============================================================ */
 let audioCtx = null;
 let noiseBuffer = null;
@@ -1063,9 +1290,7 @@ function ensureAudio() {
       audioCtx = new AC();
     } catch (e) { audioCtx = null; }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {});
-  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   if (audioCtx && !noiseBuffer) {
     const len = Math.floor(audioCtx.sampleRate * 0.5);
     noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -1077,7 +1302,6 @@ function ensureAudio() {
 function playEvent(ctx, dest, noise, ev, vol) {
   const t = ev.t;
   if (t < ctx.currentTime - 0.08) return;
-
   if (ev.k === 'kick') {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine';
@@ -1158,15 +1382,9 @@ function startMusicEngine(ctx, startAt, bpm, durationSec, seed, volume) {
 
     if (b % 2 === 0 || rnd() < 0.32) {
       const deg = scale[Math.floor(rnd() * scale.length)];
-      events.push({
-        t: t,
-        k: 'lead',
-        f: midi(72 + root + deg),
-        dur: beat * 0.55
-      });
+      events.push({ t: t, k: 'lead', f: midi(72 + root + deg), dur: beat * 0.55 });
     }
   }
-
   events.sort((a, b) => a.t - b.t);
 
   let idx = 0;
@@ -1201,6 +1419,9 @@ const LANE_KEYS = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
 
 let canvas, cctx, dpr = 1;
 let boardX = 0, boardW = 0, laneW = 0, hitY = 0;
+let noteSize = 22;
+let trackGlass = null;
+let glassW = 0, glassH = 0;
 
 const game = {
   running: false,
@@ -1224,8 +1445,13 @@ const game = {
   frameInterval: 0,
   lastRenderTs: 0,
   lastSave: 0,
-  music: null
+  music: null,
+  skin: SKINS.classic
 };
+
+let laneHoldNote = [null, null, null, null];
+let laneDownCount = [0, 0, 0, 0];
+const activePointers = new Map();
 
 function resizeCanvas() {
   if (!canvas) return;
@@ -1236,18 +1462,157 @@ function resizeCanvas() {
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
 
-  boardW = Math.min(w * 0.94, 520);
+  const s = userData ? userData.settings : defaultSettings();
+  const baseW = Math.min(w * 0.94, 520);
+  boardW = baseW * (s.trackWidthScale || 1);
+  boardW = clamp(boardW, Math.min(w * 0.5, 260), w * 0.98);
   laneW = boardW / LANES;
-  boardX = (w - boardW) / 2;
-  hitY = h - Math.max(90, h * 0.15);
+  boardX = (w - boardW) / 2 + (s.trackX || 0);
+  boardX = clamp(boardX, 0, Math.max(0, w - boardW));
+  hitY = h - Math.max(90, h * 0.15) + (s.trackY || 0);
+  hitY = clamp(hitY, h * 0.35, h - 40);
+
+  noteSize = Math.max(16, laneW * 0.72 * (s.noteScale || 1));
+
+  buildTrackGlass(w, h);
 }
 
-window.addEventListener('resize', () => {
-  checkOrientation();
-});
-window.addEventListener('orientationchange', () => {
-  setTimeout(() => checkOrientation(), 200);
-});
+function buildTrackGlass(w, h) {
+  if (!cctx) return;
+  const off = document.createElement('canvas');
+  off.width = Math.round(w * dpr);
+  off.height = Math.round(h * dpr);
+  const g = off.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // 深色背景
+  g.fillStyle = '#05070e';
+  g.fillRect(0, 0, w, h);
+
+  // 液态玻璃轨道主面板
+  const panelX = boardX - 6;
+  const panelW = boardW + 12;
+  const panelTop = -10;
+  const panelBottom = h + 10;
+
+  // 面板半透明基底
+  const baseGrad = g.createLinearGradient(panelX, panelTop, panelX + panelW, panelBottom);
+  baseGrad.addColorStop(0, 'rgba(120,170,255,0.10)');
+  baseGrad.addColorStop(0.5, 'rgba(150,200,255,0.05)');
+  baseGrad.addColorStop(1, 'rgba(80,130,230,0.10)');
+  g.fillStyle = baseGrad;
+  roundRectPath(g, panelX, panelTop, panelW, panelBottom - panelTop, 26);
+  g.fill();
+
+  // 内部每轨道玻璃层
+  for (let i = 0; i < LANES; i++) {
+    const x = boardX + i * laneW;
+    // 交替半透明
+    const laneGrad = g.createLinearGradient(x, 0, x + laneW, 0);
+    if (i % 2 === 0) {
+      laneGrad.addColorStop(0, 'rgba(170,210,255,0.075)');
+      laneGrad.addColorStop(0.5, 'rgba(220,240,255,0.035)');
+      laneGrad.addColorStop(1, 'rgba(120,170,255,0.075)');
+    } else {
+      laneGrad.addColorStop(0, 'rgba(120,170,255,0.045)');
+      laneGrad.addColorStop(0.5, 'rgba(190,225,255,0.02)');
+      laneGrad.addColorStop(1, 'rgba(100,150,240,0.045)');
+    }
+    g.fillStyle = laneGrad;
+    g.fillRect(x, 0, laneW, h);
+
+    // 竖直高光条（玻璃折射感）
+    const hi = g.createLinearGradient(x + laneW * 0.12, 0, x + laneW * 0.45, 0);
+    hi.addColorStop(0, 'rgba(255,255,255,0)');
+    hi.addColorStop(0.5, 'rgba(255,255,255,0.07)');
+    hi.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = hi;
+    g.fillRect(x + laneW * 0.08, 0, laneW * 0.5, h);
+
+    // 轨道分隔亮线
+    g.strokeStyle = 'rgba(180,220,255,0.16)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x, h);
+    g.stroke();
+  }
+  // 右边界
+  g.strokeStyle = 'rgba(180,220,255,0.18)';
+  g.beginPath();
+  g.moveTo(boardX + boardW, 0);
+  g.lineTo(boardX + boardW, h);
+  g.stroke();
+
+  // 玻璃面板边缘高亮（顶部/底部）
+  g.strokeStyle = 'rgba(200,230,255,0.22)';
+  g.lineWidth = 1.5;
+  roundRectPath(g, panelX, panelTop, panelW, panelBottom - panelTop, 26);
+  g.stroke();
+
+  // 判定线玻璃光带（静态底）
+  const judgeGrad = g.createLinearGradient(0, hitY - 46, 0, hitY + 46);
+  judgeGrad.addColorStop(0, 'rgba(120,200,255,0)');
+  judgeGrad.addColorStop(0.5, 'rgba(160,225,255,0.22)');
+  judgeGrad.addColorStop(1, 'rgba(120,200,255,0)');
+  g.fillStyle = judgeGrad;
+  g.fillRect(boardX, hitY - 46, boardW, 92);
+
+  // 判定线本体（玻璃细线）
+  g.strokeStyle = 'rgba(200,240,255,0.55)';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(boardX, hitY);
+  g.lineTo(boardX + boardW, hitY);
+  g.stroke();
+
+  // 判定接收器玻璃底座
+  for (let i = 0; i < LANES; i++) {
+    const x = boardX + i * laneW;
+    const pad = 3;
+    const ww = laneW - pad * 2;
+    const hh = 12;
+    const rx = x + pad;
+    const ry = hitY - hh / 2;
+    const grad2 = g.createLinearGradient(0, ry, 0, ry + hh);
+    grad2.addColorStop(0, 'rgba(255,255,255,0.20)');
+    grad2.addColorStop(0.5, 'rgba(180,220,255,0.12)');
+    grad2.addColorStop(1, 'rgba(80,130,230,0.18)');
+    g.fillStyle = grad2;
+    roundRectPath(g, rx, ry, ww, hh, 6);
+    g.fill();
+    g.strokeStyle = 'rgba(210,240,255,0.35)';
+    g.lineWidth = 1;
+    roundRectPath(g, rx, ry, ww, hh, 6);
+    g.stroke();
+  }
+
+  // 顶部光晕
+  const topGlow = g.createLinearGradient(0, 0, 0, 160);
+  topGlow.addColorStop(0, 'rgba(120,180,255,0.10)');
+  topGlow.addColorStop(1, 'rgba(120,180,255,0)');
+  g.fillStyle = topGlow;
+  g.fillRect(panelX, 0, panelW, 160);
+
+  trackGlass = off;
+  glassW = w;
+  glassH = h;
+}
+
+function roundRectPath(c, x, y, w, h, r) {
+  if (w < 2 * r) r = w / 2;
+  if (h < 2 * r) r = h / 2;
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+window.addEventListener('resize', () => checkOrientation());
+window.addEventListener('orientationchange', () => setTimeout(() => checkOrientation(), 200));
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', () => {
     if ($('#screen-game').classList.contains('active')) checkOrientation();
@@ -1256,9 +1621,7 @@ if (window.visualViewport) {
 
 function songTimeMs() {
   const off = userData ? (userData.settings.offset || 0) : 0;
-  if (game.useAudio && audioCtx) {
-    return (audioCtx.currentTime - game.startAt) * 1000 + off;
-  }
+  if (game.useAudio && audioCtx) return (audioCtx.currentTime - game.startAt) * 1000 + off;
   return (performance.now() - game.startAt) + off;
 }
 
@@ -1271,7 +1634,27 @@ function startGame(chart) {
   const notes = [];
   for (let i = 0; i < chart.notes.length; i++) {
     const n = chart.notes[i];
-    notes.push({ t: n.b * beatMs, lane: n.lane, judged: false });
+    if (n.type === 'hold' && n.dur > 0) {
+      notes.push({
+        type: 'hold',
+        t: n.b * beatMs,
+        tEnd: (n.b + n.dur) * beatMs,
+        lane: n.lane,
+        judged: false,
+        started: false,
+        holding: false,
+        broken: false
+      });
+    } else {
+      notes.push({
+        type: 'tap',
+        t: n.b * beatMs,
+        lane: n.lane,
+        judged: false,
+        started: false,
+        holding: false
+      });
+    }
   }
   notes.sort((a, b) => a.t - b.t);
 
@@ -1287,11 +1670,16 @@ function startGame(chart) {
   game.paused = false;
   game.lastRenderTs = 0;
   game.lastSave = 0;
+  game.skin = SKINS[userData.settings.skin] || SKINS.classic;
+
+  laneHoldNote = [null, null, null, null];
+  laneDownCount = [0, 0, 0, 0];
+  activePointers.clear();
 
   const speed = Number(userData.settings.speed) || 5;
   game.leadMs = 5000 / speed;
 
-  const lastT = notes.length ? notes[notes.length - 1].t : 0;
+  const lastT = notes.length ? (notes[notes.length - 1].tEnd || notes[notes.length - 1].t) : 0;
   game.endTime = lastT + 2500;
 
   show('game');
@@ -1334,14 +1722,11 @@ function startGame(chart) {
 function gameLoop(ts) {
   if (!game.running) return;
   game.raf = requestAnimationFrame(gameLoop);
-
   if (game.paused) return;
-
   if (game.frameInterval > 0) {
     if (ts - game.lastRenderTs < game.frameInterval - 0.6) return;
     game.lastRenderTs = ts;
   }
-
   step();
   draw();
 }
@@ -1361,9 +1746,39 @@ function step() {
   for (let i = 0; i < game.notes.length; i++) {
     const n = game.notes[i];
     if (n.judged) continue;
-    if (now - n.t > MISS_W) {
-      n.judged = true;
-      applyJudge(n, 'miss', now);
+    if (n.type === 'hold') {
+      if (n.holding) {
+        if (now >= n.tEnd) {
+          n.holding = false;
+          n.judged = true;
+          if (laneHoldNote[n.lane] === n) laneHoldNote[n.lane] = null;
+        }
+      } else if (!n.started) {
+        if (now - n.t > MISS_W) {
+          n.judged = true;
+          applyJudge(n, 'miss', now);
+        }
+      }
+    } else {
+      if (now - n.t > MISS_W) {
+        n.judged = true;
+        applyJudge(n, 'miss', now);
+      }
+    }
+  }
+
+  // 检查长按是否已松开（保险）
+  for (let lane = 0; lane < LANES; lane++) {
+    const hn = laneHoldNote[lane];
+    if (hn && hn.holding && laneDownCount[lane] === 0) {
+      const now2 = songTimeMs();
+      if (now2 < hn.tEnd - 30) {
+        hn.holding = false;
+        hn.judged = true;
+        hn.broken = true;
+        laneHoldNote[lane] = null;
+        game.combo = 0;
+      }
     }
   }
 
@@ -1375,10 +1790,7 @@ function step() {
     game.lastSave = now;
     saveLiveProgress();
   }
-
-  if (now > game.endTime) {
-    endGame();
-  }
+  if (now > game.endTime) endGame();
 }
 
 function applyJudge(n, res, now) {
@@ -1401,14 +1813,16 @@ function applyJudge(n, res, now) {
   game.pops.push({ x: x, y: hitY, t: now, text: text, color: color });
 }
 
-function hitLane(lane) {
+function hitDown(lane) {
   if (!game.running || game.paused) return;
+  if (laneHoldNote[lane]) return; // 正在长按
   const now = songTimeMs();
 
   let best = null, bestAbs = Infinity;
   for (let i = 0; i < game.notes.length; i++) {
     const n = game.notes[i];
     if (n.judged || n.lane !== lane) continue;
+    if (n.type === 'hold' && (n.holding || n.started)) continue;
     const dt = now - n.t;
     if (dt < -MISS_W || dt > MISS_W) continue;
     const abs = Math.abs(dt);
@@ -1416,14 +1830,43 @@ function hitLane(lane) {
   }
   if (!best) return;
 
-  best.judged = true;
   let res;
   if (bestAbs <= PERFECT_W) res = 'perfect';
   else if (bestAbs <= GREAT_W) res = 'great';
   else res = 'good';
-  applyJudge(best, res, now);
 
+  if (best.type === 'hold') {
+    best.started = true;
+    best.holding = true;
+    laneHoldNote[lane] = best;
+    applyJudge(best, res, now);
+  } else {
+    best.judged = true;
+    applyJudge(best, res, now);
+  }
   saveLiveProgress();
+}
+
+function laneDown(lane) {
+  laneDownCount[lane]++;
+  if (laneDownCount[lane] === 1) hitDown(lane);
+}
+function laneUp(lane) {
+  if (laneDownCount[lane] > 0) laneDownCount[lane]--;
+  if (laneDownCount[lane] === 0) {
+    const hn = laneHoldNote[lane];
+    if (hn && hn.holding) {
+      const now = songTimeMs();
+      if (now < hn.tEnd - 30) {
+        hn.holding = false;
+        hn.judged = true;
+        hn.broken = true;
+        laneHoldNote[lane] = null;
+        game.combo = 0;
+        saveLiveProgress();
+      }
+    }
+  }
 }
 
 function saveLiveProgress() {
@@ -1442,17 +1885,87 @@ function saveLiveProgress() {
   saveUserData();
 }
 
-/* ---------- 渲染 ---------- */
-function roundRect(c, x, y, w, h, r) {
-  if (w < 2 * r) r = w / 2;
-  if (h < 2 * r) r = h / 2;
+/* ---------- 绘制液态玻璃 ---------- */
+function drawLiquidGlassNote(c, x, y, size, fillColor, strokeColor, alpha) {
+  c.save();
+  c.globalAlpha = alpha;
+
+  // 外层柔光
+  c.fillStyle = 'rgba(160,220,255,0.10)';
+  roundRectPath(c, x - 3, y - 3, size + 6, size + 6, 10);
+  c.fill();
+
+  // 主体玻璃渐变
+  const g = c.createLinearGradient(x, y, x + size, y + size);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.25, fillColor);
+  g.addColorStop(0.75, fillColor);
+  g.addColorStop(1, '#9fc8ff');
+  c.fillStyle = g;
+  roundRectPath(c, x, y, size, size, 8);
+  c.fill();
+
+  // 内高光
+  const hg = c.createLinearGradient(x, y, x, y + size * 0.6);
+  hg.addColorStop(0, 'rgba(255,255,255,0.75)');
+  hg.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = hg;
+  roundRectPath(c, x + 2, y + 2, size - 4, size * 0.55, 6);
+  c.fill();
+
+  // 边缘折射亮线
+  c.strokeStyle = 'rgba(255,255,255,0.85)';
+  c.lineWidth = 1.4;
+  roundRectPath(c, x, y, size, size, 8);
+  c.stroke();
+
+  // 底部折射暗边
+  c.strokeStyle = 'rgba(80,130,220,0.45)';
+  c.lineWidth = 1;
   c.beginPath();
-  c.moveTo(x + r, y);
-  c.arcTo(x + w, y, x + w, y + h, r);
-  c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r);
-  c.arcTo(x, y, x + w, y, r);
-  c.closePath();
+  c.moveTo(x + 6, y + size - 1);
+  c.lineTo(x + size - 6, y + size - 1);
+  c.stroke();
+
+  c.restore();
+}
+
+function drawLiquidGlassHold(c, x, yTop, yBottom, width, fillColor) {
+  // 长条玻璃
+  const h = Math.max(4, yBottom - yTop);
+  c.save();
+
+  // 柔光
+  c.fillStyle = 'rgba(140,210,255,0.10)';
+  roundRectPath(c, x - 3, yTop - 2, width + 6, h + 4, 10);
+  c.fill();
+
+  // 主体
+  const g = c.createLinearGradient(x, yTop, x + width, yBottom);
+  g.addColorStop(0, 'rgba(200,240,255,0.85)');
+  g.addColorStop(0.5, fillColor);
+  g.addColorStop(1, 'rgba(140,200,255,0.85)');
+  c.fillStyle = g;
+  roundRectPath(c, x, yTop, width, h, 8);
+  c.fill();
+
+  // 内部流动高光条
+  const flow = c.createLinearGradient(x, yTop, x + width, yTop);
+  flow.addColorStop(0, 'rgba(255,255,255,0)');
+  flow.addColorStop(0.4, 'rgba(255,255,255,0.55)');
+  flow.addColorStop(0.6, 'rgba(255,255,255,0.25)');
+  flow.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = flow;
+  roundRectPath(c, x + 2, yTop + 2, width - 4, h - 4, 6);
+  c.fill();
+
+  // 边缘
+  c.strokeStyle = 'rgba(220,245,255,0.85)';
+  c.lineWidth = 1.3;
+  roundRectPath(c, x, yTop, width, h, 8);
+  c.stroke();
+
+  c.restore();
 }
 
 function draw() {
@@ -1463,82 +1976,89 @@ function draw() {
   if (w === 0 || h === 0) return;
 
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.fillStyle = '#05070e';
-  c.fillRect(0, 0, w, h);
+
+  // 绘制缓存的液态玻璃轨道底图
+  if (trackGlass) {
+    c.drawImage(trackGlass, 0, 0, w, h);
+  } else {
+    c.fillStyle = '#05070e';
+    c.fillRect(0, 0, w, h);
+  }
 
   const now = game.now;
 
-  for (let i = 0; i < LANES; i++) {
-    const x = boardX + i * laneW;
-    c.fillStyle = (i % 2 === 0) ? 'rgba(20,29,52,0.75)' : 'rgba(14,21,38,0.75)';
-    c.fillRect(x, 0, laneW, hitY + 8);
-    c.strokeStyle = 'rgba(110,150,255,0.14)';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(x, 0); c.lineTo(x, hitY + 8);
-    c.stroke();
+  // 动态液态光斑
+  const time = performance.now() / 1000;
+  for (let k = 0; k < 3; k++) {
+    const px = boardX + boardW * (0.2 + 0.3 * k) + Math.sin(time * 0.5 + k * 1.7) * boardW * 0.12;
+    const py = (time * 60 * (k + 1) + k * 300) % (h + 200) - 100;
+    const rad = 90 + 20 * Math.sin(time + k);
+    const rg = c.createRadialGradient(px, py, 0, px, py, rad);
+    rg.addColorStop(0, 'rgba(160,220,255,0.07)');
+    rg.addColorStop(1, 'rgba(160,220,255,0)');
+    c.fillStyle = rg;
+    c.fillRect(boardX - 20, 0, boardW + 40, h);
   }
-  c.beginPath();
-  c.moveTo(boardX + boardW, 0);
-  c.lineTo(boardX + boardW, hitY + 8);
-  c.stroke();
 
-  const grad = c.createLinearGradient(0, hitY - 30, 0, hitY + 30);
-  grad.addColorStop(0, 'rgba(77,212,255,0)');
-  grad.addColorStop(0.5, 'rgba(77,212,255,0.18)');
-  grad.addColorStop(1, 'rgba(77,212,255,0)');
-  c.fillStyle = grad;
-  c.fillRect(boardX, hitY - 30, boardW, 60);
+  // 判定线动态呼吸
+  const pulse = 0.25 + 0.12 * Math.sin(time * 3);
+  const lg = c.createLinearGradient(0, hitY - 40, 0, hitY + 40);
+  lg.addColorStop(0, 'rgba(150,220,255,0)');
+  lg.addColorStop(0.5, 'rgba(170,235,255,' + pulse + ')');
+  lg.addColorStop(1, 'rgba(150,220,255,0)');
+  c.fillStyle = lg;
+  c.fillRect(boardX, hitY - 40, boardW, 80);
 
+  // 轨道按下闪光
   for (let i = 0; i < LANES; i++) {
     const x = boardX + i * laneW;
     const f = game.laneFlash[i];
-    c.globalAlpha = 0.22 + f * 0.75;
-    c.fillStyle = LANE_COLORS[i];
-    roundRect(c, x + 3, hitY - 5, laneW - 6, 10, 5);
-    c.fill();
-    c.globalAlpha = 1;
-    if (f > 0.05) {
-      c.globalAlpha = f * 0.55;
-      c.fillStyle = '#ffffff';
-      roundRect(c, x + 3, hitY - 3, laneW - 6, 6, 3);
-      c.fill();
+    if (f > 0.02) {
+      c.globalAlpha = f * 0.35;
+      c.fillStyle = LANE_COLORS[i];
+      c.fillRect(x, 0, laneW, h);
       c.globalAlpha = 1;
     }
   }
 
   const pxPerMs = hitY / game.leadMs;
-  const noteH = 22;
+  const ns = noteSize;
+  const skin = game.skin || SKINS.classic;
 
+  // 先绘制长按长条与音符
   for (let i = 0; i < game.notes.length; i++) {
     const n = game.notes[i];
-    if (n.judged) continue;
-    const y = hitY - (n.t - now) * pxPerMs;
-    if (y < -80 || y > h + 60) continue;
+    if (n.judged && !n.holding) continue;
 
-    const x = boardX + n.lane * laneW + 4;
-    const nw = laneW - 8;
-    const color = LANE_COLORS[n.lane];
+    const laneX = boardX + n.lane * laneW;
+    const nx = laneX + (laneW - ns) / 2;
 
-    c.save();
-    c.shadowColor = color;
-    c.shadowBlur = 14;
-
-    const g2 = c.createLinearGradient(0, y - noteH / 2, 0, y + noteH / 2);
-    g2.addColorStop(0, '#ffffff');
-    g2.addColorStop(0.35, color);
-    g2.addColorStop(1, color);
-    c.fillStyle = g2;
-    roundRect(c, x, y - noteH / 2, nw, noteH, 9);
-    c.fill();
-    c.restore();
-
-    c.strokeStyle = 'rgba(255,255,255,0.75)';
-    c.lineWidth = 1.4;
-    roundRect(c, x, y - noteH / 2, nw, noteH, 9);
-    c.stroke();
+    if (n.type === 'hold') {
+      if (n.holding) {
+        const headY = hitY;
+        const tailY = hitY - (n.tEnd - now) * pxPerMs;
+        if (tailY < headY) {
+          drawLiquidGlassHold(c, nx, tailY, headY, ns, skin.holdFill);
+        }
+        // 头部正方形
+        drawLiquidGlassNote(c, nx, hitY - ns / 2, ns, skin.holdFill, skin.holdStroke, 1);
+      } else if (!n.started && !n.judged) {
+        const headY = hitY - (n.t - now) * pxPerMs;
+        const tailY = hitY - (n.tEnd - now) * pxPerMs;
+        if (headY > -120 && tailY < h + 120) {
+          drawLiquidGlassHold(c, nx, Math.max(tailY, -120), Math.min(headY, h + 120), ns, skin.holdFill);
+          drawLiquidGlassNote(c, nx, headY - ns / 2, ns, skin.holdFill, skin.holdStroke, 1);
+        }
+      }
+    } else {
+      if (n.judged) continue;
+      const y = hitY - (n.t - now) * pxPerMs;
+      if (y < -80 || y > h + 80) continue;
+      drawLiquidGlassNote(c, nx, y - ns / 2, ns, skin.tapFill, skin.tapStroke, 1);
+    }
   }
 
+  // 判定文字
   for (let i = 0; i < game.pops.length; i++) {
     const p = game.pops[i];
     const age = now - p.t;
@@ -1550,17 +2070,14 @@ function draw() {
     c.font = 'bold 22px -apple-system, "PingFang SC", sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.shadowColor = p.color;
-    c.shadowBlur = 16;
     c.fillText(p.text, p.x, y);
-    c.shadowBlur = 0;
     c.globalAlpha = 1;
   }
 
+  // HUD 更新
   const total = Math.max(1, game.total);
   const curScore = Math.round(game.score / (3 * total) * 1000000);
   const accNum = (game.counts.perfect + game.counts.great * 0.7 + game.counts.good * 0.4) / total * 100;
-
   $('#hudScore').textContent = curScore.toLocaleString();
   $('#hudAcc').textContent = accNum.toFixed(2) + '%';
   $('#hudCombo').textContent = game.combo;
@@ -1577,18 +2094,25 @@ document.addEventListener('keydown', e => {
   const lane = LANE_KEYS.indexOf(e.code);
   if (lane >= 0) {
     e.preventDefault();
-    hitLane(lane);
-  } else if (e.code === 'ArrowLeft') { e.preventDefault(); hitLane(0); }
-  else if (e.code === 'ArrowDown') { e.preventDefault(); hitLane(1); }
-  else if (e.code === 'ArrowUp') { e.preventDefault(); hitLane(2); }
-  else if (e.code === 'ArrowRight') { e.preventDefault(); hitLane(3); }
-  else if (e.code === 'Escape') { togglePause(); }
+    laneDown(lane);
+  } else if (e.code === 'ArrowLeft') { e.preventDefault(); laneDown(0); }
+  else if (e.code === 'ArrowDown') { e.preventDefault(); laneDown(1); }
+  else if (e.code === 'ArrowUp') { e.preventDefault(); laneDown(2); }
+  else if (e.code === 'ArrowRight') { e.preventDefault(); laneDown(3); }
+  else if (e.code === 'Escape') togglePause();
+});
+document.addEventListener('keyup', e => {
+  if (!game.running) return;
+  const lane = LANE_KEYS.indexOf(e.code);
+  if (lane >= 0) laneUp(lane);
+  else if (e.code === 'ArrowLeft') laneUp(0);
+  else if (e.code === 'ArrowDown') laneUp(1);
+  else if (e.code === 'ArrowUp') laneUp(2);
+  else if (e.code === 'ArrowRight') laneUp(3);
 });
 
 function getCanvasX(e) {
-  if (document.body.classList.contains('force-landscape')) {
-    return e.clientY;
-  }
+  if (document.body.classList.contains('force-landscape')) return e.clientY;
   const rect = canvas.getBoundingClientRect();
   return e.clientX - rect.left;
 }
@@ -1598,13 +2122,27 @@ function onPointerDown(e) {
   e.preventDefault();
   const x = getCanvasX(e);
   const lane = Math.floor((x - boardX) / laneW);
-  if (lane >= 0 && lane < LANES) hitLane(lane);
+  if (lane >= 0 && lane < LANES) {
+    activePointers.set(e.pointerId, lane);
+    laneDown(lane);
+  }
+}
+function onPointerUp(e) {
+  if (!game.running) return;
+  const lane = activePointers.get(e.pointerId);
+  if (lane !== undefined) {
+    activePointers.delete(e.pointerId);
+    laneUp(lane);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const cv = $('#gameCanvas');
   if (cv) {
     cv.addEventListener('pointerdown', onPointerDown, { passive: false });
+    cv.addEventListener('pointerup', onPointerUp, { passive: false });
+    cv.addEventListener('pointercancel', onPointerUp, { passive: false });
+    cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
   }
 });
 
@@ -1615,19 +2153,12 @@ function togglePause() {
   $('#pauseOverlay').classList.toggle('show', game.paused);
   if (game.paused) {
     saveLiveProgress();
-    if (audioCtx && audioCtx.state === 'running') {
-      audioCtx.suspend().catch(() => {});
-    }
+    if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
   } else {
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-    if (!game.useAudio) {
-      game.startAt = performance.now() - game.now;
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (!game.useAudio) game.startAt = performance.now() - game.now;
   }
 }
-
 $('#gamePauseBtn').addEventListener('click', () => togglePause());
 $('#btnResume').addEventListener('click', () => togglePause());
 $('#btnQuit').addEventListener('click', () => {
@@ -1646,7 +2177,6 @@ function endGame() {
   if (!game.running) return;
   game.running = false;
   cancelAnimationFrame(game.raf);
-
   if (game.music) { try { game.music.stop(); } catch (e) {} game.music = null; }
 
   const total = Math.max(1, game.total);
@@ -1684,7 +2214,6 @@ function endGame() {
       b.rank = rank;
     }
     b.updatedAt = Date.now();
-
     userData.progress.lastResult = {
       chartId: id,
       chartName: game.chart.name,
@@ -1696,7 +2225,6 @@ function endGame() {
     delete userData.progress.lastRun;
     saveUserData();
   }
-
   show('result');
 }
 
@@ -1709,27 +2237,26 @@ $('#resBack').addEventListener('click', () => {
 });
 
 /* ============================================================
-   禁止 iOS 缩放 / 双指手势
+   禁止缩放
    ============================================================ */
 document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
 document.addEventListener('touchmove', e => {
   if (e.touches && e.touches.length > 1) e.preventDefault();
 }, { passive: false });
-document.addEventListener('gesturechange', e => e.preventDefault());
 
 /* ============================================================
    启动
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!storageOK) {
-    $('#storageWarn').style.display = 'block';
-  }
+  if (!storageOK) $('#storageWarn').style.display = 'block';
   if (userData) {
     renderChartList();
     show('menu');
   } else {
     show('login');
   }
+  startAutoUpdateTimer();
 });
 
 document.addEventListener('visibilitychange', () => {
