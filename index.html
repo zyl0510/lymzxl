@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070b12">
-<title>瞄准实验室 v1.4.0</title>
+<title>瞄准实验室 v1.4.1</title>
 <style>
 :root{
   --bg:#070b12;--txt:#eef4ff;--dim:#93a1b8;
@@ -23,11 +23,17 @@ html,body{
   overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%;
 }
 #app{position:absolute;inset:0;overflow:hidden;background:var(--bg);touch-action:none;}
-body.force-land #app{left:100vw;top:0;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg);}
+body.force-land #app{
+  left:100vw;top:0;width:100vh;height:100vw;width:100dvh;height:100dvw;
+  transform-origin:0 0;transform:rotate(90deg);
+}
 #game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;}
 
 #hud{position:absolute;inset:0;pointer-events:none;z-index:10;}
-.topbar{position:absolute;top:calc(var(--st) + 6px);left:0;right:0;display:flex;gap:8px;justify-content:center;padding:0 14px;}
+.topbar{
+  position:absolute;top:calc(var(--st) + 6px);left:0;right:0;
+  display:flex;gap:8px;justify-content:center;padding:0 14px;
+}
 .pill{
   background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 45%,rgba(8,14,24,.45));
   backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
@@ -193,6 +199,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
 <body>
 <div id="app">
   <canvas id="game"></canvas>
+
   <div id="hud">
     <div class="topbar">
       <div class="pill"><b id="uiScore">0</b><i>分数</i></div>
@@ -226,7 +233,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
       <div class="auth-logo">
         <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2"/></svg>
       </div>
-      <h1>瞄准实验室 <span class="badge-new">v1.4.0</span></h1>
+      <h1>瞄准实验室 <span class="badge-new">v1.4.1</span></h1>
       <p class="sub">账号密码登录 · 3D 靶场 · 独立实时存档</p>
       <div class="auth-field">
         <label>账号</label>
@@ -245,7 +252,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
   <div id="coverScreen" class="overlay cover-overlay hide">
     <canvas id="coverCanvas"></canvas>
     <div class="cover-content">
-      <div class="cover-badge">v1.4.0</div>
+      <div class="cover-badge">v1.4.1</div>
       <h1 class="cover-title">瞄准实验室</h1>
       <div class="cover-device" id="coverDevice">设备：—</div>
       <br>
@@ -268,7 +275,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
 
   <div id="startScreen" class="overlay hide">
     <div class="card">
-      <h1>瞄准实验室 <span class="badge-new">v1.4.0</span></h1>
+      <h1>瞄准实验室 <span class="badge-new">v1.4.1</span></h1>
       <div class="device-line"><span>设备</span><b id="startDeviceVal">—</b></div>
       <div class="best-strip"><span>最高纪录</span><b id="startBestVal">暂无</b></div>
       <div class="modes" id="modeSel">
@@ -334,8 +341,8 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
 
   <div id="updateScreen" class="overlay hide">
     <div class="card">
-      <h1>更新公告 <span class="badge-new">v1.4.0</span></h1>
-      <div class="log-ver">v1.4.0</div>
+      <h1>更新公告 <span class="badge-new">v1.4.1</span></h1>
+      <div class="log-ver">v1.4.1</div>
       <div class="log-list" id="logList"></div>
       <button id="btnLogClose" class="primary">知道了</button>
     </div>
@@ -354,7 +361,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
       </div>
       <div class="grp">
         <label>版本更新</label>
-        <div class="device-line" style="margin-bottom:0;"><span>当前版本</span><b id="currentVerVal">v1.4.0</b></div>
+        <div class="device-line" style="margin-bottom:0;"><span>当前版本</span><b id="currentVerVal">v1.4.1</b></div>
         <button id="btnCheckUpdate" class="ghost" style="margin-top:7px;">检查更新</button>
       </div>
       <div class="grp">
@@ -411,7 +418,7 @@ input[type=color]{width:40px;height:32px;padding:2px;border-radius:8px;border:1p
 </div>
 
 <script>
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 const TAU=Math.PI*2;
 const DEG=Math.PI/180;
 
@@ -419,10 +426,11 @@ const FPS_OPTIONS={ios:[60,80,120],android:[60,90,120,'unlimited']};
 const FPS_LABEL={60:'60',80:'80',90:'90',120:'120',unlimited:'不限'};
 
 const CHANGELOG=[
-  {ver:'1.4.0',items:[
-    '游戏逻辑升级为真 3D 空间与透视投影，靶球距离与视野联动更真实',
-    '新增第一人称科幻枪械与双手模型（不随视野缩放），支持切枪、后坐与拉栓手部动作',
-    '保留账号独立存档、异形屏适配、FOV 70–103% 与自定义键位'
+  {ver:'1.4.1',items:[
+    '重做第一人称持枪透视与枪口朝向，枪身从右下向准星方向自然延伸',
+    '重绘枪械与双手模型：银白装甲、蓝紫能量条、青蓝灯、橙色卡扣、瞄具与深色枪管',
+    '修正双手位置与动作：前手托护木、后手握把、腕带与手臂自然出屏',
+    '修正自定义键位默认布局，开火在右下、开镜在左下'
   ]}
 ];
 
@@ -452,7 +460,6 @@ const DEFAULT_SETTINGS={
 };
 const S=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
 
-/* 3D 相机：位置固定眼高 1.65m，支持 yaw/pitch */
 const cam={x:0,y:1.65,z:0,yaw:0,pitch:0};
 const game={running:false,time:0,score:0,shots:0,hits:0,heads:0,combo:0};
 let targets=[],effects=[];
@@ -464,7 +471,7 @@ const ctx=canvas.getContext('2d',{alpha:false});
 const coverCanvas=document.getElementById('coverCanvas');
 const coverCtx=coverCanvas.getContext('2d');
 
-/* 异形屏安全区 */
+/* 安全区 */
 function readEnvSafe(){
   const d=document.createElement('div');
   d.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);';
@@ -477,34 +484,25 @@ function applySafeArea(){
   const p=readEnvSafe();
   const portrait=isPortrait();
   let t,r,b,l;
-  if(portrait){
-    t=Math.max(8,p.l);r=Math.max(12,p.b);b=Math.max(12,p.r);l=Math.max(14,p.t);
-  }else{
-    t=Math.max(8,p.t);r=Math.max(12,p.r);b=Math.max(12,p.b);l=Math.max(14,p.l);
-  }
+  if(portrait){t=Math.max(8,p.l);r=Math.max(12,p.b);b=Math.max(12,p.r);l=Math.max(14,p.t);}
+  else{t=Math.max(8,p.t);r=Math.max(12,p.r);b=Math.max(12,p.b);l=Math.max(14,p.l);}
   safe={t,r,b,l};
   const root=document.documentElement.style;
   root.setProperty('--st',t+'px');root.setProperty('--sr',r+'px');
   root.setProperty('--sb',b+'px');root.setProperty('--sl',l+'px');
 }
 
-/* 账号系统 */
+/* 账号 */
 const ACCOUNTS_KEY='aimlab.accounts.v1';
 const CURRENT_USER_KEY='aimlab.currentUser.v1';
-const MIGRATED_FLAG='aimlab.migrated.v140';
+const MIGRATED_FLAG='aimlab.migrated.v141';
 let currentUser=null;
 
-function loadAccounts(){
-  try{const o=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'{}');return (o&&typeof o==='object')?o:{};}catch(_){return {};}
-}
+function loadAccounts(){try{const o=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'{}');return (o&&typeof o==='object')?o:{};}catch(_){return {};}}
 function saveAccounts(a){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(a));}catch(_){}}
 function simpleHash(str){
   let h1=0x811c9dc5,h2=0x1000193;
-  for(let i=0;i<str.length;i++){
-    const c=str.charCodeAt(i);
-    h1^=c;h1=Math.imul(h1,16777619)>>>0;
-    h2=(Math.imul(h2^c,2654435761)+i)>>>0;
-  }
+  for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1^=c;h1=Math.imul(h1,16777619)>>>0;h2=(Math.imul(h2^c,2654435761)+i)>>>0;}
   return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
 }
 function makeSalt(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);}
@@ -540,7 +538,7 @@ function migrateLegacyIfNeeded(){
   }catch(_){}
 }
 
-/* 自动更新 */
+/* 自动更新：优先 Pages，失败再拉 raw 热替换 */
 let updateChecking=false;
 async function checkForUpdate(manual){
   if(updateChecking)return;
@@ -558,6 +556,20 @@ async function checkForUpdate(manual){
         location.href=base+'?v='+encodeURIComponent(m[1])+'&t='+Date.now();
         return;
       }
+    }
+    // raw 兜底
+    for(const br of ['main','master']){
+      try{
+        const raw=await fetch(`https://raw.githubusercontent.com/zyl0510/lymzxl/${br}/index.html?t=${Date.now()}`,{cache:'no-store'});
+        if(!raw.ok)continue;
+        const txt=await raw.text();
+        const m=txt.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if(m&&m[1]&&m[1]!==APP_VERSION){
+          if(manual&&btn)btn.textContent='发现 v'+m[1]+'，正在载入...';
+          document.open();document.write(txt);document.close();
+          return;
+        }
+      }catch(_){}
     }
     if(manual&&btn)btn.textContent='已是最新版本 v'+APP_VERSION;
   }catch(_){
@@ -685,7 +697,7 @@ function playClick(freq=620){
 }
 function playSwitch(){if(!actx)return;playClick(420);setTimeout(()=>playClick(560),90);setTimeout(()=>playClick(760),170);}
 
-/* 横屏与尺寸 */
+/* 横屏/尺寸 */
 function isPortrait(){return window.innerHeight>window.innerWidth;}
 function applyOrientation(){
   const portrait=isPortrait();
@@ -729,6 +741,7 @@ function toLocalDelta(sx,sy){
 }
 
 const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+const lerp=(a,b,t)=>a+(b-a)*t;
 function normDeg(a){a%=360;if(a>=180)a-=360;if(a<-180)a+=360;return a;}
 
 /* 3D 数学 */
@@ -740,28 +753,20 @@ function getFov(){
 function getFocal(){return (W/2)/Math.tan(getFov()*DEG/2);}
 function getSens(){return clamp(S.sens[S.scope]??100,1,300)/100;}
 
-/* 世界到相机坐标投影 */
 function project3D(wx,wy,wz){
   const dx=wx-cam.x,dy=wy-cam.y,dz=wz-cam.z;
   const yaw=cam.yaw*DEG,pitch=cam.pitch*DEG;
   const cy=Math.cos(yaw),sy=Math.sin(yaw);
   const cp=Math.cos(pitch),sp=Math.sin(pitch);
 
-  // yaw 旋转：相机朝 +Z 为 0，向右转为正
   const x1=dx*cy-dz*sy;
   const z1=dx*sy+dz*cy;
-  // pitch 旋转（向上看为正 pitch）
   const y2=dy*cp-z1*sp;
   const z2=dy*sp+z1*cp;
 
   const f=getFocal();
   if(z2<=0.12)return {visible:false,x:0,y:0,z:z2,f};
-  return {
-    visible:true,
-    x:W/2+(x1/z2)*f,
-    y:H/2-(y2/z2)*f,
-    z:z2,f
-  };
+  return {visible:true,x:W/2+(x1/z2)*f,y:H/2-(y2/z2)*f,z:z2,f};
 }
 
 const dragBuf={dx:0,dy:0};
@@ -780,7 +785,7 @@ function applyLook(dx,dy,dt){
   cam.pitch=clamp(cam.pitch-(dy/ppd)*eff,-80,80);
 }
 
-/* 枪械与手部状态 */
+/* 枪械状态 */
 let recoil=0,flash=0,gunSway={x:0,y:0},lastShotAt=0,isFiring=false,fireCD=0;
 let switchT=0,switchDir=0,gunKickRot=0,gunIdleT=0,boltPull=0;
 
@@ -794,7 +799,6 @@ function canSlideLook(){
   return true;
 }
 
-/* 3D 靶球生成：真实世界坐标 */
 function spawnTarget(){
   const yawRad=(cam.yaw+(Math.random()*2-1)*28)*DEG;
   const pitchRad=(cam.pitch+(Math.random()*2-1)*16)*DEG;
@@ -804,8 +808,7 @@ function spawnTarget(){
   const z=cam.z+Math.cos(yawRad)*cp*dist;
   const y=clamp(cam.y+Math.sin(pitchRad)*dist+(Math.random()-0.3)*0.9,0.9,5.2);
   const t={
-    x,y,z,
-    originX:x,originY:y,originZ:z,
+    x,y,z,originX:x,originY:y,originZ:z,
     r:0.72+Math.random()*0.28,
     age:0,life:MODES[S.mode].life,
     vx:0,vy:0,vz:0,phase:Math.random()*TAU
@@ -822,18 +825,15 @@ function maintainTargets(){
   const keep=MODES[S.mode].keep;
   while(targets.length<keep)spawnTarget();
 }
-
 function projectTarget(t){
   const p=project3D(t.x,t.y,t.z);
   if(!p.visible)return {visible:false};
   const R=(t.r/p.z)*p.f;
   return {visible:true,x:p.x,y:p.y,R,z:p.z};
 }
-
 function addEffect(type,x,y,extra){
   effects.push({type,x,y,t:0,dur:type==='score'?0.75:0.35,extra});
 }
-
 function fire(){
   if(!game.running||S.mode==='track'||switchDir!==0)return;
   ensureAudio();
@@ -879,7 +879,7 @@ function triggerTrackShot(){
 /* 键位 */
 const DEFAULT_KEYS=[
   {id:'fire',label:'开火',x:0.86,y:0.78,size:76,action:'fire'},
-  {id:'scope',label:'开镜',x:0.14,y:0.76,size:58,action:'scope'}
+  {id:'scope',label:'开镜',x:0.16,y:0.76,size:58,action:'scope'}
 ];
 let keyLayout=JSON.parse(JSON.stringify(DEFAULT_KEYS));
 let keyLayoutMode=false,keyPausedGame=false,keyBtnMap=new Map();
@@ -903,6 +903,13 @@ function loadKeyLayout(){
         y:clamp(Number(found.y)||def.y,0.06,0.94)
       }):Object.assign({},def);
     });
+    // 修复旧版键位错乱：开火跑到左半屏或开镜跑到右半屏时恢复默认
+    const fireK=keyLayout.find(k=>k.id==='fire');
+    const scopeK=keyLayout.find(k=>k.id==='scope');
+    if((fireK&&fireK.x<0.5)||(scopeK&&scopeK.x>0.5)){
+      keyLayout=JSON.parse(JSON.stringify(DEFAULT_KEYS));
+      saveKeyLayout();
+    }
   }catch(_){}
 }
 function saveKeyLayout(){
@@ -1075,7 +1082,6 @@ function tick(dt){
     switchT+=dt*2.6;
     if(switchT>=1){switchT=0;switchDir=0;}
   }
-
   if(game.running){
     game.time-=dt;
     if(game.time<=0){game.time=0;endGame();}
@@ -1084,7 +1090,6 @@ function tick(dt){
     fireCD-=dt;
     if(fireCD<=0){fireCD=0.10;fire();}
   }
-
   for(let i=targets.length-1;i>=0;i--){
     const t=targets[i];t.age+=dt;
     if(S.mode==='track'){
@@ -1098,7 +1103,6 @@ function tick(dt){
     }
   }
   maintainTargets();
-
   if(game.running&&S.mode==='track'&&isFiring){
     for(const t of targets){
       const p=projectTarget(t);if(!p.visible)continue;
@@ -1126,7 +1130,7 @@ function loop(now){
   lastFrame=now;tick(dt);render();
 }
 
-/* 封面背景 */
+/* 封面 */
 function drawCoverAmbient(now){
   const t=now/1000;
   coverCtx.setTransform(PR,0,0,PR,0,0);
@@ -1183,85 +1187,104 @@ function runTransition(isUpdate,onDone){
   requestAnimationFrame(frame);
 }
 
-/* 3D 场景绘制 */
+/* 3D 场景 */
 function draw3DEnvironment(){
-  const f=getFocal();
-  const yaw=cam.yaw*DEG,pitch=cam.pitch*DEG;
+  const f=getFocal(),pitch=cam.pitch*DEG;
 
-  // 天空与地面渐变
-  ctx.fillStyle='#0a0f18';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#080c14';ctx.fillRect(0,0,W,H);
   const horizonY=H/2+Math.tan(pitch)*f;
   const hy=clamp(horizonY,0,H);
   if(hy>0){
     const sg=ctx.createLinearGradient(0,0,0,hy);
-    sg.addColorStop(0,'#08101f');sg.addColorStop(0.7,'#162744');sg.addColorStop(1,'#2b456b');
+    sg.addColorStop(0,'#070d1a');sg.addColorStop(0.65,'#13233f');sg.addColorStop(1,'#24406b');
     ctx.fillStyle=sg;ctx.fillRect(0,0,W,hy);
   }
   if(hy<H){
     const fg=ctx.createLinearGradient(0,hy,0,H);
-    fg.addColorStop(0,'#1c2a3f');fg.addColorStop(1,'#090d14');
+    fg.addColorStop(0,'#1a2940');fg.addColorStop(1,'#070a10');
     ctx.fillStyle=fg;ctx.fillRect(0,hy,W,H-hy);
   }
 
-  // 地面 3D 网格
-  ctx.strokeStyle='rgba(90,140,205,0.16)';ctx.lineWidth=1;
-  const zMax=55;
+  // 地面网格
+  ctx.strokeStyle='rgba(95,150,220,0.17)';ctx.lineWidth=1;
+  const zMax=58;
   for(let z=2;z<=zMax;z+=2){
-    const a=project3D(-32,0,z),b=project3D(32,0,z);
+    const a=project3D(-34,0,z),b=project3D(34,0,z);
     if(a.visible&&b.visible){
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     }
   }
-  for(let x=-32;x<=32;x+=4){
+  for(let x=-34;x<=34;x+=4){
     const a=project3D(x,0,1),b=project3D(x,0,zMax);
     if(a.visible&&b.visible){
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     }
   }
 
-  // 3D 靶场建筑/掩体（按距离排序）
+  // 3D 掩体，带顶面/侧面
   const boxes=[
-    {x:-14,y:0,z:22,w:5,h:7,d:5,c1:'#25324a',c2:'#162030'},
-    {x:14,y:0,z:24,w:6,h:9,d:5,c1:'#28364f',c2:'#172132'},
-    {x:-8,y:0,z:38,w:10,h:12,d:6,c1:'#1d293e',c2:'#111927'},
-    {x:9,y:0,z:40,w:10,h:12,d:6,c1:'#202d43',c2:'#121a28'},
-    {x:0,y:0,z:46,w:22,h:14,d:4,c1:'#192438',c2:'#0d141f'},
-    {x:-19,y:0,z:30,w:4,h:6,d:4,c1:'#22304a',c2:'#131c2b'},
-    {x:19,y:0,z:32,w:4,h:7,d:4,c1:'#24334e',c2:'#141e2d'}
+    {x:-13,y:0,z:22,w:5.5,h:7.5,d:5},
+    {x:14,y:0,z:25,w:6,h:9.5,d:5},
+    {x:-7,y:0,z:40,w:11,h:13,d:6},
+    {x:9,y:0,z:42,w:11,h:13,d:6},
+    {x:0,y:0,z:50,w:25,h:15,d:4},
+    {x:-20,y:0,z:32,w:4.5,h:6.5,d:4},
+    {x:20,y:0,z:34,w:4.5,h:7.5,d:4}
   ];
   boxes.sort((a,b)=>b.z-a.z);
+
   for(const bx of boxes){
-    const pts=[
-      project3D(bx.x-bx.w/2,0,bx.z),
-      project3D(bx.x+bx.w/2,0,bx.z),
-      project3D(bx.x+bx.w/2,bx.h,bx.z),
-      project3D(bx.x-bx.w/2,bx.h,bx.z)
-    ];
-    if(pts.every(p=>p.visible)){
-      const g=ctx.createLinearGradient(0,pts[2].y,0,pts[0].y);
-      g.addColorStop(0,bx.c1);g.addColorStop(1,bx.c2);
+    const x1=bx.x-bx.w/2,x2=bx.x+bx.w/2;
+    const y0=0,y1=bx.h;
+    const z1=bx.z,z2=bx.z+bx.d;
+
+    const p1=project3D(x1,y0,z1),p2=project3D(x2,y0,z1);
+    const p3=project3D(x2,y1,z1),p4=project3D(x1,y1,z1);
+    const p5=project3D(x1,y1,z2),p6=project3D(x2,y1,z2);
+
+    if(p1.visible&&p2.visible&&p3.visible&&p4.visible){
+      // 正面
+      const g=ctx.createLinearGradient(0,p3.y,0,p1.y);
+      g.addColorStop(0,'#2a3a55');g.addColorStop(1,'#131d2d');
       ctx.fillStyle=g;
       ctx.beginPath();
-      ctx.moveTo(pts[0].x,pts[0].y);ctx.lineTo(pts[1].x,pts[1].y);
-      ctx.lineTo(pts[2].x,pts[2].y);ctx.lineTo(pts[3].x,pts[3].y);
+      ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);
+      ctx.lineTo(p3.x,p3.y);ctx.lineTo(p4.x,p4.y);
       ctx.closePath();ctx.fill();
-      ctx.strokeStyle='rgba(120,170,230,0.22)';ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle='rgba(130,180,240,0.22)';ctx.lineWidth=1;ctx.stroke();
 
-      // 侧面
-      const side=project3D(bx.x-bx.w/2,0,bx.z+bx.d);
-      if(side.visible){
-        ctx.fillStyle=bx.c2;
+      // 顶面
+      if(p5.visible&&p6.visible){
+        ctx.fillStyle='#3d5275';
         ctx.beginPath();
-        ctx.moveTo(pts[3].x,pts[3].y);ctx.lineTo(pts[2].x,pts[2].y);
-        ctx.lineTo(project3D(bx.x-bx.w/2,bx.h,bx.z+bx.d).x,project3D(bx.x-bx.w/2,bx.h,bx.z+bx.d).y);
-        ctx.lineTo(project3D(bx.x-bx.w/2,0,bx.z+bx.d).x,project3D(bx.x-bx.w/2,0,bx.z+bx.d).y);
+        ctx.moveTo(p4.x,p4.y);ctx.lineTo(p3.x,p3.y);
+        ctx.lineTo(p6.x,p6.y);ctx.lineTo(p5.x,p5.y);
+        ctx.closePath();ctx.fill();
+        ctx.strokeStyle='rgba(160,205,255,0.28)';ctx.stroke();
+      }
+      // 左侧面
+      const p7=project3D(x1,y0,z2);
+      if(p7.visible&&p5.visible){
+        ctx.fillStyle='#1a2539';
+        ctx.beginPath();
+        ctx.moveTo(p1.x,p1.y);ctx.lineTo(p4.x,p4.y);
+        ctx.lineTo(p5.x,p5.y);ctx.lineTo(p7.x,p7.y);
+        ctx.closePath();ctx.fill();
+        ctx.strokeStyle='rgba(110,155,215,0.18)';ctx.stroke();
+      }
+      // 右侧面
+      const p8=project3D(x2,y0,z2);
+      if(p8.visible&&p6.visible){
+        ctx.fillStyle='#223049';
+        ctx.beginPath();
+        ctx.moveTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);
+        ctx.lineTo(p6.x,p6.y);ctx.lineTo(p8.x,p8.y);
         ctx.closePath();ctx.fill();
       }
     }
   }
 }
 
-/* 纯色无光影 3D 靶球 */
 function drawTargetClean(x,y,R){
   const color=S.ballColor||'#ff3b4e';
   ctx.beginPath();ctx.arc(x,y,R,0,TAU);
@@ -1277,693 +1300,338 @@ function drawTargetClean(x,y,R){
   ctx.fillStyle='rgba(255,255,255,0.86)';ctx.fill();
 }
 
-/* 第一人称枪械 + 双手模型（参照图，固定屏幕比例不随 FOV 缩放） */
+/* 第一人称枪械与手部（正确透视） */
 function drawWeaponAndHands(){
-  const scale=clamp(H/620,0.62,1.05);
+  // 不随 FOV 缩放，按屏幕高度固定比例
+  const s=clamp(H/540,0.72,1.15);
 
   // 切枪动画
-  let swDrop=0,swRot=0,swX=0;
+  let swDrop=0,swRot=0;
   if(switchDir!==0){
     const p=switchT;
     if(p<0.42){
       const k=p/0.42;
-      swDrop=k*72*scale;swRot=k*0.24;swX=k*22*scale;
+      swDrop=k*H*0.38;swRot=k*0.5;
     }else{
       const k=(p-0.42)/0.58;
       const e=1-Math.pow(1-k,3);
-      swDrop=(1-e)*72*scale;swRot=(1-e)*0.24;swX=(1-e)*22*scale;
+      swDrop=(1-e)*H*0.38;swRot=(1-e)*0.5;
     }
   }
 
-  const breatheX=Math.sin(gunIdleT*1.5)*2.4*scale;
-  const breatheY=Math.cos(gunIdleT*2.0)*1.8*scale;
+  const breatheX=Math.sin(gunIdleT*1.5)*2.2*s;
+  const breatheY=Math.cos(gunIdleT*2.0)*1.6*s;
 
-  let baseX=W-300*scale+breatheX+gunSway.x+swX;
-  let baseY=H-98*scale+breatheY+gunSway.y+recoil*22*scale+swDrop;
+  // 枪身透视关键点：
+  // 后端/握把在右下近处，枪口指向屏幕中心偏下
+  const backX=W*0.985+breatheX+gunSway.x;
+  const backY=H*1.08+breatheY+gunSway.y+recoil*H*0.04+swDrop;
+  const tipX=W*0.47+gunSway.x*0.4;
+  const tipY=H*0.63+gunSway.y*0.4+recoil*H*0.015+swDrop*0.5;
 
-  if(['x2','x3','x4','x6','x8'].includes(S.scope)){baseX-=62*scale;baseY+=38*scale;}
-  else if(S.scope==='red'){baseX-=18*scale;baseY+=10*scale;}
+  // 枪管方向与法线（perp 指向右上，作为枪身“宽度/顶面”方向）
+  let dx=tipX-backX,dy=tipY-backY;
+  const len=Math.hypot(dx,dy)||1;
+  const ux=dx/len,uy=dy/len;
+  const px=-uy,py=ux; // 垂直方向，指向右上
+  // 画面下方方向（枪身高度向下）
+  const downX=0.18*px+0.98*ux*0.15; // 混合一点朝向
+  const downY=0.98*Math.abs(px*0+1);
 
-  ctx.save();
-  ctx.translate(baseX,baseY);
-  ctx.scale(scale,scale);
-  ctx.rotate(-0.46-recoil*0.07-gunKickRot*0.04+swRot);
-
-  /* 右侧后手小臂 */
-  ctx.fillStyle='#c98e6c';
-  ctx.beginPath();
-  ctx.moveTo(250,120);ctx.lineTo(330,148);ctx.lineTo(292,230);ctx.lineTo(210,192);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#b67b5b';
-  ctx.beginPath();
-  ctx.moveTo(210,192);ctx.lineTo(292,230);ctx.lineTo(276,264);ctx.lineTo(194,224);ctx.closePath();ctx.fill();
-
-  /* 前手托护木 + 腕带 */
-  const lh=boltPull*18;
-  ctx.fillStyle='#d39a78';
-  ctx.beginPath();
-  ctx.moveTo(-74,48-lh);ctx.lineTo(-22,30-lh);ctx.lineTo(-4,98-lh);ctx.lineTo(-62,112-lh);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#e0a986';
-  for(let i=0;i<4;i++){
-    ctx.beginPath();ctx.roundRect(-72+i*14,24-lh,11,20,5);ctx.fill();
+  // 局部投影函数：u 沿枪管 0(后)~1(前)，side 横向(-1~1)，down 向下(0~1)
+  function P(u,side,down){
+    const cx=lerp(backX,tipX,u);
+    const cy=lerp(backY,tipY,u);
+    const persp=1.12-0.42*u; // 近大远小
+    const w=58*s*persp;      // 半宽
+    const h=44*s*persp;      // 半高
+    return {
+      x: cx + px*side*w + (side*0.12*ux + 0.15*uy)*0 + ( -uy*0.0 ) + (0.10*ux)*down*h + (0.98*0)*0,
+      y: cy + py*side*w + (1.0)*down*h
+    };
   }
+  // 使用更清晰的局部坐标：横向沿垂直法线 px,py；高度沿屏幕向下微斜
+  function Q(u,side,down){
+    const cx=lerp(backX,tipX,u);
+    const cy=lerp(backY,tipY,u);
+    const persp=1.16-0.46*u;
+    const halfW=62*s*persp;
+    const halfH=42*s*persp;
+    // side: -1..1 沿法线（右上为正）
+    // down: -1..1 沿屏幕垂直（下为正）
+    const nx=px,ny=py;
+    const vx=0.25*ux, vy=0.97;
+    return {
+      x: cx + nx*side*halfW + vx*down*halfH,
+      y: cy + ny*side*halfW + vy*down*halfH
+    };
+  }
+
+  function poly(pts,fill,stroke,lineW){
+    ctx.beginPath();
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineW||1.2;ctx.stroke();}
+  }
+
+  // 整体切枪旋转
+  ctx.save();
+  if(swRot!==0){
+    ctx.translate(backX,backY);
+    ctx.rotate(swRot);
+    ctx.translate(-backX,-backY);
+  }
+
+  /* ========== 1. 后手/右小臂（握把处向右下出屏） ========== */
+  const gripU=0.20;
+  const gripC=Q(gripU,0.15,1.05);
+  const armOut=Q(-0.05,0.55,2.55);
+  ctx.fillStyle='#c98e6c';
+  poly([
+    Q(gripU-0.06,0.15,0.55),
+    Q(gripU+0.07,0.15,0.55),
+    armOut,
+    Q(-0.02,-0.12,2.1)
+  ],'#c98e6c','rgba(90,50,30,0.35)',1.2);
+  ctx.fillStyle='#b57b5a';
+  poly([
+    Q(gripU+0.02,0.15,0.8),
+    armOut,
+    Q(0.0,0.25,2.4),
+    Q(gripU+0.04,0.3,1.0)
+  ],'#b57b5a',null);
+
+  /* ========== 2. 前手/左小臂（托护木，向屏幕底部出屏） ========== */
+  const foreU=0.62;
+  ctx.fillStyle='#d39a78';
+  poly([
+    Q(foreU-0.05,-0.25,0.45),
+    Q(foreU+0.08,-0.25,0.45),
+    Q(foreU+0.15,-0.35,2.2),
+    Q(foreU-0.18,-0.35,2.2)
+  ],'#d39a78','rgba(90,50,30,0.3)',1.1);
   // 腕带
-  ctx.fillStyle='#2a303a';
-  ctx.beginPath();
-  ctx.moveTo(-70,100-lh);ctx.lineTo(-14,86-lh);ctx.lineTo(-8,104-lh);ctx.lineTo(-64,120-lh);ctx.closePath();ctx.fill();
+  poly([
+    Q(foreU-0.02,-0.25,0.78),
+    Q(foreU+0.10,-0.25,0.78),
+    Q(foreU+0.12,-0.28,1.02),
+    Q(foreU-0.02,-0.28,1.02)
+  ],'#2c323d','rgba(170,190,220,0.25)',1);
 
-  /* 枪托 */
-  ctx.fillStyle='#4a5364';
-  ctx.beginPath();
-  ctx.moveTo(170,-14);ctx.lineTo(308,24);ctx.lineTo(300,84);ctx.lineTo(156,46);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(180,200,225,.45)';ctx.lineWidth=1.2;ctx.stroke();
+  /* ========== 3. 弹匣（机匣下方） ========== */
+  poly([
+    Q(0.28,-0.18,0.25),
+    Q(0.40,-0.18,0.25),
+    Q(0.46,-0.22,1.25),
+    Q(0.32,-0.22,1.20)
+  ],'#262d3a','rgba(140,165,200,0.25)',1.2);
 
-  /* 机匣银白主体 */
-  const bodyG=ctx.createLinearGradient(0,-60,0,80);
-  bodyG.addColorStop(0,'#eef3fb');bodyG.addColorStop(0.45,'#b7c3d6');bodyG.addColorStop(1,'#6b778c');
-  ctx.fillStyle=bodyG;
-  ctx.beginPath();
-  ctx.moveTo(-58,-46);ctx.lineTo(176,-40);ctx.lineTo(190,42);ctx.lineTo(-42,54);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(30,40,58,.65)';ctx.lineWidth=1.6;ctx.stroke();
+  /* ========== 4. 枪托后段 / 机匣后部 ========== */
+  poly([
+    Q(0.00,-0.55,-0.55),
+    Q(0.00,0.55,-0.55),
+    Q(0.16,0.48,-0.15),
+    Q(0.16,-0.48,-0.15)
+  ],'#3f4a5e','rgba(180,200,230,0.35)',1.4);
 
-  /* 机匣深色内衬 */
-  ctx.fillStyle='#2b323f';
-  ctx.beginPath();
-  ctx.moveTo(-44,-22);ctx.lineTo(136,-18);ctx.lineTo(142,22);ctx.lineTo(-36,28);ctx.closePath();ctx.fill();
+  /* ========== 5. 机匣主体（银白装甲） ========== */
+  const bodyG=ctx.createLinearGradient(
+    Q(0.30,-0.6,-0.8).x,Q(0.30,-0.6,-0.8).y,
+    Q(0.30,0.6,0.8).x,Q(0.30,0.6,0.8).y
+  );
+  bodyG.addColorStop(0,'#f2f7ff');
+  bodyG.addColorStop(0.45,'#c0cddf');
+  bodyG.addColorStop(1,'#7c8ba3');
 
-  /* 蓝色能量条与发光细节 */
-  ctx.fillStyle='#2a6bff';
-  ctx.beginPath();
-  ctx.moveTo(-92,-18);ctx.lineTo(-44,-22);ctx.lineTo(-36,6);ctx.lineTo(-86,2);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#62e0ff';ctx.fillRect(-88,-14,46,4);
+  poly([
+    Q(0.10,-0.62,-0.52),
+    Q(0.52,0.58,-0.46),
+    Q(0.54,0.60,0.38),
+    Q(0.10,-0.58,0.48)
+  ],bodyG,'rgba(24,34,52,0.75)',1.8);
 
-  ctx.fillStyle='#3452d8';
-  ctx.beginPath();
-  ctx.moveTo(48,26);ctx.lineTo(150,22);ctx.lineTo(156,40);ctx.lineTo(44,44);ctx.closePath();ctx.fill();
+  /* ========== 6. 机匣深色内衬 ========== */
+  poly([
+    Q(0.16,-0.30,-0.22),
+    Q(0.46,0.28,-0.18),
+    Q(0.47,0.30,0.18),
+    Q(0.16,-0.28,0.24)
+  ],'#242b38','rgba(140,165,200,0.28)',1.1);
 
-  /* 橙色机械卡扣（对应图中铜橙点缀） */
-  ctx.fillStyle='#d68a42';
-  ctx.fillRect(-58,-40,26,10);ctx.fillRect(92,-36,30,9);ctx.fillRect(128,34,20,8);
+  /* ========== 7. 蓝紫能量条 + 青蓝高光 + 橙色卡扣 ========== */
+  // 蓝紫主条
+  poly([
+    Q(0.20,-0.50,-0.10),
+    Q(0.40,0.42,-0.06),
+    Q(0.41,0.42,0.08),
+    Q(0.20,-0.50,0.06)
+  ],'#3658ff',null);
+  // 青蓝细高光
+  poly([
+    Q(0.23,-0.47,-0.04),
+    Q(0.38,0.38,-0.02),
+    Q(0.385,0.38,0.03),
+    Q(0.23,-0.47,0.02)
+  ],'#6fe6ff',null);
+  // 紫块
+  poly([
+    Q(0.34,0.10,0.02),
+    Q(0.44,0.26,0.04),
+    Q(0.44,0.26,0.16),
+    Q(0.34,0.10,0.14)
+  ],'#8b5cf6',null);
+  // 橙色卡扣
+  poly([
+    Q(0.16,-0.56,-0.42),
+    Q(0.23,-0.50,-0.40),
+    Q(0.23,-0.48,-0.28),
+    Q(0.16,-0.54,-0.30)
+  ],'#e0963f','rgba(70,40,10,0.4)',1);
+  poly([
+    Q(0.46,0.30,-0.38),
+    Q(0.54,0.38,-0.32),
+    Q(0.54,0.38,-0.20),
+    Q(0.46,0.30,-0.26)
+  ],'#d98a34','rgba(70,40,10,0.4)',1);
 
-  /* 护木 */
-  ctx.fillStyle='#d9e3f0';
-  ctx.beginPath();
-  ctx.moveTo(-166,-34);ctx.lineTo(-58,-40);ctx.lineTo(-44,14);ctx.lineTo(-154,16);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(30,40,58,.55)';ctx.stroke();
+  /* ========== 8. 顶部导轨与瞄具 ========== */
+  poly([
+    Q(0.18,-0.28,-0.98),
+    Q(0.50,0.22,-0.86),
+    Q(0.50,0.25,-0.62),
+    Q(0.18,-0.25,-0.72)
+  ],'#2c3544','rgba(150,180,220,0.35)',1.2);
 
-  /* 枪管与枪口 */
-  ctx.fillStyle='#232a36';
-  ctx.beginPath();
-  ctx.moveTo(-242,-28);ctx.lineTo(-160,-32);ctx.lineTo(-156,-10);ctx.lineTo(-238,-8);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#3a4353';
-  ctx.beginPath();
-  ctx.moveTo(-264,-32);ctx.lineTo(-238,-30);ctx.lineTo(-236,-4);ctx.lineTo(-260,-6);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#67d8ff';ctx.fillRect(-252,-22,8,7);
+  // 瞄具圆筒
+  poly([
+    Q(0.22,-0.22,-1.15),
+    Q(0.42,0.18,-1.02),
+    Q(0.42,0.22,-0.82),
+    Q(0.22,-0.18,-0.95)
+  ],'#1b222e','rgba(120,150,190,0.45)',1.2);
+  // 镜片反光
+  poly([
+    Q(0.25,-0.18,-1.10),
+    Q(0.35,0.06,-1.03),
+    Q(0.35,0.08,-0.96),
+    Q(0.25,-0.14,-1.03)
+  ],'rgba(90,185,255,0.55)',null);
+
+  /* ========== 9. 护木（前段银白） ========== */
+  poly([
+    Q(0.52,-0.46,-0.42),
+    Q(0.84,0.42,-0.36),
+    Q(0.84,0.44,0.22),
+    Q(0.52,-0.42,0.28)
+  ],'#dfe7f2','rgba(24,34,52,0.68)',1.5);
 
   /* 护木蓝紫发光条 */
-  ctx.fillStyle='#2f63ff';
-  ctx.beginPath();
-  ctx.moveTo(-150,-22);ctx.lineTo(-66,-26);ctx.lineTo(-62,-12);ctx.lineTo(-146,-8);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#63e2ff';
-  ctx.beginPath();
-  ctx.moveTo(-146,-19);ctx.lineTo(-68,-23);ctx.lineTo(-67,-19);ctx.lineTo(-145,-15);ctx.closePath();ctx.fill();
+  poly([
+    Q(0.54,-0.42,-0.08),
+    Q(0.80,0.38,-0.04),
+    Q(0.80,0.38,0.06),
+    Q(0.54,-0.42,0.04)
+  ],'#3157ff',null);
+  poly([
+    Q(0.57,-0.38,-0.02),
+    Q(0.78,0.34,0.00),
+    Q(0.78,0.34,0.03),
+    Q(0.57,-0.38,0.015)
+  ],'#72e8ff',null);
 
-  /* 顶部导轨与瞄具 */
-  ctx.fillStyle='#313947';
-  ctx.beginPath();
-  ctx.moveTo(-24,-62);ctx.lineTo(104,-58);ctx.lineTo(108,-40);ctx.lineTo(-20,-44);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#1d2430';
-  ctx.beginPath();ctx.roundRect(-30,-82,72,24,8);ctx.fill();
-  ctx.fillStyle='#55657d';
-  ctx.beginPath();ctx.roundRect(-22,-77,46,13,5);ctx.fill();
-  ctx.fillStyle='rgba(90,180,255,.55)';
-  ctx.beginPath();ctx.roundRect(-18,-75,20,8,4);ctx.fill();
-
-  /* 侧面紫蓝装饰块 */
-  ctx.fillStyle='#5b4dff';
-  ctx.beginPath();
-  ctx.moveTo(-10,-30);ctx.lineTo(34,-28);ctx.lineTo(38,-8);ctx.lineTo(-6,-10);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#b84dff';
-  ctx.beginPath();
-  ctx.moveTo(74,8);ctx.lineTo(118,10);ctx.lineTo(114,30);ctx.lineTo(70,26);ctx.closePath();ctx.fill();
-
-  /* 弹匣 */
-  ctx.fillStyle='#2a313e';
-  ctx.beginPath();
-  ctx.moveTo(42,48);ctx.lineTo(92,46);ctx.quadraticCurveTo(106,98,88,128);ctx.lineTo(40,118);ctx.quadraticCurveTo(54,82,42,48);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(150,175,210,.3)';ctx.stroke();
-
-  /* 握把 + 后手包握 */
-  ctx.fillStyle='#1e242e';
-  ctx.beginPath();
-  ctx.moveTo(136,46);ctx.lineTo(176,52);ctx.lineTo(164,118);ctx.lineTo(124,106);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#c98e6c';
-  ctx.beginPath();
-  ctx.moveTo(128,74);ctx.lineTo(176,84);ctx.lineTo(162,146);ctx.lineTo(112,130);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#b67b5b';
-  for(let i=0;i<3;i++){ctx.beginPath();ctx.roundRect(124+i*15,82,12,42,6);ctx.fill();}
-
-  /* 拉栓/手部小动作块 */
-  if(boltPull>0.05){
-    ctx.fillStyle='#7edcff';
-    ctx.beginPath();ctx.roundRect(160+boltPull*24,6,16,8,4);ctx.fill();
+  // 护木散热槽
+  ctx.strokeStyle='rgba(40,52,72,0.55)';ctx.lineWidth=1.1;
+  for(let u=0.60;u<=0.76;u+=0.05){
+    const a=Q(u,-0.30,0.12),b=Q(u,0.28,0.10);
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   }
 
-  /* 枪口焰 */
+  /* ========== 10. 枪管与枪口 ========== */
+  poly([
+    Q(0.84,-0.20,-0.22),
+    Q(1.02,0.18,-0.18),
+    Q(1.02,0.18,0.04),
+    Q(0.84,-0.20,0.08)
+  ],'#232a36','rgba(140,170,210,0.3)',1.2);
+
+  // 枪口制退器
+  poly([
+    Q(0.99,-0.24,-0.28),
+    Q(1.07,0.18,-0.22),
+    Q(1.07,0.18,0.06),
+    Q(0.99,-0.24,0.10)
+  ],'#384252','rgba(160,190,230,0.35)',1.1);
+
+  // 枪口青蓝灯
+  const muzzle=Q(1.05,0.0,-0.08);
+  ctx.fillStyle='#67e8f9';
+  ctx.beginPath();
+  ctx.arc(muzzle.x,muzzle.y,Math.max(2.5,3.2*s),0,TAU);
+  ctx.fill();
+
+  /* ========== 11. 左手手指包覆护木 ========== */
+  const skin='#e0a986',skinD='#bd8160';
+  for(let i=0;i<4;i++){
+    const u0=0.58+i*0.032;
+    poly([
+      Q(u0,-0.28,0.20),
+      Q(u0+0.025,-0.28,0.18),
+      Q(u0+0.025,-0.44,0.46),
+      Q(u0,-0.44,0.48)
+    ],i%2?skinD:skin,'rgba(95,55,35,0.35)',0.9);
+  }
+  // 左手手掌
+  poly([
+    Q(0.55,-0.30,0.28),
+    Q(0.72,-0.28,0.24),
+    Q(0.74,-0.42,0.62),
+    Q(0.56,-0.42,0.66)
+  ],'#d39a78','rgba(95,55,35,0.3)',1.1);
+
+  /* ========== 12. 右手握把手指 ========== */
+  poly([
+    Q(0.13,0.22,0.20),
+    Q(0.26,0.26,0.22),
+    Q(0.28,0.34,0.72),
+    Q(0.14,0.28,0.68)
+  ],'#c98e6c','rgba(90,50,30,0.35)',1.1);
+  for(let i=0;i<3;i++){
+    const u0=0.15+i*0.036;
+    poly([
+      Q(u0,0.18,0.30),
+      Q(u0+0.028,0.18,0.30),
+      Q(u0+0.026,0.26,0.55),
+      Q(u0-0.002,0.26,0.55)
+    ],i%2?skinD:skin,'rgba(95,55,35,0.3)',0.8);
+  }
+
+  /* ========== 13. 拉栓/抛壳细节 ========== */
+  if(boltPull>0.04){
+    const b=Q(0.36,0.28,-0.20);
+    ctx.fillStyle='#7edcff';
+    ctx.beginPath();ctx.arc(b.x,b.y,3*s+boltPull*3*s,0,TAU);ctx.fill();
+  }
+
+  /* ========== 14. 枪口焰 ========== */
   if(flash>0.02){
-    const mx=-268,my=-18,f=flash;
-    const fg=ctx.createRadialGradient(mx,my,2,mx-26*f,my,84*f);
+    const f=flash;
+    const mp=Q(1.11,0.0,-0.08);
+    const fg=ctx.createRadialGradient(mp.x,mp.y,2,mp.x-30*s*f,mp.y,90*s*f);
     fg.addColorStop(0,'rgba(255,255,255,0.98)');
-    fg.addColorStop(0.25,'rgba(255,224,130,0.92)');
-    fg.addColorStop(0.65,'rgba(255,120,40,0.52)');
-    fg.addColorStop(1,'rgba(255,80,20,0)');
+    fg.addColorStop(0.25,'rgba(160,235,255,0.92)');
+    fg.addColorStop(0.6,'rgba(80,140,255,0.52)');
+    fg.addColorStop(1,'rgba(40,80,255,0)');
     ctx.fillStyle=fg;
-    ctx.beginPath();ctx.arc(mx-14*f,my,72*f,0,TAU);ctx.fill();
-    ctx.strokeStyle=`rgba(200,235,255,${0.9*f})`;ctx.lineWidth=3*f;
+    ctx.beginPath();ctx.arc(mp.x-14*s*f,mp.y,78*s*f,0,TAU);ctx.fill();
+
+    ctx.strokeStyle=`rgba(210,245,255,${0.92*f})`;
+    ctx.lineWidth=3*s*f;
     ctx.beginPath();
     for(let i=0;i<5;i++){
-      const ang=(i/5)*TAU+0.4,len=(48+(i%2)*20)*f;
-      ctx.moveTo(mx,my);ctx.lineTo(mx+Math.cos(ang)*len,my+Math.sin(ang)*len*0.6);
-    }
-    ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
-/* 主渲染 */
-function render(){
-  ctx.setTransform(PR,0,0,PR,0,0);
-
-  draw3DEnvironment();
-
-  // 3D 靶球按深度排序
-  const drawList=[];
-  for(const t of targets){
-    const p=projectTarget(t);
-    if(p.visible&&p.R>0.6)drawList.push({p,t});
-  }
-  drawList.sort((a,b)=>b.p.z-a.p.z);
-  for(const item of drawList){
-    drawTargetClean(item.p.x,item.p.y,item.p.R);
-  }
-
-  for(const ef of effects){
-    const k=ef.t/ef.dur;
-    if(ef.type==='hit'){
-      const R=14+k*34;
-      ctx.strokeStyle=ef.extra?`rgba(255,80,90,${1-k})`:`rgba(0,229,160,${1-k})`;
-      ctx.lineWidth=2.5*(1-k)+0.6;
-      ctx.beginPath();ctx.arc(ef.x,ef.y,R,0,TAU);ctx.stroke();
-      if(ef.extra){
-        ctx.beginPath();
-        ctx.moveTo(ef.x-R,ef.y);ctx.lineTo(ef.x+R,ef.y);
-        ctx.moveTo(ef.x,ef.y-R);ctx.lineTo(ef.x,ef.y+R);
-        ctx.stroke();
-      }
-    }else if(ef.type==='score'){
-      ctx.globalAlpha=1-k;
-      ctx.font=`700 ${ef.extra.head?20:16}px -apple-system,sans-serif`;
-      ctx.textAlign='center';
-      ctx.fillStyle=ef.extra.head?'#ff6b78':'#00e5a0';
-      ctx.fillText(ef.extra.text,ef.x,ef.y-26-k*42);
-      ctx.globalAlpha=1;
-    }else if(ef.type==='miss'){
-      ctx.strokeStyle=`rgba(255,255,255,${0.35*(1-k)})`;ctx.lineWidth=2;
-      const r=6+k*12;
-      ctx.beginPath();
-      ctx.moveTo(W/2-r,H/2-r);ctx.lineTo(W/2+r,H/2+r);
-      ctx.moveTo(W/2+r,H/2-r);ctx.lineTo(W/2-r,H/2+r);
-      ctx.stroke();
-    }
-  }
-
-  drawWeaponAndHands();
-  drawSight();
-  if(S.scope!=='hip'&&S.scope!=='red')drawScopeOverlay();
-
-  if(keyLayoutMode){
-    ctx.fillStyle='rgba(0,229,160,0.02)';ctx.fillRect(0,0,W/2,H);
-    ctx.fillStyle='rgba(58,160,255,0.03)';ctx.fillRect(W/2,0,W/2,H);
-  }
-}
-
-function drawSight(){
-  const cx=W/2,cy=H/2;
-  const isHighZoom=['x2','x3','x4','x6','x8'].includes(S.scope);
-  if(S.scope==='red'){
-    ctx.strokeStyle='rgba(0,255,180,0.28)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.arc(cx,cy,18,0,TAU);ctx.stroke();
-    ctx.fillStyle='#ff3b4e';ctx.beginPath();ctx.arc(cx,cy,2.6,0,TAU);ctx.fill();
-    ctx.strokeStyle='rgba(255,60,80,0.45)';ctx.beginPath();ctx.arc(cx,cy,6.5,0,TAU);ctx.stroke();
-    return;
-  }
-  if(isHighZoom){
-    ctx.strokeStyle='rgba(210,235,255,0.78)';ctx.lineWidth=1.2;
-    ctx.beginPath();
-    ctx.moveTo(cx-120,cy);ctx.lineTo(cx-18,cy);
-    ctx.moveTo(cx+18,cy);ctx.lineTo(cx+120,cy);
-    ctx.moveTo(cx,cy-120);ctx.lineTo(cx,cy-18);
-    ctx.moveTo(cx,cy+18);ctx.lineTo(cx,cy+120);
-    ctx.stroke();
-    for(let i=1;i<=4;i++){
-      const d=i*22;ctx.beginPath();
-      ctx.moveTo(cx-4,cy+d);ctx.lineTo(cx+4,cy+d);
-      ctx.moveTo(cx-d,cy-4);ctx.lineTo(cx-d,cy+4);
-      ctx.moveTo(cx+d,cy-4);ctx.lineTo(cx+d,cy+4);
-      ctx.stroke();
-    }
-    ctx.fillStyle='rgba(0,255,180,0.95)';ctx.beginPath();ctx.arc(cx,cy,1.5,0,TAU);ctx.fill();
-    return;
-  }
-  const gap=4,len=11;
-  ctx.strokeStyle='rgba(0,255,180,0.92)';ctx.lineWidth=2;ctx.lineCap='round';
-  ctx.beginPath();
-  ctx.moveTo(cx-gap-len,cy);ctx.lineTo(cx-gap,cy);
-  ctx.moveTo(cx+gap,cy);ctx.lineTo(cx+gap+len,cy);
-  ctx.moveTo(cx,cy-gap-len);ctx.lineTo(cx,cy-gap);
-  ctx.moveTo(cx,cy+gap);ctx.lineTo(cx,cy+gap+len);
-  ctx.stroke();
-  ctx.fillStyle='rgba(0,255,180,0.95)';ctx.beginPath();ctx.arc(cx,cy,1.6,0,TAU);ctx.fill();
-  ctx.strokeStyle='rgba(0,255,180,0.18)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.arc(cx,cy,22,0,TAU);ctx.stroke();
-}
-
-function drawScopeOverlay(){
-  const cx=W/2,cy=H/2,R=Math.min(W,H)*0.44;
-  ctx.save();
-  ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(cx,cy,R,0,TAU,true);
-  ctx.fillStyle='rgba(0,0,0,0.78)';ctx.fill('evenodd');ctx.restore();
-  ctx.strokeStyle='rgba(10,14,20,0.95)';ctx.lineWidth=10;
-  ctx.beginPath();ctx.arc(cx,cy,R+5,0,TAU);ctx.stroke();
-  ctx.strokeStyle='rgba(110,140,180,0.35)';ctx.lineWidth=1.5;
-  ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
-  const vg=ctx.createRadialGradient(cx,cy,R*0.45,cx,cy,R);
-  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.42)');
-  ctx.fillStyle=vg;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();
-}
-
-/* HUD */
-const uiScore=document.getElementById('uiScore');
-const uiTime=document.getElementById('uiTime');
-const uiAcc=document.getElementById('uiAcc');
-const hudCache={score:-1,time:-1,acc:''};
-function updateHUD(){
-  const sc=Math.round(game.score),tm=Math.ceil(game.time);
-  const acc=game.shots>0?Math.round(game.hits/game.shots*100)+'%':'—';
-  if(sc!==hudCache.score){hudCache.score=sc;uiScore.textContent=sc;}
-  if(tm!==hudCache.time){hudCache.time=tm;uiTime.textContent=tm;}
-  if(acc!==hudCache.acc){hudCache.acc=acc;uiAcc.textContent=acc;}
-}
-
-/* 留档 */
-let recordState={careerBest:null,slots:[]};
-function loadRecords(){
-  recordState={careerBest:null,slots:[]};
-  if(!currentUser)return;
-  try{
-    const raw=localStorage.getItem(userKey('records'));
-    if(raw){
-      const o=JSON.parse(raw);
-      if(o&&typeof o==='object'){
-        recordState.careerBest=o.careerBest||null;
-        recordState.slots=Array.isArray(o.slots)?o.slots.slice(0,5):[];
-      }
-    }
-  }catch(_){}
-}
-function saveRecords(){
-  if(!currentUser)return;
-  try{localStorage.setItem(userKey('records'),JSON.stringify(recordState));}catch(_){}
-}
-function fmtTime(ts){
-  try{
-    const d=new Date(ts);
-    return `${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-  }catch(_){return '—';}
-}
-function addArchiveRecord(rec){
-  if(rec.duration!==30)return {archived:false,newBest:false};
-  let newBest=false;
-  if(!recordState.careerBest||rec.score>recordState.careerBest.score){
-    recordState.careerBest=Object.assign({},rec);newBest=true;
-  }
-  recordState.slots.unshift(Object.assign({},rec));
-  while(recordState.slots.length>5){
-    let removeIdx=-1;
-    for(let i=recordState.slots.length-1;i>=0;i--){
-      const s=recordState.slots[i];
-      const isBest=recordState.careerBest&&s.ts===recordState.careerBest.ts&&s.score===recordState.careerBest.score;
-      if(!isBest){removeIdx=i;break;}
-    }
-    if(removeIdx<0)removeIdx=recordState.slots.length-1;
-    recordState.slots.splice(removeIdx,1);
-  }
-  saveRecords();renderRecordsUI();
-  return {archived:true,newBest};
-}
-function renderRecordsUI(){
-  const sb=document.getElementById('startBestVal');
-  if(sb){
-    if(recordState.careerBest){const b=recordState.careerBest;sb.textContent=`${b.score} / ${b.acc}%`;}
-    else sb.textContent='暂无';
-  }
-  const bestBox=document.getElementById('careerBestBox');
-  const listBox=document.getElementById('recordList');
-  if(!bestBox||!listBox)return;
-  if(recordState.careerBest){
-    const b=recordState.careerBest;
-    bestBox.innerHTML=`<div class="rec-best"><div class="tag">生涯最高</div><div class="val">${b.score} 分</div><div class="meta">${b.acc}% · 爆头 ${b.heads} · ${b.modeName} · ${fmtTime(b.ts)}</div></div>`;
-  }else{
-    bestBox.innerHTML=`<div class="rec-best"><div class="tag">生涯最高</div><div class="val" style="color:#93a1b8;font-size:15px;">暂无</div></div>`;
-  }
-  if(recordState.slots.length===0)listBox.innerHTML=`<div class="log-item">暂无留档</div>`;
-  else{
-    listBox.innerHTML=recordState.slots.map((r,idx)=>{
-      const isBest=recordState.careerBest&&r.ts===recordState.careerBest.ts&&r.score===recordState.careerBest.score;
-      return `<div class="rec-item"><div class="l">#${idx+1} ${isBest?'最高':r.modeName}<small>${r.scopeLabel} · ${r.fpsLabel} · ${fmtTime(r.ts)}</small></div><div class="r">${r.score}<small>${r.acc}% · 爆头${r.heads}</small></div></div>`;
-    }).join('');
-  }
-}
-
-/* 流程 */
-function startGame(){
-  ensureAudio();tryForceLandscapeLock();
-  targets=[];effects=[];
-  cam.x=0;cam.y=1.65;cam.z=0;cam.yaw=0;cam.pitch=0;
-  recoil=0;flash=0;gunSway={x:0,y:0};strokeDist=0;
-  switchT=0;switchDir=0;gunKickRot=0;boltPull=0;
-  game.running=true;game.time=S.duration;
-  game.score=0;game.shots=0;game.hits=0;game.heads=0;game.combo=0;
-  hudCache.score=-1;hudCache.time=-1;hudCache.acc='';
-  document.getElementById('startScreen').classList.add('hide');
-  document.getElementById('endScreen').classList.add('hide');
-  document.getElementById('recordsScreen').classList.add('hide');
-  document.getElementById('panel').classList.remove('open');
-  applyOrientation();maintainTargets();updateHUD();
-}
-function endGame(){
-  if(!game.running)return;
-  game.running=false;stopFire();targets=[];
-  const acc=game.shots>0?Math.round(game.hits/game.shots*100):0;
-  const score=Math.round(game.score);
-  const modeObj=MODES[S.mode];
-  const scopeObj=SCOPES.find(x=>x.id===S.scope)||SCOPES[0];
-  const fpsLabel=S.fps==='unlimited'?'不限帧':(S.fps+'FPS');
-  const resLabel=S.res==='native'?'原生':'1080p';
-  const rec={
-    ts:Date.now(),score,acc,heads:game.heads,shots:game.shots,hits:game.hits,
-    duration:S.duration,mode:S.mode,modeName:modeObj.name,
-    scope:S.scope,scopeLabel:scopeObj.label+' '+scopeObj.zoom,
-    fps:S.fps,fpsLabel,platform:S.platform
-  };
-  let archiveRes={archived:false,newBest:false};
-  if(S.duration===30)archiveRes=addArchiveRecord(rec);
-  document.getElementById('esScore').textContent=score;
-  document.getElementById('esAcc').textContent=acc+'%';
-  document.getElementById('esHead').textContent=game.heads;
-  document.getElementById('esShots').textContent=game.shots;
-  document.getElementById('endSub').textContent=`${modeObj.name} · ${DEVICE.shortLabel} · ${fpsLabel} · ${resLabel}`;
-  document.getElementById('endArchiveNote').textContent=
-    S.duration===30?(archiveRes.newBest?'新纪录，已存档':'已存档'):'60 秒不计档';
-  renderRecordsUI();
-  document.getElementById('endScreen').classList.remove('hide');
-}
-function goHome(){
-  game.running=false;stopFire();targets=[];
-  document.getElementById('endScreen').classList.add('hide');
-  document.getElementById('recordsScreen').classList.add('hide');
-  document.getElementById('panel').classList.remove('open');
-  document.getElementById('startScreen').classList.remove('hide');
-  renderRecordsUI();
-}
-
-/* 设置 */
-function saveSettings(){
-  if(!currentUser)return;
-  try{localStorage.setItem(userKey('settings'),JSON.stringify(S));}catch(_){}
-}
-function loadSettings(){
-  Object.assign(S,JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
-  if(!currentUser)return;
-  try{
-    const raw=localStorage.getItem(userKey('settings'));
-    if(raw){
-      const o=JSON.parse(raw);
-      Object.assign(S,o);
-      S.sens=Object.assign({hip:100,red:100,x2:100,x3:100,x4:100,x6:100,x8:100},o.sens||{});
-      S.sensAccel=clamp(Number(o.sensAccel)||100,1,200);
-      S.distAccel=clamp(Number(o.distAccel)||100,1,200);
-      S.speedAccelEnabled=!!o.speedAccelEnabled;
-      S.distAccelEnabled=!!o.distAccelEnabled;
-      S.keyScale=clamp(Number(o.keyScale)||100,50,150);
-      S.slideOnFire=(o.slideOnFire!==false);
-      S.slideOnAim=(o.slideOnAim!==false);
-      S.fov=clamp(Number(o.fov)||90,70,103);
-      S.ballColor=/^#[0-9a-fA-F]{6}$/.test(o.ballColor||'')?o.ballColor:'#ff3b4e';
-    }
-  }catch(_){}
-  fixFps();
-}
-function fixFps(){
-  const opts=FPS_OPTIONS[S.platform]||FPS_OPTIONS.ios;
-  if(!opts.includes(S.fps))S.fps=opts.includes(120)?120:opts[0];
-}
-
-/* UI */
-const segFps=document.getElementById('segFps');
-function renderFpsSeg(){
-  const opts=FPS_OPTIONS[S.platform];
-  segFps.innerHTML='';
-  opts.forEach(f=>{
-    const b=document.createElement('button');
-    b.dataset.v=String(f);
-    b.textContent=FPS_LABEL[f]||String(f);
-    if(String(f)===String(S.fps))b.classList.add('on');
-    segFps.appendChild(b);
-  });
-}
-function renderSensList(){
-  const wrap=document.getElementById('sensList');
-  wrap.innerHTML='';
-  SCOPES.forEach(sc=>{
-    const row=document.createElement('div');
-    row.className='row';
-    row.innerHTML=`<span class="rn">${sc.label}</span><input type="range" min="1" max="300" step="1" value="${S.sens[sc.id]}" data-scope="${sc.id}"><span class="rv" data-val="${sc.id}">${S.sens[sc.id]}</span>`;
-    wrap.appendChild(row);
-  });
-}
-function syncSlidersUI(){
-  const fr=document.getElementById('fovRange');if(fr){fr.value=S.fov;document.getElementById('fovVal').textContent=S.fov;}
-  const sa=document.getElementById('sensAccelRange');if(sa){sa.value=S.sensAccel;document.getElementById('sensAccelVal').textContent=S.sensAccel+'%';}
-  const da=document.getElementById('distAccelRange');if(da){da.value=S.distAccel;document.getElementById('distAccelVal').textContent=S.distAccel+'%';}
-  const ks=document.getElementById('keyScaleRange');if(ks){ks.value=S.keyScale;document.getElementById('keyScaleVal').textContent=S.keyScale+'%';}
-  const cp=document.getElementById('ballColorPicker');if(cp)cp.value=S.ballColor;
-  const cv=document.getElementById('ballColorVal');if(cv)cv.textContent=S.ballColor;
-  const an=document.getElementById('accountNameVal');if(an)an.textContent=currentUser||'—';
-  const cvv=document.getElementById('currentVerVal');if(cvv)cvv.textContent='v'+APP_VERSION;
-}
-function syncUI(){
-  document.querySelectorAll('.seg').forEach(seg=>{
-    const key=seg.dataset.key;
-    if(key==='fps')return;
-    seg.querySelectorAll('button').forEach(b=>{
-      b.classList.toggle('on',b.dataset.v===String(S[key]));
-    });
-  });
-  renderFpsSeg();syncSlidersUI();
-  document.querySelectorAll('#modeSel button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.mode===S.mode);
-  });
-}
-function renderChangelog(){
-  const box=document.getElementById('logList');
-  box.innerHTML='';
-  CHANGELOG.forEach(entry=>{
-    entry.items.forEach(txt=>{
-      const d=document.createElement('div');
-      d.className='log-item';d.textContent=txt;box.appendChild(d);
-    });
-  });
-}
-function showChangelog(markSeen){
-  renderChangelog();
-  document.getElementById('updateScreen').classList.remove('hide');
-  if(markSeen){try{localStorage.setItem('aimlab.seenVersion',APP_VERSION);}catch(_){}}
-}
-
-let coverHandled=false;
-function handleCoverTap(){
-  if(coverHandled)return;
-  coverHandled=true;
-  ensureAudio();playClick(760);tryForceLandscapeLock();
-  document.getElementById('coverScreen').classList.add('hide');
-  let isNewVersion=false;
-  try{isNewVersion=localStorage.getItem('aimlab.seenVersion')!==APP_VERSION;}catch(_){}
-  runTransition(isNewVersion,()=>{
-    if(isNewVersion)showChangelog(true);
-    document.getElementById('startScreen').classList.remove('hide');
-  });
-}
-
-function onLoggedIn(name){
-  currentUser=name;
-  try{localStorage.setItem(CURRENT_USER_KEY,name);}catch(_){}
-  migrateLegacyIfNeeded();
-  loadSettings();loadKeyLayout();loadRecords();
-  buildKeyButtons();updateDeviceUI();applyOrientation();
-  renderFpsSeg();renderSensList();syncUI();renderRecordsUI();updateHUD();
-  document.getElementById('authScreen').classList.add('hide');
-  document.getElementById('coverScreen').classList.remove('hide');
-  coverHandled=false;
-  checkForUpdate(false);
-}
-function showAuth(){
-  currentUser=null;
-  try{localStorage.removeItem(CURRENT_USER_KEY);}catch(_){}
-  ['coverScreen','startScreen','endScreen','recordsScreen','updateScreen','transitionScreen','panel'].forEach(id=>{
-    const el=document.getElementById(id);if(el)el.classList.add('hide');
-  });
-  document.getElementById('authScreen').classList.remove('hide');
-}
-
-/* 事件绑定 */
-document.getElementById('coverScreen').addEventListener('pointerdown',e=>{
-  e.preventDefault();handleCoverTap();
-},{passive:false});
-
-document.getElementById('btnLogin').addEventListener('click',()=>{
-  ensureAudio();playClick(700);
-  const u=document.getElementById('authUser').value;
-  const p=document.getElementById('authPass').value;
-  const msg=document.getElementById('authMsg');
-  const r=verifyLogin(u,p);
-  if(!r.ok){msg.textContent=r.msg;msg.classList.remove('ok');return;}
-  msg.textContent='登录成功';msg.classList.add('ok');
-  setTimeout(()=>{msg.textContent='';msg.classList.remove('ok');},500);
-  onLoggedIn(u.trim());
-});
-document.getElementById('btnCreate').addEventListener('click',()=>{
-  ensureAudio();playClick(660);
-  const u=document.getElementById('authUser').value;
-  const p=document.getElementById('authPass').value;
-  const msg=document.getElementById('authMsg');
-  const r=createAccount(u,p);
-  if(!r.ok){msg.textContent=r.msg;msg.classList.remove('ok');return;}
-  msg.textContent='账号创建成功，请点击登录';msg.classList.add('ok');
-});
-document.getElementById('btnLogout').addEventListener('click',()=>{playClick(520);showAuth();});
-document.getElementById('btnCheckUpdate').addEventListener('click',()=>{ensureAudio();playClick(640);checkForUpdate(true);});
-document.getElementById('btnSwitchGun').addEventListener('click',()=>{ensureAudio();triggerSwitchGun();});
-
-document.querySelectorAll('.seg').forEach(seg=>{
-  seg.addEventListener('click',e=>{
-    const btn=e.target.closest('button');if(!btn)return;
-    const key=seg.dataset.key;let v=btn.dataset.v;
-    if(key==='duration')v=parseInt(v,10);
-    else if(key==='fps')v=v==='unlimited'?'unlimited':parseInt(v,10);
-    else if(key==='slideOnFire'||key==='slideOnAim'||key==='speedAccelEnabled'||key==='distAccelEnabled')v=(v==='true');
-    S[key]=v;
-    if(key==='platform')fixFps();
-    if(key==='res')resizeCanvas();
-    ensureAudio();playClick(640);syncUI();saveSettings();
-  });
-});
-
-document.getElementById('sensList').addEventListener('input',e=>{
-  const el=e.target;if(!el.dataset.scope)return;
-  const id=el.dataset.scope;
-  S.sens[id]=parseInt(el.value,10);
-  const lab=document.querySelector(`[data-val="${id}"]`);
-  if(lab)lab.textContent=el.value;
-  saveSettings();
-});
-document.getElementById('fovRange').addEventListener('input',e=>{
-  S.fov=clamp(parseInt(e.target.value,10),70,103);
-  document.getElementById('fovVal').textContent=S.fov;
-  saveSettings();
-});
-document.getElementById('sensAccelRange').addEventListener('input',e=>{
-  S.sensAccel=parseInt(e.target.value,10);
-  document.getElementById('sensAccelVal').textContent=S.sensAccel+'%';
-  saveSettings();
-});
-document.getElementById('distAccelRange').addEventListener('input',e=>{
-  S.distAccel=parseInt(e.target.value,10);
-  document.getElementById('distAccelVal').textContent=S.distAccel+'%';
-  saveSettings();
-});
-document.getElementById('keyScaleRange').addEventListener('input',e=>{
-  S.keyScale=parseInt(e.target.value,10);
-  document.getElementById('keyScaleVal').textContent=S.keyScale+'%';
-  layoutCustomKeys();saveSettings();
-});
-document.getElementById('ballColorPicker').addEventListener('input',e=>{
-  S.ballColor=e.target.value;
-  document.getElementById('ballColorVal').textContent=S.ballColor;
-  saveSettings();
-});
-document.getElementById('colorPresets').addEventListener('click',e=>{
-  const btn=e.target.closest('button');if(!btn)return;
-  S.ballColor=btn.dataset.color;
-  document.getElementById('ballColorPicker').value=S.ballColor;
-  document.getElementById('ballColorVal').textContent=S.ballColor;
-  saveSettings();
-});
-
-document.getElementById('btnGear').addEventListener('click',()=>{ensureAudio();playClick(560);document.getElementById('panel').classList.add('open');});
-document.getElementById('pclose').addEventListener('click',()=>{document.getElementById('panel').classList.remove('open');});
-document.getElementById('modeSel').addEventListener('click',e=>{
-  const btn=e.target.closest('button');if(!btn)return;
-  ensureAudio();playClick(680);
-  S.mode=btn.dataset.mode;syncUI();saveSettings();
-});
-document.getElementById('btnStart').addEventListener('click',()=>{
-  ensureAudio();playClick(820);tryForceLandscapeLock();
-  document.getElementById('startScreen').classList.add('hide');
-  runTransition(false,()=>startGame());
-});
-document.getElementById('btnAgain').addEventListener('click',startGame);
-document.getElementById('btnHome').addEventListener('click',goHome);
-document.getElementById('btnRecords').addEventListener('click',()=>{renderRecordsUI();document.getElementById('recordsScreen').classList.remove('hide');});
-document.getElementById('btnEndRecords').addEventListener('click',()=>{renderRecordsUI();document.getElementById('recordsScreen').classList.remove('hide');});
-document.getElementById('btnRecClose').addEventListener('click',()=>{document.getElementById('recordsScreen').classList.add('hide');});
-document.getElementById('btnChangelog').addEventListener('click',()=>showChangelog(false));
-document.getElementById('btnLogClose').addEventListener('click',()=>{document.getElementById('updateScreen').classList.add('hide');});
-document.getElementById('btnCoverAgain').addEventListener('click',()=>{
-  document.getElementById('startScreen').classList.add('hide');
-  document.getElementById('coverScreen').classList.remove('hide');
-  coverHandled=false;
-});
-document.getElementById('btnCustomKeys').addEventListener('click',enterKeyLayoutMode);
-document.getElementById('btnCustomKeysPanel').addEventListener('click',enterKeyLayoutMode);
-document.getElementById('btnKeyEditHud').addEventListener('click',enterKeyLayoutMode);
-document.getElementById('btnKeyReset').addEventListener('click',()=>{
-  keyLayout=JSON.parse(JSON.stringify(DEFAULT_KEYS));
-  saveKeyLayout();buildKeyButtons();playClick(520);
-});
-document.getElementById('btnKeySave').addEventListener('click',()=>{playClick(760);exitKeyLayoutMode(false);});
-
-window.addEventListener('resize',()=>{applyOrientation();});
-window.addEventListener('orientationchange',()=>setTimeout(applyOrientation,180));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdate(false);});
-window.addEventListener('pageshow',e=>{if(e.persisted)checkForUpdate(false);});
-window.addEventListener('focus',()=>checkForUpdate(false));
-
-/* 启动 */
-loadSettings();loadKeyLayout();loadRecords();buildKeyButtons();
-updateDeviceUI();applyOrientation();renderFpsSeg();renderSensList();
-syncUI();renderRecordsUI();updateHUD();
-
-try{
-  const savedUser=localStorage.getItem(CURRENT_USER_KEY);
-  const accounts=loadAccounts();
-  if(savedUser&&accounts[savedUser])onLoggedIn(savedUser);
-  else showAuth();
-}catch(_){showAuth();}
-
-checkForUpdate(false);
-setInterval(()=>{if(!document.hidden)checkForUpdate(false);},20000);
-requestAnimationFrame(loop);
-</script>
-</body>
-</html>
+      const ang=(i/5)*TAU+0.4,len=(46+(i%2)*22)*s*f;
+      ctx.moveTo(mp.x,mp.y);
+      ctx.lineTo
