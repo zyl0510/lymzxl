@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#080b14">
-<title>节奏大师 Web · v1.2.1</title>
+<title>节奏大师 Web · v1.2.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;color:#e8ecf5;
@@ -16,6 +16,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
 #app{position:fixed;inset:0;overflow:hidden}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden}
 .screen.active{display:flex}
+body.modal-open .screen{pointer-events:none}
 
 /* ---------- 纯色 UI ---------- */
 #screen-login{align-items:center;justify-content:center;background:#0d1322}
@@ -33,7 +34,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
   border:1px solid #253049;background:#0e1524;color:#e8ecf5;font-size:15px;outline:none}
 .login-box input:focus{border-color:#4d7fff;box-shadow:0 0 0 3px #1b2a4a}
 .btn{width:100%;padding:13px;border:0;border-radius:11px;font-size:15px;font-weight:600;
-  cursor:pointer;background:#1b2540;color:#c3cde3;transition:.18s;font-family:inherit}
+  cursor:pointer;background:#1b2540;color:#c3cde3;transition:.18s;font-family:inherit;
+  pointer-events:auto;touch-action:manipulation}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:#2b6bff;color:#fff}
 .btn.small{width:auto;padding:7px 13px;font-size:12.5px;border-radius:9px}
@@ -49,7 +51,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
   background:#2b6bff;color:#fff;font-size:15px}
 .topbar-btns{display:flex;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:11px;border:0;background:#141c30;color:#9fb0d0;
-  font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.18s;font-family:inherit}
+  font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.18s;font-family:inherit;
+  pointer-events:auto}
 .icon-btn:active{transform:scale(.93);background:#1d2942}
 .icon-btn svg{width:18px;height:18px;display:block}
 
@@ -119,7 +122,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080b14;colo
   color:#8fa0c0;font-size:12px;display:grid;place-items:center;cursor:pointer;z-index:7}
 #gameAdjustBtn svg{width:16px;height:16px;display:block}
 
-/* 游戏内轨道调整面板 */
 #trackAdjustPanel{
   position:absolute;top:calc(146px + env(safe-area-inset-top));left:18px;
   width:216px;padding:13px;border-radius:14px;
@@ -170,20 +172,30 @@ body.force-landscape #gameHud{padding:14px 18px}
 .res-btns{display:flex;gap:10px}
 .res-btns .btn{flex:1}
 
-.modal{position:absolute;inset:0;background:#05070e;display:none;
-  align-items:center;justify-content:center;z-index:50;padding:18px}
+/* 模态框使用 fixed，避免 iOS 主屏幕 WebApp 定位/触摸偏移 */
+.modal{position:fixed;inset:0;background:rgba(5,7,14,0.94);display:none;
+  align-items:center;justify-content:center;z-index:1000;padding:18px;
+  padding-top:calc(18px + env(safe-area-inset-top));
+  padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  overscroll-behavior:contain;touch-action:manipulation;pointer-events:auto}
 .modal.show{display:flex}
 .modal-box{width:min(92vw,420px);max-height:82vh;overflow-y:auto;padding:22px;border-radius:20px;
-  background:#121a2e;border:1px solid #2a3a5c;-webkit-overflow-scrolling:touch}
+  background:#121a2e;border:1px solid #2a3a5c;-webkit-overflow-scrolling:touch;
+  position:relative;z-index:1001;pointer-events:auto}
 .modal-box h3{margin:0 0 18px;font-size:16px;letter-spacing:1px;color:#e8ecf5;display:flex;align-items:center;gap:8px}
 .modal-box h3 svg{width:16px;height:16px;display:block}
+.modal-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;
+  border:0;background:#1a2438;color:#9fb0d0;display:grid;place-items:center;cursor:pointer;
+  z-index:1002;pointer-events:auto;touch-action:manipulation;padding:0}
+.modal-x svg{width:14px;height:14px;display:block}
 .setting-row{margin-bottom:18px}
 .setting-row .lbl{display:flex;justify-content:space-between;font-size:13px;
   margin-bottom:8px;color:#b9c5dc}
 .setting-row .lbl b{color:#4dd4ff;font-variant-numeric:tabular-nums}
 .chip-group{display:flex;flex-wrap:wrap;gap:7px}
 .chip{padding:8px 14px;border-radius:10px;border:1px solid #2a3550;background:#0e1524;
-  color:#8fa0c0;font-size:13px;cursor:pointer;transition:.16s;font-family:inherit}
+  color:#8fa0c0;font-size:13px;cursor:pointer;transition:.16s;font-family:inherit;
+  pointer-events:auto;touch-action:manipulation}
 .chip.active{background:#2b6bff;color:#fff;border-color:#2b6bff}
 input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;
   background:#1e2a44;outline:none}
@@ -201,6 +213,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .notice-list{margin:0;padding-left:20px;color:#c4cfe4;font-size:13.5px;line-height:1.9}
 .notice-list li{margin-bottom:4px}
 .notice-list li b{color:#ffd93d}
+
+/* 轻量 Toast，替代原生 alert 防止 iOS PWA 阻塞 */
+#toast{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(16px);background:#1b2540;color:#e8ecf5;
+  padding:11px 18px;border-radius:12px;font-size:13px;border:1px solid #2f3e63;
+  opacity:0;pointer-events:none;transition:.22s;z-index:2000;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -210,7 +229,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   <section class="screen active" id="screen-login">
     <div class="login-box">
       <h1>节奏大师 <span>Web</span></h1>
-      <p class="ver">v1.2.1</p>
+      <p class="ver">v1.2.2</p>
       <div class="tabs">
         <button class="tab active" data-tab="login">登录</button>
         <button class="tab" data-tab="register">注册</button>
@@ -311,7 +330,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
       </div>
 
-      <!-- 游戏内轨道调整面板 -->
       <div id="trackAdjustPanel">
         <div class="adj-head">
           <span>轨道调整</span>
@@ -369,6 +387,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   <!-- ============ 设置弹窗 ============ -->
   <div class="modal" id="settingsModal">
     <div class="modal-box">
+      <button class="modal-x" data-close="settingsModal" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         设置
@@ -414,7 +435,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <canvas id="previewCanvas" width="520" height="300"></canvas>
       </div>
       <div class="setting-row">
-        <div class="lbl"><span>版本与更新</span><b id="lblVersion">v1.2.1</b></div>
+        <div class="lbl"><span>版本与更新</span><b id="lblVersion">v1.2.2</b></div>
         <div class="chip-group">
           <button id="btnCheckUpdate" class="chip">检查更新</button>
           <button id="chipAutoUpdate" class="chip">实时检测更新</button>
@@ -429,6 +450,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   <!-- ============ 更新公告 ============ -->
   <div class="modal" id="noticeModal">
     <div class="modal-box">
+      <button id="btnCloseNoticeTop" class="modal-x" aria-label="关闭公告">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         更新公告
@@ -440,21 +464,44 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     </div>
   </div>
 
+  <!-- ============ 自定义更新确认弹窗 ============ -->
+  <div class="modal" id="updateModal">
+    <div class="modal-box">
+      <button id="btnCloseUpdateTop" class="modal-x" aria-label="关闭更新提示">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3>发现新版本</h3>
+      <div id="updateText" style="font-size:13.5px;color:#c4cfe4;line-height:1.8;margin-bottom:16px"></div>
+      <div class="modal-btns">
+        <button id="btnUpdateLater" class="btn">稍后</button>
+        <button id="btnUpdateNow" class="btn primary">立即更新</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
 </div>
 
 <script>
 /* ============================================================
-   节奏大师 Web  v1.2.1
+   节奏大师 Web  v1.2.2
    ============================================================ */
-const APP_VERSION = '1.2.1';
+const APP_VERSION = '1.2.2';
 
 const LS = {
   ACCOUNTS: 'rmt_accounts',
   USER:     'rmt_user_',
-  SESSION:  'rmt_session'
+  SESSION:  'rmt_session',
+  SEEN:     'rmt_seen_ver_'
 };
 
 const CHANGELOG = {
+  '1.2.2': [
+    '修复 iOS 添加到主屏幕后更新公告频繁弹出、按钮点击无响应或界面卡死的问题',
+    '优化更新检测与弹窗交互，避免原生弹窗阻塞操作',
+    '公告已读状态改为立即保存，更新后不再反复打扰'
+  ],
   '1.2.1': [
     '轨道 X/Y 偏移调整时支持实时可视化预览',
     '游戏对局内可直接调整轨道位置与宽度',
@@ -599,6 +646,32 @@ const SKINS = {
   }
 };
 
+/* ---------- 版本比较 ---------- */
+function compareVersion(a, b) {
+  const pa = String(a || '0').split('.').map(x => parseInt(x, 10) || 0);
+  const pb = String(b || '0').split('.').map(x => parseInt(x, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x > y) return 1;
+    if (x < y) return -1;
+  }
+  return 0;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast(msg, duration) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, duration || 2200);
+}
+
 /* ============================================================
    账号系统
    ============================================================ */
@@ -713,6 +786,39 @@ function saveUserData() {
   if (!userData || !currentKey) return;
   userData.updatedAt = Date.now();
   saveJSON(getUserKey(currentKey), userData);
+}
+
+/* ============================================================
+   公告已读版本（多重存储，防止 iOS 主屏幕丢失状态导致重复弹出）
+   ============================================================ */
+function getSeenVersion() {
+  const candidates = [];
+  if (userData && userData.seenVersion) candidates.push(userData.seenVersion);
+  if (currentKey) {
+    const v = storageGetItem(LS.SEEN + currentKey);
+    if (v) candidates.push(v);
+  }
+  const gv = storageGetItem('rmt_seen_ver_global');
+  if (gv) candidates.push(gv);
+
+  let best = null;
+  for (let i = 0; i < candidates.length; i++) {
+    if (!best || compareVersion(candidates[i], best) > 0) {
+      best = candidates[i];
+    }
+  }
+  return best;
+}
+
+function markVersionSeen(version) {
+  try {
+    if (userData) {
+      userData.seenVersion = version;
+      saveUserData();
+    }
+    if (currentKey) storageSetItem(LS.SEEN + currentKey, version);
+    storageSetItem('rmt_seen_ver_global', version);
+  } catch (e) {}
 }
 
 /* ============================================================
@@ -851,6 +957,8 @@ $('#btnAuth').addEventListener('click', () => {
 $('#inpPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnAuth').click(); });
 $('#inpPass2').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnAuth').click(); });
 
+let noticeScheduled = false;
+
 function doLogin(key, acc) {
   currentKey = key;
   currentAcc = acc;
@@ -868,12 +976,27 @@ function doLogin(key, acc) {
   renderChartList();
   show('menu');
 
-  if (userData.seenVersion !== APP_VERSION) {
-    userData.seenVersion = APP_VERSION;
-    saveUserData();
-    setTimeout(() => showNotice(APP_VERSION), 420);
-  }
+  // 关键修复：先判断是否需要弹公告，并立即保存已读版本
+  const prevSeen = getSeenVersion();
+  const needNotice = !prevSeen || compareVersion(APP_VERSION, prevSeen) > 0;
+  markVersionSeen(APP_VERSION);
+
+  if (needNotice) scheduleNotice(APP_VERSION);
+
   startAutoUpdateTimer();
+}
+
+function scheduleNotice(version) {
+  if (noticeScheduled || noticeOpen) return;
+  noticeScheduled = true;
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      noticeScheduled = false;
+      if (document.hidden) return;
+      if (!$('#screen-menu').classList.contains('active')) return;
+      openNoticeModal(version);
+    }, 160);
+  });
 }
 
 $('#btnLogout').addEventListener('click', () => {
@@ -883,6 +1006,7 @@ $('#btnLogout').addEventListener('click', () => {
   $('#inpUser').value = ''; $('#inpPass').value = '';
   $('#loginMsg').textContent = '';
   if (autoUpdateTimer) { clearInterval(autoUpdateTimer); autoUpdateTimer = null; }
+  closeNoticeModal();
   show('login');
 });
 
@@ -896,80 +1020,165 @@ $('#btnLogout').addEventListener('click', () => {
 })();
 
 /* ============================================================
-   更新公告
+   绑定可靠点击（兼容 iOS 主屏幕 WebApp）
    ============================================================ */
-function showNotice(version) {
-  const list = CHANGELOG[version];
-  if (!list) return;
-  let html = '<div class="notice-ver">v' + escapeHtml(version) + '</div><ul class="notice-list">';
-  for (let i = 0; i < list.length; i++) html += '<li>' + escapeHtml(list[i]) + '</li>';
-  html += '</ul>';
-  $('#noticeContent').innerHTML = html;
-  $('#noticeModal').classList.add('show');
+function bindTap(el, fn) {
+  if (!el) return;
+  let last = 0;
+  const run = e => {
+    const now = Date.now();
+    if (now - last < 260) return;
+    last = now;
+    if (e && e.cancelable) {
+      try { e.preventDefault(); } catch (err) {}
+    }
+    fn(e);
+  };
+  el.addEventListener('touchend', run, { passive: false });
+  el.addEventListener('pointerup', e => {
+    if (e.pointerType === 'touch') return;
+    run(e);
+  });
+  el.addEventListener('click', e => {
+    if (Date.now() - last < 360) return;
+    run(e);
+  });
 }
-$('#btnCloseNotice').addEventListener('click', () => $('#noticeModal').classList.remove('show'));
-$('#noticeModal').addEventListener('click', e => {
-  if (e.target.id === 'noticeModal') $('#noticeModal').classList.remove('show');
-});
-$('#btnNotice').addEventListener('click', () => showNotice(APP_VERSION));
 
 /* ============================================================
-   检查更新
+   更新公告弹窗（防重复、防卡死）
+   ============================================================ */
+let noticeOpen = false;
+
+function openNoticeModal(version) {
+  if (noticeOpen) return;
+  const list = CHANGELOG[version];
+  if (!list) return;
+
+  noticeOpen = true;
+  markVersionSeen(version);
+
+  let html = '<div class="notice-ver">v' + escapeHtml(version) + '</div><ul class="notice-list">';
+  for (let i = 0; i < list.length; i++) {
+    html += '<li>' + escapeHtml(list[i]) + '</li>';
+  }
+  html += '</ul>';
+  $('#noticeContent').innerHTML = html;
+
+  const modal = $('#noticeModal');
+  modal.classList.add('show');
+  modal.style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+
+function closeNoticeModal() {
+  if (!noticeOpen) return;
+  noticeOpen = false;
+
+  const modal = $('#noticeModal');
+  modal.classList.remove('show');
+  modal.style.display = 'none';
+  document.body.classList.remove('modal-open');
+
+  markVersionSeen(APP_VERSION);
+}
+
+bindTap($('#btnCloseNotice'), closeNoticeModal);
+bindTap($('#btnCloseNoticeTop'), closeNoticeModal);
+
+// 点击遮罩关闭公告（避免误触，同时提供备用退出路径）
+$('#noticeModal').addEventListener('click', e => {
+  if (e.target.id === 'noticeModal') closeNoticeModal();
+});
+
+$('#btnNotice').addEventListener('click', () => {
+  openNoticeModal(APP_VERSION);
+});
+
+/* ============================================================
+   检查更新（自定义弹窗，不使用原生 alert/confirm）
    ============================================================ */
 let lastPromptVersion = '';
 let autoUpdateTimer = null;
+let updateModalOpen = false;
 
-function compareVersion(a, b) {
-  const pa = String(a).split('.').map(x => parseInt(x, 10) || 0);
-  const pb = String(b).split('.').map(x => parseInt(x, 10) || 0);
-  const len = Math.max(pa.length, pb.length);
-  for (let i = 0; i < len; i++) {
-    const x = pa[i] || 0, y = pb[i] || 0;
-    if (x > y) return 1;
-    if (x < y) return -1;
-  }
-  return 0;
+function openUpdateModal(remoteVersion) {
+  if (updateModalOpen) return;
+  updateModalOpen = true;
+  $('#updateText').textContent = '检测到新版本 v' + remoteVersion + '，是否立即刷新更新？';
+  const modal = $('#updateModal');
+  modal.classList.add('show');
+  modal.style.display = 'flex';
+  document.body.classList.add('modal-open');
 }
+
+function closeUpdateModal() {
+  if (!updateModalOpen) return;
+  updateModalOpen = false;
+  const modal = $('#updateModal');
+  modal.classList.remove('show');
+  modal.style.display = 'none';
+  if (!noticeOpen) document.body.classList.remove('modal-open');
+}
+
+bindTap($('#btnUpdateLater'), closeUpdateModal);
+bindTap($('#btnCloseUpdateTop'), closeUpdateModal);
+
+bindTap($('#btnUpdateNow'), () => {
+  closeUpdateModal();
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('_v', Date.now().toString(36));
+    location.replace(url.toString());
+  } catch (e) {
+    location.reload();
+  }
+});
 
 async function checkUpdate(silent) {
   if (location.protocol === 'file:') {
-    if (!silent) alert('当前为本地文件模式，无法检测更新');
+    if (!silent) showToast('当前为本地文件模式，无法检测更新');
     return;
   }
+  if (noticeOpen || updateModalOpen) return;
+
   try {
-    const res = await fetch(location.href, { cache: 'no-store' });
+    const url = new URL(location.href);
+    url.searchParams.set('_chk', Date.now().toString(36));
+    const res = await fetch(url.toString(), { cache: 'no-store' });
     const text = await res.text();
     const m = text.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
     if (!m) {
-      if (!silent) alert('未找到版本信息');
+      if (!silent) showToast('未找到版本信息');
       return;
     }
     const remote = m[1];
     if (compareVersion(remote, APP_VERSION) > 0) {
       if (silent && lastPromptVersion === remote) return;
       lastPromptVersion = remote;
-      if (confirm('发现新版本 v' + remote + '，是否立即刷新更新？')) {
-        location.reload();
-      }
+      openUpdateModal(remote);
     } else {
-      if (!silent) alert('当前已是最新版本 v' + APP_VERSION);
+      if (!silent) showToast('当前已是最新版本 v' + APP_VERSION);
     }
   } catch (e) {
-    if (!silent) alert('检查更新失败，请检查网络连接');
+    if (!silent) showToast('检查更新失败，请检查网络连接');
   }
 }
 
 function startAutoUpdateTimer() {
   if (autoUpdateTimer) clearInterval(autoUpdateTimer);
   autoUpdateTimer = setInterval(() => {
-    if (!userData) return;
+    if (!userData || document.hidden) return;
     if (userData.settings.autoUpdateCheck) checkUpdate(true);
   }, 5 * 60 * 1000);
 }
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && userData && userData.settings.autoUpdateCheck) {
-    checkUpdate(true);
+    // 延迟触发，避免启动瞬间与公告弹窗竞争
+    setTimeout(() => {
+      if (!noticeOpen && !updateModalOpen) checkUpdate(true);
+    }, 1200);
   }
 });
 
@@ -1096,7 +1305,6 @@ function renderSettings() {
   drawTrackPreview();
 }
 
-/* 设置内轨道实时预览 */
 function drawTrackPreview() {
   const cv = $('#previewCanvas');
   if (!cv || !userData) return;
@@ -1116,11 +1324,9 @@ function drawTrackPreview() {
 
   const sx = W / SW, sy = H / SH;
 
-  // 轨道背景
   ctx.fillStyle = 'rgba(120,170,255,0.14)';
   ctx.fillRect(bx * sx, 0, trackW * sx, hy * sy);
 
-  // 轨道分隔线
   ctx.strokeStyle = 'rgba(180,220,255,0.32)';
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
@@ -1131,7 +1337,6 @@ function drawTrackPreview() {
     ctx.stroke();
   }
 
-  // 判定线
   ctx.strokeStyle = 'rgba(200,240,255,0.85)';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -1139,14 +1344,12 @@ function drawTrackPreview() {
   ctx.lineTo((bx + trackW) * sx, hy * sy);
   ctx.stroke();
 
-  // 示例单点音符
   const ns = Math.max(10, laneW * 0.72 * (s.noteScale || 1)) * Math.min(sx, sy);
   ctx.fillStyle = '#ffffff';
   const tapX = (bx + laneW * 0.5) * sx;
   const tapY = (hy - 70) * sy;
   ctx.fillRect(tapX - ns / 2, tapY - ns / 2, ns, ns);
 
-  // 示例长按音符
   ctx.fillStyle = '#a8dcff';
   const holdX = (bx + laneW * 2.5) * sx;
   const holdTailY = (hy - 140) * sy;
@@ -1154,7 +1357,6 @@ function drawTrackPreview() {
   ctx.fillRect(holdX - ns / 2, holdTailY, ns, Math.max(4, holdHeadY - holdTailY));
   ctx.fillRect(holdX - ns / 2, holdHeadY - ns / 2, ns, ns);
 
-  // 边框
   ctx.strokeStyle = 'rgba(90,130,220,0.35)';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
@@ -1223,13 +1425,25 @@ $('#chipAutoUpdate').addEventListener('click', () => {
   if (userData.settings.autoUpdateCheck) checkUpdate(true);
 });
 
-$('#btnSettings').addEventListener('click', () => {
+function openSettingsModal() {
   renderSettings();
-  $('#settingsModal').classList.add('show');
-});
-$('#btnCloseSettings').addEventListener('click', () => $('#settingsModal').classList.remove('show'));
+  const modal = $('#settingsModal');
+  modal.classList.add('show');
+  modal.style.display = 'flex';
+  document.body.classList.add('modal-open');
+}
+function closeSettingsModal() {
+  const modal = $('#settingsModal');
+  modal.classList.remove('show');
+  modal.style.display = 'none';
+  if (!noticeOpen && !updateModalOpen) document.body.classList.remove('modal-open');
+}
+
+$('#btnSettings').addEventListener('click', openSettingsModal);
+bindTap($('#btnCloseSettings'), closeSettingsModal);
+$$('[data-close="settingsModal"]').forEach(btn => bindTap(btn, closeSettingsModal));
 $('#settingsModal').addEventListener('click', e => {
-  if (e.target.id === 'settingsModal') $('#settingsModal').classList.remove('show');
+  if (e.target.id === 'settingsModal') closeSettingsModal();
 });
 
 /* ============================================================
@@ -1403,11 +1617,11 @@ $('#edGrid').addEventListener('click', e => {
     if (!(dur > 0)) dur = 1;
     dur = clamp(dur, 0.5, 4);
     const maxBeat = ch.bars * 4;
-    if (b + dur > maxBeat) { alert('超出谱面长度'); return; }
-    if (!canPlaceHold(ch, b, dur, l)) { alert('该区域已有音符，无法放置长按'); return; }
+    if (b + dur > maxBeat) { showToast('超出谱面长度'); return; }
+    if (!canPlaceHold(ch, b, dur, l)) { showToast('该区域已有音符，无法放置长按'); return; }
     ch.notes.push({ b: b, lane: l, type: 'hold', dur: dur });
   } else {
-    if (!canPlaceTap(ch, b, l)) { alert('该位置已有音符或处于长按中'); return; }
+    if (!canPlaceTap(ch, b, l)) { showToast('该位置已有音符或处于长按中'); return; }
     ch.notes.push({ b: b, lane: l, type: 'tap' });
   }
   renderEditor();
@@ -1433,13 +1647,13 @@ function saveChart() {
 
 $('#edSave').addEventListener('click', () => {
   const ch = saveChart();
-  alert('已保存：' + ch.name + '（' + ch.notes.length + ' 音符）');
+  showToast('已保存：' + ch.name + '（' + ch.notes.length + ' 音符）');
   renderChartList();
 });
 
 $('#edPreview').addEventListener('click', () => {
   const ch = editor.chart;
-  if (!ch.notes.length) { alert('请先放置一些音符'); return; }
+  if (!ch.notes.length) { showToast('请先放置一些音符'); return; }
   saveChart();
   startGame(ch);
 });
@@ -1620,7 +1834,6 @@ let laneHoldNote = [null, null, null, null];
 let laneDownCount = [0, 0, 0, 0];
 const activePointers = new Map();
 
-/* 计算轨道几何（不重建玻璃缓存） */
 function computeGeometry(w, h) {
   const s = userData ? userData.settings : defaultSettings();
   const baseW = Math.min(w * 0.94, 520);
@@ -2122,7 +2335,6 @@ function draw() {
 
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // 如果轨道参数变化，重建玻璃缓存
   if (glassDirty || !trackGlass) {
     buildTrackGlass(w, h);
     glassDirty = false;
@@ -2138,7 +2350,6 @@ function draw() {
   const now = game.now;
   const time = performance.now() / 1000;
 
-  // 动态液态光斑
   for (let k = 0; k < 3; k++) {
     const px = boardX + boardW * (0.2 + 0.3 * k) + Math.sin(time * 0.5 + k * 1.7) * boardW * 0.12;
     const py = (time * 60 * (k + 1) + k * 300) % (h + 200) - 100;
@@ -2464,13 +2675,27 @@ $('#resBack').addEventListener('click', () => {
 });
 
 /* ============================================================
-   禁止缩放
+   禁止缩放 & 输入兜底
    ============================================================ */
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('gesturechange', e => e.preventDefault());
 document.addEventListener('touchmove', e => {
   if (e.touches && e.touches.length > 1) e.preventDefault();
 }, { passive: false });
+
+/* iOS 主屏幕从后台恢复时重置可能卡住的输入状态 */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (game.running) saveLiveProgress();
+    else if (userData) saveUserData();
+  } else {
+    activePointers.clear();
+    laneDownCount = [0, 0, 0, 0];
+    if (game.running && game.paused && !$('#pauseOverlay').classList.contains('show')) {
+      // 保持暂停状态，不自动恢复
+    }
+  }
+});
 
 /* ============================================================
    启动
@@ -2486,12 +2711,6 @@ document.addEventListener('DOMContentLoaded', () => {
   startAutoUpdateTimer();
 });
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    if (game.running) saveLiveProgress();
-    else if (userData) saveUserData();
-  }
-});
 window.addEventListener('beforeunload', () => {
   if (game.running) saveLiveProgress();
   else if (userData) saveUserData();
