@@ -1,341 +1,530 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>NEON VEIL</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>五线谱认谱练习</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b16;touch-action:none;font-family:-apple-system,sans-serif}
-canvas{width:100%;height:100%;display:block}
-#hud{position:fixed;inset:0;pointer-events:none;color:white}
-.top{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between}
-.logo{font-weight:900;letter-spacing:3px;color:#d7c4ff}
-.stats{text-align:right;font-size:12px}
-#hint{position:absolute;top:14%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:#d9d1ff}
-#bottom{position:absolute;bottom:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end}
-.panel{background:#11182acc;border:1px solid #b9a1ff55;border-radius:12px;padding:10px}
-.small{font-size:10px;color:#aaa7c4}
-.bar{height:6px;background:#302b47;border-radius:9px;margin-top:5px;width:110px;overflow:hidden}
-.fill{height:100%;background:#a77aff;width:100%}
-#skills{display:flex;gap:9px;pointer-events:auto}
-.skill{width:60px;height:60px;border-radius:50%;border:1px solid #d4c2ff88;background:#29203f;color:white;font-size:11px}
-.skill b{display:block;font-size:18px;color:#d8c5ff}
-#stick{position:fixed;left:24px;bottom:30px;width:116px;height:116px;border-radius:50%;background:#c8b7ff18;border:1px solid #d6caff55;touch-action:none}
-#nub{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#bda2ff88;border:1px solid white}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:#090b19ee;color:white;text-align:center;z-index:5}
-.card{padding:28px;border:1px solid #bca4ff66;border-radius:18px;background:#111426;width:85%;max-width:420px}
-h1{letter-spacing:5px;color:#d9c4ff}
-.sub{font-size:13px;color:#b8b4ce;line-height:1.8}
-#play{margin-top:18px;border:0;border-radius:9px;padding:13px 30px;background:#9668e9;color:white;font-weight:bold}
-#rotate{display:none;position:fixed;inset:0;z-index:8;background:#080b16;color:white;place-items:center;text-align:center}
-@media(orientation:portrait){#rotate{display:grid}}
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #f2f2f7;
+    color: #1c1c1e;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-user-select: none; user-select: none;
+    overscroll-behavior: none;
+  }
+  .screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+    padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .screen.active { display: flex; }
+
+  /* ---------- 开始页 ---------- */
+  #screenStart { justify-content: center; }
+  h1 { font-size: 26px; font-weight: 800; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: #8e8e93; font-size: 14px; margin: 0 0 28px; }
+  .section { margin-bottom: 20px; }
+  .label { font-size: 13px; font-weight: 600; color: #8e8e93; margin-bottom: 8px; padding-left: 4px; }
+  .seg {
+    display: flex; background: #e5e5ea; border-radius: 12px; padding: 3px; gap: 3px;
+  }
+  .seg button {
+    flex: 1; border: 0; background: transparent; padding: 11px 4px;
+    border-radius: 9px; font-size: 15px; font-weight: 600; color: #1c1c1e;
+    font-family: inherit; cursor: pointer; transition: all .15s;
+  }
+  .seg button.on { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.13); }
+
+  .primary {
+    background: #007aff; color: #fff; border: 0; border-radius: 14px;
+    padding: 16px; font-size: 17px; font-weight: 700; font-family: inherit;
+    margin-top: 12px; cursor: pointer; transition: transform .1s, opacity .1s;
+  }
+  .primary:active { transform: scale(.98); opacity: .85; }
+  .hint { text-align: center; color: #8e8e93; font-size: 13px; margin-top: 16px; line-height: 1.6; }
+
+  /* ---------- 答题页 ---------- */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 600; color: #8e8e93; padding: 0 4px;
+  }
+  #scoreText { color: #007aff; }
+  .progressbar {
+    height: 5px; background: #e5e5ea; border-radius: 3px; margin: 10px 0 4px; overflow: hidden;
+  }
+  #bar { height: 100%; width: 0; background: #007aff; border-radius: 3px; transition: width .25s ease; }
+
+  .card {
+    background: #fff; border-radius: 20px; padding: 16px 12px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.06); margin: 18px 0 14px;
+  }
+  #staffBox { width: 100%; }
+
+  .prompt {
+    text-align: center; font-size: 17px; font-weight: 600; margin: 4px 0 18px;
+  }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt {
+    background: #fff; border: 2px solid #e5e5ea; border-radius: 15px;
+    padding: 18px 6px; font-size: 21px; font-weight: 700; font-family: inherit;
+    color: #1c1c1e; cursor: pointer; min-height: 62px;
+    transition: transform .1s, background .15s, border-color .15s;
+  }
+  .opt:active { transform: scale(.96); }
+  .opt.disabled { pointer-events: none; }
+  .opt.correct { background: #d7f5dd; border-color: #34c759; color: #1a7f37; }
+  .opt.wrong { background: #ffe1df; border-color: #ff3b30; color: #c9271f; }
+
+  /* ---------- 结果页 ---------- */
+  #screenResult { justify-content: center; align-items: stretch; text-align: center; }
+  .score-big { font-size: 68px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .pass { color: #34c759; }
+  .fail { color: #ff3b30; }
+  .result-title { font-size: 22px; font-weight: 800; margin: 10px 0 4px; }
+  .result-sub { color: #8e8e93; font-size: 15px; margin-bottom: 24px; }
+  .wrong-list {
+    text-align: left; background: #fff; border-radius: 16px; padding: 6px 16px;
+    max-height: 40vh; overflow-y: auto; margin-bottom: 18px; -webkit-overflow-scrolling: touch;
+  }
+  .wrong-item {
+    padding: 12px 0; border-bottom: 1px solid #f2f2f7; font-size: 15px; line-height: 1.5;
+  }
+  .wrong-item:last-child { border-bottom: 0; }
+  .wrong-item .ans { color: #34c759; font-weight: 700; }
+  .wrong-item .chs { color: #ff3b30; font-weight: 700; }
+  .secondary {
+    background: #e5e5ea; color: #1c1c1e; border: 0; border-radius: 14px;
+    padding: 16px; font-size: 17px; font-weight: 700; font-family: inherit;
+    margin-top: 10px; cursor: pointer;
+  }
+  .secondary:active { opacity: .7; }
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="hud">
-<div class="top">
-<div class="logo">NEON VEIL / SOLO</div>
-<div class="stats"><span id="score">能量 0</span><br><span id="clock">01:30</span></div>
+
+<!-- ============ 开始页 ============ -->
+<div class="screen active" id="screenStart">
+  <h1>五线谱认谱练习</h1>
+  <p class="sub">100 题 · 每次随机 · 正确率 ≥ 90% 通关</p>
+
+  <div class="section">
+    <div class="label">练习模式</div>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-v="note" class="on">认音符</button>
+      <button type="button" data-v="clef">认谱号</button>
+      <button type="button" data-v="combo">组合</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="label">难度</div>
+    <div class="seg" id="diffSeg">
+      <button type="button" data-v="easy" class="on">简单</button>
+      <button type="button" data-v="medium">中等</button>
+      <button type="button" data-v="hard">困难</button>
+    </div>
+  </div>
+
+  <button class="primary" id="startBtn">开始练习</button>
+
+  <div class="hint">
+    认音符：高音谱表上的音符 → 选出音名<br>
+    认谱号：看谱号 → 选出谱号名称<br>
+    组合：随机谱号 + 音符 → 选出音名
+  </div>
 </div>
-<div id="hint">收集光球 · 躲避机器人 · 使用技能</div>
-<div id="bottom">
-<div class="panel">
-<div class="small">护盾能量</div>
-<div class="bar"><div class="fill" id="health"></div></div>
-<div class="small" id="status">状态稳定</div>
+
+<!-- ============ 答题页 ============ -->
+<div class="screen" id="screenQuiz">
+  <div class="topbar">
+    <span id="progressText">1 / 100</span>
+    <span id="scoreText">正确 0</span>
+  </div>
+  <div class="progressbar"><div id="bar"></div></div>
+
+  <div class="card">
+    <div id="staffBox"></div>
+  </div>
+
+  <div class="prompt" id="prompt">这个音符叫什么？</div>
+  <div class="options" id="options"></div>
 </div>
-<div id="skills">
-<button class="skill" id="dash"><b>✦</b>闪跃</button>
-<button class="skill" id="pulse"><b>◉</b>脉冲</button>
+
+<!-- ============ 结果页 ============ -->
+<div class="screen" id="screenResult">
+  <div class="score-big" id="scoreBig">0%</div>
+  <div class="result-title" id="resultTitle"></div>
+  <div class="result-sub" id="resultSub"></div>
+  <div class="wrong-list" id="wrongList"></div>
+  <button class="primary" id="againBtn">再来一次</button>
+  <button class="secondary" id="backBtn">返回设置</button>
 </div>
-</div>
-</div>
-<div id="stick"><div id="nub"></div></div>
-<div id="start">
-<div class="card">
-<h1>NEON VEIL</h1>
-<div class="sub">雾港 · 训练区<br>收集能量核心，躲避巡游机器人。<br>原创单机竞技体验</div>
-<button id="play">进入训练场</button>
-<div class="sub">建议横屏游玩</div>
-</div>
-</div>
-<div id="rotate">请将 iPhone 横过来</div>
+
 <script>
-(()=>{
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d');
-let W,H,dpr,last=0,elapsed=0,score=0,energy=100;
-let active=false;
-const player={x:0,y:0,vx:0,vy:0,face:0,inv:0};
-let bots=[],orbs=[],particles=[];
-let joy={x:0,y:0},keys={},audio=null;
-const rand=(a,b)=>a+Math.random()*(b-a);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-
-function resize(){
-dpr=Math.min(devicePixelRatio||1,2);
-W=innerWidth;H=innerHeight;
-canvas.width=W*dpr;
-canvas.height=H*dpr;
-ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-addEventListener('resize',resize);
-resize();
-
-function sound(freq=440,dur=.09){
-if(!audio)return;
-let o=audio.createOscillator();
-let g=audio.createGain();
-o.frequency.value=freq;
-g.gain.setValueAtTime(.04,audio.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
-o.connect(g);g.connect(audio.destination);
-o.start();o.stop(audio.currentTime+dur);
+/* ============================================================
+   工具函数
+   ============================================================ */
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = rnd(i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
 }
 
-function spawnOrb(){
-orbs.push({x:rand(70,W-70),y:rand(70,H-70),r:8,phase:rand(0,6)});
+/* ============================================================
+   音名数据
+   ============================================================ */
+const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+const CLEF_NAME = { treble: '高音谱号', bass: '低音谱号', alto: '中音谱号' };
+
+/**
+ * step: 0 = 五线谱最下面一条线
+ * 高音谱号 step 0 = E4；低音谱号 step 0 = G2
+ */
+function stepToNote(clef, s) {
+  const baseIdx = clef === 'treble' ? 2 : 4;
+  const baseOct = clef === 'treble' ? 4 : 2;
+  const tot = baseIdx + s;
+  const idx = ((tot % 7) + 7) % 7;
+  const oct = baseOct + Math.floor(tot / 7);
+  return { letter: LETTERS[idx], octave: oct };
 }
 
-function reset(){
-elapsed=0;score=0;energy=100;
-player.x=W/2;player.y=H/2;
-player.inv=0;
-bots=[];orbs=[];particles=[];
-for(let i=0;i<4;i++)
-bots.push({x:rand(80,W-80),y:rand(80,H-80),r:13,spd:rand(28,43),phase:rand(0,6)});
-for(let i=0;i<15;i++)spawnOrb();
-updateHud();
+/* ============================================================
+   谱号绘制路径
+   五线谱：底线 y=78，线间距 12
+   高音谱号 G 线 y=66 / 低音谱号 F 线 y=42 / 中音谱号 C 线 y=54
+   ============================================================ */
+function spiralPath(cx, cy, r0, r1, a0, a1, steps) {
+  let d = '';
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = (a0 + (a1 - a0) * t) * Math.PI / 180;
+    const r = r0 + (r1 - r0) * t;
+    const x = cx + r * Math.cos(a);
+    const y = cy + r * Math.sin(a);
+    d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+  }
+  return d;
 }
 
-function updateHud(){
-document.getElementById('score').textContent='能量 '+score;
-document.getElementById('health').style.width=energy+'%';
-document.getElementById('status').textContent=energy>55?'状态稳定':energy>25?'护盾偏低':'需要恢复';
+function trebleClefPath() {
+  // 螺旋：绕 G 线（y=66）
+  let d = spiralPath(56, 66, 3, 11, 90, 630, 90);
+  // 主干 + 顶部弯钩（螺旋结束点约在 56,55）
+  d += ' C 56 44 61 34 59 23 C 57 13 44 11 42 21';
+  // 底部尾巴
+  d += ' M 56 76 C 56 86 48 93 40 91 C 34 89 34 83 38 80';
+  return d;
 }
 
-function burst(x,y,color){
-for(let i=0;i<10;i++)
-particles.push({x,y,vx:rand(-90,90),vy:rand(-90,90),life:rand(.25,.55),color});
+function bassClefPath() {
+  return 'M 46 42 C 46 30 60 24 66 34 C 74 46 66 62 52 72 C 44 78 40 82 38 84';
 }
 
-function update(dt){
-elapsed+=dt;
-player.inv=Math.max(0,player.inv-dt);
-let ix=joy.x,iy=joy.y;
-if(keys.ArrowLeft||keys.a)ix--;
-if(keys.ArrowRight||keys.d)ix++;
-if(keys.ArrowUp||keys.w)iy--;
-if(keys.ArrowDown||keys.s)iy++;
-let m=Math.hypot(ix,iy);
-if(m>1){ix/=m;iy/=m}
-player.vx+=(ix*235-player.vx)*Math.min(1,dt*9);
-player.vy+=(iy*235-player.vy)*Math.min(1,dt*9);
-player.x=clamp(player.x+player.vx*dt,22,W-22);
-player.y=clamp(player.y+player.vy*dt,22,H-22);
-if(m>.1)player.face=Math.atan2(iy,ix);
-
-for(let b of bots){
-b.phase+=dt;
-let dx=player.x-b.x,dy=player.y-b.y;
-let d=Math.hypot(dx,dy)||1;
-let pace=b.spd*(d<190?1:.45);
-b.x+=dx/d*pace*dt+Math.cos(b.phase)*12*dt;
-b.y+=dy/d*pace*dt+Math.sin(b.phase*1.3)*12*dt;
-b.x=clamp(b.x,20,W-20);
-b.y=clamp(b.y,20,H-20);
-if(d<player.r+b.r+3&&player.inv<=0){
-energy=Math.max(0,energy-12);
-player.inv=1.1;
-player.x=clamp(player.x-dx/d*45,25,W-25);
-player.y=clamp(player.y-dy/d*45,25,H-25);
-sound(125,.18);
-burst(player.x,player.y,'#ff8aaf');
-}
+function altoClefPath() {
+  return 'M 44 24 L 44 84 M 52 24 L 52 84 M 64 44 C 52 42 52 66 64 64';
 }
 
-for(let i=orbs.length-1;i>=0;i--){
-let o=orbs[i];o.phase+=dt;
-if(Math.hypot(o.x-player.x,o.y-player.y)<24){
-score+=10;
-energy=Math.min(100,energy+3);
-burst(o.x,o.y,'#b99aff');
-orbs.splice(i,1);
-spawnOrb();
-sound(620,.08);
-}
+const TREBLE_PATH = trebleClefPath();
+const BASS_PATH = bassClefPath();
+const ALTO_PATH = altoClefPath();
+
+/* ============================================================
+   绘制五线谱 SVG
+   ============================================================ */
+const STAFF_BOTTOM = 78; // 最下面一条线的 y
+
+function staffSVG(clef, note) {
+  const yOf = s => STAFF_BOTTOM - 6 * s;
+  const g = [];
+
+  // 五条线
+  for (let i = 0; i < 5; i++) {
+    const y = STAFF_BOTTOM - 12 * i;
+    g.push(`<line x1="22" y1="${y}" x2="184" y2="${y}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
+  }
+
+  // 谱号
+  if (clef === 'treble') {
+    g.push(`<path d="${TREBLE_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
+  } else if (clef === 'bass') {
+    g.push(`<path d="${BASS_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
+    g.push(`<circle cx="30" cy="36" r="3.2" fill="#1c1c1e"/>`);
+    g.push(`<circle cx="30" cy="48" r="3.2" fill="#1c1c1e"/>`);
+  } else if (clef === 'alto') {
+    g.push(`<path d="${ALTO_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"/>`);
+  }
+
+  // 音符
+  if (note) {
+    const s = note.s;
+    const y = yOf(s);
+    const x = 120;
+
+    // 加线
+    if (s < 0) {
+      for (let k = -2; k >= s; k -= 2) {
+        g.push(`<line x1="102" y1="${yOf(k)}" x2="138" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
+      }
+    }
+    if (s > 8) {
+      for (let k = 10; k <= s; k += 2) {
+        g.push(`<line x1="102" y1="${yOf(k)}" x2="138" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
+      }
+    }
+
+    // 符干
+    if (s >= 4) {
+      g.push(`<line x1="${x - 7.4}" y1="${y}" x2="${x - 7.4}" y2="${y + 34}" stroke="#1c1c1e" stroke-width="2.2" stroke-linecap="round"/>`);
+    } else {
+      g.push(`<line x1="${x + 7.4}" y1="${y}" x2="${x + 7.4}" y2="${y - 34}" stroke="#1c1c1e" stroke-width="2.2" stroke-linecap="round"/>`);
+    }
+
+    // 符头
+    g.push(`<ellipse cx="${x}" cy="${y}" rx="7.8" ry="5.8" fill="#1c1c1e" transform="rotate(-22 ${x} ${y})"/>`);
+
+    // 临时升降号
+    if (note.accidental) {
+      const sym = note.accidental === '#' ? '♯' : '♭';
+      g.push(`<text x="99" y="${y + 9}" font-size="28" text-anchor="middle" fill="#1c1c1e">${sym}</text>`);
+    }
+  }
+
+  return `<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${g.join('')}</svg>`;
 }
 
-for(let i=particles.length-1;i>=0;i--){
-let p=particles[i];
-p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
-if(p.life<=0)particles.splice(i,1);
-}
-
-if(elapsed>=90||energy<=0){
-active=false;
-document.getElementById('start').style.display='grid';
-document.querySelector('#start h1').textContent='训练结束';
-document.querySelector('#start .sub').innerHTML='本次收集能量：'+score;
-document.getElementById('play').textContent='再次开始';
-}
-updateHud();
-let remaining=Math.max(0,90-elapsed);
-document.getElementById('clock').textContent=
-'0'+Math.floor(remaining/60)+':'+String(Math.floor(remaining%60)).padStart(2,'0');
-}
-
-function draw(){
-ctx.fillStyle='#0a1020';
-ctx.fillRect(0,0,W,H);
-let s=Math.min(W/1280,H/720);
-ctx.save();
-ctx.translate((W-1280*s)/2,(H-720*s)/2);
-ctx.scale(s,s);
-let g=ctx.createLinearGradient(0,0,1280,720);
-g.addColorStop(0,'#17243a');
-g.addColorStop(1,'#101328');
-ctx.fillStyle=g;
-ctx.fillRect(0,0,1280,720);
-
-ctx.strokeStyle='#8e9bb51c';
-for(let x=0;x<1280;x+=40){
-ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,720);ctx.stroke();
-}
-for(let y=0;y<720;y+=40){
-ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1280,y);ctx.stroke();
-}
-
-ctx.fillStyle='#222944';
-ctx.fillRect(80,70,1120,580);
-ctx.strokeStyle='#b1a2ff55';
-ctx.lineWidth=3;
-ctx.strokeRect(80,70,1120,580);
-
-ctx.strokeStyle='#a78bfa44';
-ctx.lineWidth=2;
-ctx.beginPath();ctx.arc(640,360,118,0,Math.PI*2);ctx.stroke();
-
-for(let o of orbs){
-let pulse=1+Math.sin(o.phase*3)*.15;
-ctx.shadowBlur=20;ctx.shadowColor='#b48cff';
-ctx.fillStyle='#d7c2ff';
-ctx.beginPath();ctx.arc(o.x*1280/W,o.y*720/H,o.r*pulse,0,Math.PI*2);ctx.fill();
-ctx.shadowBlur=0;
-}
-
-for(let b of bots){
-let x=b.x*1280/W,y=b.y*720/H;
-ctx.fillStyle='#ff9dbb';
-ctx.shadowBlur=13;ctx.shadowColor='#ff6b9c';
-ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill();
-ctx.shadowBlur=0;
-}
-
-for(let p of particles){
-ctx.globalAlpha=clamp(p.life*2,0,1);
-ctx.fillStyle=p.color;
-ctx.fillRect(p.x*1280/W,p.y*720/H,3,3);
-}
-ctx.globalAlpha=1;
-
-let px=player.x*1280/W,py=player.y*720/H;
-ctx.save();
-ctx.translate(px,py);
-ctx.rotate(player.face);
-ctx.shadowBlur=16;
-ctx.shadowColor='#a77aff';
-ctx.fillStyle=player.inv>0?'white':'#b99aff';
-ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#211735';
-ctx.beginPath();ctx.moveTo(4,-5);ctx.lineTo(23,0);ctx.lineTo(4,5);ctx.fill();
-ctx.restore();
-ctx.restore();
-}
-
-function frame(t){
-if(!last)last=t;
-let dt=Math.min((t-last)/1000,.04);
-last=t;
-if(active)update(dt);
-draw();
-requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-function skillDash(){
-if(!active)return;
-player.x=clamp(player.x+Math.cos(player.face)*105,20,W-20);
-player.y=clamp(player.y+Math.sin(player.face)*105,20,H-20);
-player.inv=.45;
-burst(player.x,player.y,'#c5a5ff');
-sound(260,.13);
-}
-
-function pulse(){
-if(!active)return;
-for(let b of bots){
-let dx=b.x-player.x,dy=b.y-player.y;
-let d=Math.hypot(dx,dy);
-if(d<185){
-let a=Math.atan2(dy,dx);
-b.x=clamp(b.x+Math.cos(a)*115,20,W-20);
-b.y=clamp(b.y+Math.sin(a)*115,20,H-20);
-}
-}
-burst(player.x,player.y,'#67e9e4');
-sound(390,.22);
-}
-
-document.getElementById('dash').onclick=skillDash;
-document.getElementById('pulse').onclick=pulse;
-
-document.getElementById('play').onclick=async()=>{
-try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(e){}
-if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
-audio.resume();
-document.getElementById('start').style.display='none';
-reset();active=true;
+/* ============================================================
+   出题
+   ============================================================ */
+const RANGES = {
+  easy:   [0, 8],    // 五线谱内
+  medium: [-2, 10],  // ±1 条加线
+  hard:   [-3, 11],  // ±2 条加线
 };
 
-addEventListener('keydown',e=>keys[e.key]=true);
-addEventListener('keyup',e=>keys[e.key]=false);
-
-const stick=document.getElementById('stick');
-const nub=document.getElementById('nub');
-let pointer=null;
-
-function moveStick(e){
-let r=stick.getBoundingClientRect();
-let dx=e.clientX-(r.left+r.width/2);
-let dy=e.clientY-(r.top+r.height/2);
-let len=Math.hypot(dx,dy),max=38;
-if(len>max){dx=dx/len*max;dy=dy/len*max}
-joy.x=dx/max;joy.y=dy/max;
-nub.style.transform=`translate(${dx}px,${dy}px)`;
+function buildOptions(answer, pool, n) {
+  const out = [answer];
+  const rest = shuffle(pool.filter(x => x !== answer));
+  for (const x of rest) {
+    if (out.length >= n) break;
+    if (!out.includes(x)) out.push(x);
+  }
+  return shuffle(out);
 }
 
-stick.addEventListener('pointerdown',e=>{
-pointer=e.pointerId;
-stick.setPointerCapture(pointer);
-moveStick(e);
-});
-stick.addEventListener('pointermove',e=>{
-if(e.pointerId===pointer)moveStick(e);
-});
-function release(){
-pointer=null;joy.x=joy.y=0;nub.style.transform='';
-}
-stick.addEventListener('pointerup',release);
-stick.addEventListener('pointercancel',release);
+function makeQuestion() {
+  const mode = S.mode;
+  const diff = S.diff;
 
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-})();
+  /* ---- 认谱号 ---- */
+  if (mode === 'clef') {
+    const pool = diff === 'easy' ? ['treble', 'bass'] : ['treble', 'bass', 'alto'];
+    const clef = pick(pool);
+    return {
+      clef,
+      note: null,
+      prompt: '这是什么谱号？',
+      answer: CLEF_NAME[clef],
+      options: shuffle(pool.map(c => CLEF_NAME[c])),
+    };
+  }
+
+  /* ---- 认音符 / 组合 ---- */
+  const clef = mode === 'combo' ? pick(['treble', 'bass']) : 'treble';
+  const [lo, hi] = RANGES[diff];
+  const s = lo + rnd(hi - lo + 1);
+
+  let acc = null;
+  if (diff === 'hard' && Math.random() < 0.22) {
+    acc = Math.random() < 0.5 ? '#' : 'b';
+  }
+
+  const n = stepToNote(clef, s);
+  const accChar = acc === '#' ? '♯' : acc === 'b' ? '♭' : '';
+  const answer = diff === 'easy' ? n.letter : (n.letter + accChar + n.octave);
+
+  let pool;
+  if (diff === 'easy') {
+    pool = LETTERS.slice();
+  } else {
+    pool = [];
+    for (let k = Math.max(lo, s - 4); k <= Math.min(hi, s + 4); k++) {
+      if (k === s) continue;
+      const m = stepToNote(clef, k);
+      pool.push(m.letter + m.octave);
+    }
+  }
+
+  return {
+    clef,
+    note: { s, accidental: acc },
+    prompt: '这个音符叫什么？',
+    answer,
+    options: buildOptions(answer, pool, 4),
+  };
+}
+
+/* ============================================================
+   全局状态
+   ============================================================ */
+const S = {
+  mode: 'note',
+  diff: 'easy',
+  total: 100,
+  idx: 0,
+  correct: 0,
+  cur: null,
+  locked: false,
+  wrong: [],
+};
+
+/* ============================================================
+   页面切换
+   ============================================================ */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById('screen' + name).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   渲染题目
+   ============================================================ */
+function renderQuestion() {
+  const q = S.cur;
+
+  document.getElementById('staffBox').innerHTML = staffSVG(q.clef, q.note);
+  document.getElementById('prompt').textContent = q.prompt;
+  document.getElementById('progressText').textContent = `${S.idx + 1} / ${S.total}`;
+  document.getElementById('scoreText').textContent = `正确 ${S.correct}`;
+  document.getElementById('bar').style.width = `${(S.idx / S.total) * 100}%`;
+
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => handleAnswer(opt, btn));
+    box.appendChild(btn);
+  });
+}
+
+/* ============================================================
+   答题
+   ============================================================ */
+function handleAnswer(opt, btn) {
+  if (S.locked) return;
+  S.locked = true;
+
+  const q = S.cur;
+  const isRight = opt === q.answer;
+
+  document.querySelectorAll('.opt').forEach(b => {
+    b.classList.add('disabled');
+    if (b.textContent === q.answer) b.classList.add('correct');
+  });
+
+  if (isRight) {
+    S.correct++;
+  } else {
+    btn.classList.add('wrong');
+    S.wrong.push({ prompt: q.prompt, answer: q.answer, chosen: opt });
+  }
+
+  document.getElementById('scoreText').textContent = `正确 ${S.correct}`;
+
+  setTimeout(() => {
+    S.idx++;
+    if (S.idx >= S.total) {
+      showResult();
+    } else {
+      S.locked = false;
+      S.cur = makeQuestion();
+      renderQuestion();
+    }
+  }, isRight ? 550 : 1300);
+}
+
+/* ============================================================
+   开始 / 结束
+   ============================================================ */
+function startQuiz() {
+  S.idx = 0;
+  S.correct = 0;
+  S.wrong = [];
+  S.locked = false;
+  S.cur = makeQuestion();
+  showScreen('Quiz');
+  renderQuestion();
+}
+
+function showResult() {
+  const pct = Math.round((S.correct / S.total) * 100);
+
+  const big = document.getElementById('scoreBig');
+  big.textContent = pct + '%';
+  big.className = 'score-big ' + (pct >= 90 ? 'pass' : 'fail');
+
+  const title = document.getElementById('resultTitle');
+  const sub = document.getElementById('resultSub');
+
+  if (pct === 100) {
+    title.textContent = '完美通关 🎉';
+    sub.textContent = '100 题全部答对，太厉害了！';
+  } else if (pct >= 90) {
+    title.textContent = '通关成功 🎉';
+    sub.textContent = `答对 ${S.correct} / ${S.total} 题，正确率达标！`;
+  } else {
+    title.textContent = '未通关 😅';
+    sub.textContent = `答对 ${S.correct} / ${S.total} 题，正确率需要达到 90% 以上。`;
+  }
+
+  const list = document.getElementById('wrongList');
+  if (S.wrong.length === 0) {
+    list.innerHTML = '<div class="wrong-item" style="text-align:center;color:#8e8e93;">没有错题，完美！</div>';
+  } else {
+    list.innerHTML = S.wrong.map((w, i) =>
+      `<div class="wrong-item">
+        <span style="color:#8e8e93;">#${i + 1}</span>
+        ${w.prompt} 正确答案：<span class="ans">${w.answer}</span>，你选了 <span class="chs">${w.chosen}</span>
+      </div>`
+    ).join('');
+  }
+
+  showScreen('Result');
+}
+
+/* ============================================================
+   事件绑定
+   ============================================================ */
+document.querySelectorAll('.seg').forEach(seg => {
+  seg.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    seg.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    if (seg.id === 'modeSeg') S.mode = btn.dataset.v;
+    if (seg.id === 'diffSeg') S.diff = btn.dataset.v;
+  });
+});
+
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('againBtn').addEventListener('click', startQuiz);
+document.getElementById('backBtn').addEventListener('click', () => showScreen('Start'));
 </script>
 </body>
 </html>
