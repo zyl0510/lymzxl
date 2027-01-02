@@ -1,83 +1,2144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#eef1f6">
-<title>LUMINOUS — 星轨</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RHYTHM 4K</title>
 <style>
-:root{--bg:#edf0f5;--panel:#fff;--ink:#202635;--muted:#788294;--line:#dfe4ec;--accent:#7389c8;--accent2:#9ba9d7;--shadow:0 18px 50px #25314b12;--good:#4e9b83;--gold:#c29a54}
-*{box-sizing:border-box;font-style:normal!important}html,body,button,input,select,textarea{font-style:normal!important}em,i,cite,var{font-style:normal!important}body{margin:0;background:linear-gradient(145deg,#f7f8fb,#e8edf4);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1280px;margin:auto;padding:22px 26px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8fa2d7,#c4cce4);box-shadow:inset 0 1px 4px #fff8;position:relative}.mark:after{content:"";position:absolute;left:19px;top:7px;width:4px;height:28px;background:#fff;border-radius:5px;transform:rotate(25deg)}.brand b{letter-spacing:.18em;font-size:15px}.brand small{display:block;color:var(--muted);letter-spacing:.14em;margin-top:3px}.account{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:#dfe5f3;display:grid;place-items:center;color:#6275ad;font-weight:700}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.nav button,.subbtn{background:#ffffff9c;border:1px solid var(--line);padding:10px 15px;border-radius:12px;color:#647087;font-size:13px;transition:.2s}.nav button.active,.nav button:hover,.primary{background:#7187c5;color:white;border-color:#7187c5;box-shadow:0 7px 18px #7187c52c}.panel{background:var(--panel);border:1px solid #e6eaf0;border-radius:22px;padding:24px;box-shadow:var(--shadow)}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.eyebrow{font-size:10px;letter-spacing:.22em;color:#8795b7;font-weight:700}.hero h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;margin:12px 0 8px}.hero p{color:var(--muted);line-height:1.7;max-width:560px;font-size:14px}.heroart{min-height:205px;border-radius:18px;background:radial-gradient(circle at 70% 20%,#fff 0 5%,transparent 6%),linear-gradient(135deg,#dfe6f4,#c7d0e5 50%,#edf0f6);position:relative;overflow:hidden}.heroart:before,.heroart:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:250px;height:250px;right:8%;top:-45px;transform:rotate(-28deg)}.heroart:after{width:180px;height:180px;right:22%;top:28px}.heroart span{position:absolute;bottom:20px;left:22px;color:#62739f;letter-spacing:.25em;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.stat{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfcfe}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:7px;font-weight:650}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:4px 0 16px}.sectionhead h2{font-size:20px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}.song{border:1px solid var(--line);border-radius:16px;padding:15px;background:linear-gradient(145deg,#fff,#fafbfe);transition:.2s}.song:hover{transform:translateY(-2px);box-shadow:0 10px 22px #25314b10}.cover{height:88px;border-radius:11px;background:linear-gradient(135deg,#dce4f5,#b8c5e1);margin-bottom:12px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ffffffa8;border-radius:50%;right:-15px;top:-55px;box-shadow:0 0 0 17px #ffffff20,0 0 0 34px #ffffff15}.song h3{font-size:14px;margin:0 0 5px}.song p{font-size:11px;color:var(--muted);margin:0 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:10px;padding:5px 8px;border-radius:7px;background:#eef1f8;color:#7584ad}.btn{padding:10px 14px;border-radius:10px;background:#eef1f7;color:#65728e;font-size:12px}.btn.primary{background:#7187c5;color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.muted{color:var(--muted)}.small{font-size:11px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:#778196}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfd;color:var(--ink);outline:none}.field input:focus{border-color:#9baad5}.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:12px 9px;border-bottom:1px solid #edf0f4}.table th{color:var(--muted);font-weight:500}.tag{color:#7588bf;background:#eef1f9;padding:4px 7px;border-radius:6px}.profilehead{display:flex;gap:15px;align-items:center}.bigavatar{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#d8e0f2,#aebddd);display:grid;place-items:center;font-size:22px;color:#6578ad}.canvaswrap{background:#f8f9fc;border:1px solid var(--line);border-radius:16px;padding:12px}.radar{width:100%;max-width:430px;height:auto;display:block;margin:auto}.game{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at top,#f8faff,#e8edf5 65%,#dce3ee);display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}.game.show{display:flex}.gamebar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#5d6981;font-size:12px}.gamebar button{background:#ffffffb8;border:1px solid #dce2ed;border-radius:9px;padding:8px 12px;color:#68758f}.playarea{flex:1;position:relative;display:flex;justify-content:center;align-items:stretch;min-height:0}.lanes{height:100%;width:min( min(88vw,620px), 70vh);display:grid;grid-template-columns:repeat(4,1fr);position:relative;background:#f2f5fa;border-left:1px solid #cdd6e6;border-right:1px solid #cdd6e6;overflow:hidden}.lane{position:relative;border-right:1px solid #d2daea;background:#f5f7fb}.lane:nth-child(even){background:#edf1f7}.note{position:absolute;left:8%;width:84%;height:12px;border-radius:3px;background:#879bcf;box-shadow:none;border:1px solid #7187c5}.note.long{border-radius:3px;background:#aebde0;opacity:1;border:1px solid #8297c9}.hitline{position:absolute;bottom:12%;left:0;right:0;height:3px;background:#788fc8;box-shadow:0 0 12px #8297d0;z-index:3}.hitpads{position:absolute;bottom:0;left:0;right:0;height:24%;display:grid;grid-template-columns:repeat(4,1fr);z-index:5}.hitpads button{background:transparent;border-right:1px solid #ccd5e5;color:#7183b5;font-weight:600;touch-action:manipulation}.hitpads button:active{background:#8ea2d533}.judge{position:absolute;top:24%;left:0;right:0;text-align:center;font-size:19px;font-weight:700;letter-spacing:.12em;color:#7187c5;text-shadow:0 2px 8px #fff;pointer-events:none}.combo{position:absolute;top:31%;left:0;right:0;text-align:center;color:#8794b0;font-size:12px;letter-spacing:.2em;pointer-events:none}.progress{height:3px;background:#d9dfeb}.progress i{display:block;height:100%;background:#8397cc;width:0}.result{position:absolute;inset:0;z-index:10;background:#f5f7fbf2;display:none;place-items:center;padding:20px;backdrop-filter:blur(14px)}.result.show{display:grid}.resultbox{width:min(92vw,440px);text-align:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);animation:rise .5s ease}.resultbox h2{letter-spacing:.22em;color:#7187c5;font-size:12px}.score{font-size:48px;font-weight:700;margin:14px 0 2px}.grade{font-size:22px;color:#7187c5;font-weight:700}.resultstats{display:flex;justify-content:space-around;margin:22px 0;color:var(--muted);font-size:11px}.resultstats b{display:block;color:var(--ink);font-size:18px;margin-top:5px}@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}.toast{position:fixed;z-index:40;bottom:24px;left:50%;transform:translateX(-50%);background:#293247;color:#fff;padding:11px 17px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}.modal{position:fixed;inset:0;z-index:30;background:#25314b55;display:none;place-items:center;padding:18px}.modal.show{display:grid}.modalbox{width:min(92vw,430px);background:#fff;border-radius:20px;padding:23px;box-shadow:var(--shadow)}.modalbox h3{margin:0 0 8px}.shopchar{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px}.portrait{width:70px;height:88px;border-radius:10px;background:linear-gradient(145deg,#dce6f7,#aebcda);display:grid;place-items:center;color:#7187c5;font-size:24px}.footer{color:#9aa3b2;text-align:center;font-size:10px;margin-top:26px;line-height:1.7}
-@media(max-width:760px){.app{padding:15px 13px 35px}.hero{grid-template-columns:1fr}.heroart{min-height:125px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.panel{padding:17px}.account .accountlabel{display:none}.nav{gap:5px}.nav button{padding:9px 10px;font-size:11px}.lanes{width:min(92vw,70vh)}.gamebar{padding:0 10px}.gamebar span{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-/* Flat 2D playfield and upright typography override */
-*{font-style:normal!important} .lanes,.lane,.note,.note.long{transform:none!important;perspective:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;height:100%;background:#08080a;color:#f2f2f2;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-font-smoothing:antialiased;
+}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;}
+
+/* ============ 通用 ============ */
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  opacity:0;pointer-events:none;transform:translateY(14px) scale(.995);
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);
+  background:#08080a;overflow:hidden;
+}
+.screen.active{opacity:1;pointer-events:auto;transform:none;}
+
+.topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px 10px;border-bottom:1px solid #17171b;flex-shrink:0;
+}
+.topbar h1{font-size:16px;font-weight:600;letter-spacing:.08em;margin:0;flex:1;}
+.topbar .sub{font-size:11px;color:#666;letter-spacing:.1em;}
+
+.iconbtn{
+  width:34px;height:34px;border-radius:10px;border:1px solid #232328;
+  background:#101013;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:13px;transition:.15s;
+}
+.iconbtn:active{background:#1c1c22;transform:scale(.94);}
+
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px 90px;-webkit-overflow-scrolling:touch;}
+.content::-webkit-scrollbar{width:0;}
+
+.btn{
+  border:1px solid #26262c;background:#101013;color:#fff;border-radius:12px;
+  padding:13px 18px;font-size:14px;font-weight:500;letter-spacing:.04em;
+  transition:background .15s,transform .1s,border-color .15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;
+}
+.btn:active{transform:scale(.97);background:#1a1a20;}
+.btn.primary{background:#fff;color:#000;border-color:#fff;}
+.btn.primary:active{background:#d8d8d8;}
+.btn.ghost{background:transparent;border-color:#2a2a30;}
+.btn.sm{padding:9px 14px;font-size:12px;border-radius:10px;}
+.btn:disabled{opacity:.32;pointer-events:none;}
+
+input,select{
+  width:100%;padding:13px 15px;border-radius:12px;border:1px solid #24242a;
+  background:#0d0d10;color:#fff;font-size:15px;font-family:inherit;outline:none;
+  transition:border-color .15s;appearance:none;-webkit-appearance:none;
+}
+input:focus,select:focus{border-color:#555;}
+input::placeholder{color:#444;}
+select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-gradient(135deg,#666 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px;}
+
+.card{
+  border:1px solid #1c1c21;background:#0c0c0f;border-radius:16px;padding:16px;
+  transition:border-color .2s,background .2s;
+}
+
+.label{font-size:11px;color:#5a5a63;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+
+/* ============ 登录 ============ */
+#scr-auth .content{display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;gap:18px;}
+.brand{text-align:center;margin-bottom:8px;}
+.brand .logo{font-size:34px;font-weight:800;letter-spacing:.28em;line-height:1;}
+.brand .tag{font-size:10px;color:#555;letter-spacing:.42em;margin-top:12px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.tabs{display:flex;gap:8px;margin-bottom:4px;}
+.tab{
+  flex:1;text-align:center;padding:11px;border-radius:11px;font-size:13px;
+  border:1px solid #1e1e23;color:#777;letter-spacing:.1em;transition:.15s;
+}
+.tab.active{background:#fff;color:#000;border-color:#fff;font-weight:600;}
+.msg{font-size:12px;color:#ff5c5c;min-height:16px;text-align:center;letter-spacing:.03em;}
+.msg.ok{color:#5cff9d;}
+
+/* ============ 主页 ============ */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.home-tile{
+  border:1px solid #1c1c21;background:#0c0c0f;border-radius:16px;
+  padding:20px 16px;display:flex;flex-direction:column;gap:9px;
+  transition:.18s;position:relative;overflow:hidden;
+}
+.home-tile:active{transform:scale(.975);border-color:#3a3a44;background:#111116;}
+.home-tile .t{font-size:15px;font-weight:600;letter-spacing:.06em;}
+.home-tile .d{font-size:11px;color:#5a5a63;letter-spacing:.05em;}
+.home-tile .num{font-size:22px;font-weight:700;letter-spacing:.02em;}
+.home-tile.wide{grid-column:span 2;}
+
+.home-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px 12px;
+}
+.home-head .who{font-size:13px;color:#8a8a94;letter-spacing:.05em;}
+.home-head .who b{color:#fff;font-weight:600;}
+
+/* ============ 曲库 ============ */
+.diff-tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 18px 4px;flex-shrink:0;}
+.diff-tabs::-webkit-scrollbar{display:none;}
+.diff-tab{
+  flex-shrink:0;padding:8px 15px;border-radius:20px;font-size:12px;
+  border:1px solid #1e1e23;color:#777;letter-spacing:.06em;transition:.15s;
+}
+.diff-tab.active{background:#fff;color:#000;border-color:#fff;font-weight:600;}
+
+.song-row{
+  display:flex;align-items:center;gap:14px;padding:14px 15px;
+  border:1px solid #17171c;background:#0b0b0e;border-radius:14px;margin-bottom:9px;
+  transition:.16s;
+}
+.song-row:active{transform:scale(.985);border-color:#3a3a44;background:#111116;}
+.song-row .idx{font-size:11px;color:#3a3a42;width:22px;font-variant-numeric:tabular-nums;}
+.song-row .info{flex:1;min-width:0;}
+.song-row .name{font-size:14px;font-weight:500;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.song-row .meta{font-size:11px;color:#55555f;margin-top:3px;letter-spacing:.06em;}
+.lvbadge{
+  min-width:36px;height:36px;border-radius:10px;border:1px solid #2a2a32;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;letter-spacing:.02em;flex-shrink:0;
+}
+.lvbadge.hi{border-color:#fff;background:#fff;color:#000;}
+.rankchip{
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  padding:3px 8px;border-radius:6px;border:1px solid #2a2a32;color:#888;
+}
+.rankchip.AP,.rankchip.SSS{color:#fff;border-color:#fff;}
+.rankchip.SS,.rankchip.S{color:#c9c9d2;border-color:#4a4a55;}
+.rankchip.A{color:#9a9aa5;border-color:#35353f;}
+
+/* ============ 游戏 ============ */
+#scr-game{padding:0;background:#08080a;}
+#gameCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;}
+.game-hud{
+  position:absolute;top:0;left:0;right:0;
+  padding:calc(env(safe-area-inset-top) + 12px) 18px 0;
+  pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;
+  font-variant-numeric:tabular-nums;
+}
+.game-hud .l{font-size:11px;color:#666;letter-spacing:.14em;}
+.game-hud .score{font-size:20px;font-weight:700;letter-spacing:.02em;}
+.game-hud .c{text-align:center;}
+.game-hud .combo{font-size:26px;font-weight:800;letter-spacing:.04em;line-height:1;}
+.game-hud .r{text-align:right;font-size:11px;color:#666;letter-spacing:.12em;line-height:1.7;}
+.progress-line{position:absolute;top:0;left:0;height:2px;background:#fff;width:0;transition:width .1s linear;}
+.game-pause{
+  position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);
+  width:40px;height:40px;border-radius:12px;border:1px solid #26262c;
+  background:rgba(16,16,19,.85);color:#fff;font-size:12px;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
+}
+
+/* ============ 结算 ============ */
+#scr-result .content{display:flex;flex-direction:column;gap:16px;padding-bottom:120px;}
+.result-hero{text-align:center;padding:26px 0 10px;animation:popIn .5s cubic-bezier(.22,1.4,.36,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+.result-rank{
+  font-size:76px;font-weight:800;letter-spacing:.06em;line-height:1;
+  background:linear-gradient(180deg,#fff,#7a7a86);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;
+}
+.result-acs{font-size:15px;color:#999;letter-spacing:.16em;margin-top:12px;font-variant-numeric:tabular-nums;}
+.result-song{font-size:13px;color:#55555f;letter-spacing:.1em;margin-top:6px;}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.stat-box{border:1px solid #1a1a1f;background:#0c0c0f;border-radius:13px;padding:13px 15px;}
+.stat-box .k{font-size:10px;color:#55555f;letter-spacing:.14em;text-transform:uppercase;}
+.stat-box .v{font-size:19px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;}
+.judge-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:10px;background:#151519;}
+.judge-bar i{display:block;height:100%;transition:width .6s cubic-bezier(.22,1,.36,1);}
+.jb-big{background:#fff;}
+.jb-small{background:#a0a0ac;}
+.jb-great{background:#5c5c68;}
+.jb-miss{background:#2e2e36;}
+
+/* ============ 排行榜 ============ */
+.lb-row{
+  display:flex;align-items:center;gap:13px;padding:13px 15px;
+  border:1px solid #17171c;background:#0b0b0e;border-radius:13px;margin-bottom:8px;
+  animation:slideIn .35s cubic-bezier(.22,1,.36,1) backwards;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:none;}}
+.lb-row .pos{font-size:15px;font-weight:800;width:32px;text-align:center;color:#55555f;font-variant-numeric:tabular-nums;}
+.lb-row.top1 .pos{color:#fff;}
+.lb-row .who{flex:1;min-width:0;}
+.lb-row .who .n{font-size:14px;font-weight:500;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-row .who .m{font-size:10px;color:#4a4a54;letter-spacing:.08em;margin-top:3px;}
+.lb-row .val{text-align:right;}
+.lb-row .val .a{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;}
+.tagline{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.tag{font-size:9px;padding:2px 6px;border-radius:5px;border:1px solid #2a2a32;color:#8a8a94;letter-spacing:.06em;}
+
+/* ============ 商城 ============ */
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.shop-card{
+  border:1px solid #1c1c21;background:#0c0c0f;border-radius:16px;overflow:hidden;
+  transition:.18s;position:relative;
+}
+.shop-card:active{transform:scale(.98);}
+.shop-card.owned{border-color:#3a3a44;}
+.shop-card.equipped{border-color:#fff;}
+.shop-art{width:100%;aspect-ratio:5/6;display:block;background:#101013;}
+.shop-art svg{width:100%;height:100%;display:block;}
+.shop-info{padding:11px 12px 13px;}
+.shop-info .nm{font-size:13px;font-weight:600;letter-spacing:.05em;}
+.shop-info .pr{font-size:11px;color:#7a7a84;margin-top:5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+.shop-info .st{font-size:10px;color:#4a4a54;margin-top:4px;letter-spacing:.04em;line-height:1.5;}
+.equip-badge{
+  position:absolute;top:9px;right:9px;font-size:9px;letter-spacing:.1em;
+  background:#fff;color:#000;padding:3px 7px;border-radius:6px;font-weight:700;
+}
+
+/* ============ 个人主页 ============ */
+.radar-wrap{display:flex;justify-content:center;padding:10px 0 4px;}
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.avatar{
+  width:58px;height:58px;border-radius:16px;border:1px solid #26262c;
+  background:#0e0e11;overflow:hidden;flex-shrink:0;
+}
+.avatar svg{width:100%;height:100%;display:block;}
+.profile-head .pn{font-size:18px;font-weight:600;letter-spacing:.04em;}
+.profile-head .pu{font-size:11px;color:#55555f;letter-spacing:.1em;margin-top:4px;}
+
+/* ============ 闯关 ============ */
+.stage-row{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border:1px solid #17171c;background:#0b0b0e;border-radius:13px;margin-bottom:8px;
+  transition:.16s;
+}
+.stage-row.cleared{border-color:#2e2e36;background:#0e0e12;}
+.stage-row.current{border-color:#fff;background:#131318;}
+.stage-row.locked{opacity:.4;}
+.stage-row.reward{border-color:#4a4a55;}
+.stage-row .sn{font-size:15px;font-weight:800;width:44px;font-variant-numeric:tabular-nums;}
+.stage-row .si{flex:1;min-width:0;}
+.stage-row .si .t{font-size:13px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stage-row .si .m{font-size:10px;color:#4a4a54;letter-spacing:.07em;margin-top:3px;}
+.stage-row .act{flex-shrink:0;display:flex;gap:7px;}
+
+/* ============ 设置 ============ */
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #151519;}
+.set-row:last-child{border-bottom:none;}
+.set-row .sl{font-size:13px;letter-spacing:.04em;}
+.set-row .sd{font-size:10px;color:#4a4a54;letter-spacing:.05em;margin-top:3px;}
+.set-row .sr{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.val{font-size:13px;color:#aaa;font-variant-numeric:tabular-nums;min-width:52px;text-align:right;}
+input[type=range]{
+  -webkit-appearance:none;width:130px;height:2px;background:#2a2a32;border-radius:2px;outline:none;padding:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 1px #08080a;cursor:pointer;
+}
+
+/* ============ 弹窗 ============ */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(4,4,6,.82);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:28px;z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto;}
+.modal{
+  width:100%;max-width:340px;background:#0e0e12;border:1px solid #24242b;
+  border-radius:20px;padding:24px;transform:scale(.92);transition:transform .3s cubic-bezier(.22,1.4,.36,1);
+}
+.modal-mask.show .modal{transform:scale(1);}
+.modal h3{font-size:16px;margin:0 0 10px;letter-spacing:.06em;}
+.modal p{font-size:13px;color:#8a8a94;line-height:1.7;margin:0 0 20px;letter-spacing:.02em;}
+.modal .row{display:flex;gap:10px;}
+
+/* ============ 提示 ============ */
+.toast{
+  position:fixed;bottom:calc(env(safe-area-inset-bottom) + 28px);left:50%;
+  transform:translateX(-50%) translateY(24px);background:#fff;color:#000;
+  padding:11px 22px;border-radius:24px;font-size:13px;font-weight:500;letter-spacing:.05em;
+  opacity:0;pointer-events:none;transition:.3s cubic-bezier(.22,1,.36,1);z-index:300;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.empty{text-align:center;padding:48px 0;color:#3a3a42;font-size:13px;letter-spacing:.1em;}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div class="brand"><div class="mark"></div><div><b>LUMINOUS</b><small>星轨 · RHYTHM ARCHIVE</small></div></div><div class="account"><div class="avatar" id="topAvatar">L</div><span class="accountlabel" id="topUser">访客模式</span><button class="btn" id="accountBtn" onclick="openAccount()">登录 / 注册</button></div></header>
-<nav class="nav" id="nav">
-<button class="active" data-page="home">总览</button><button data-page="library">曲库</button><button data-page="campaign">闯关</button><button data-page="ranking">排行榜</button><button data-page="shop">角色商城</button><button data-page="profile">玩家主页</button><button data-page="settings">设置</button>
-</nav>
-<main id="content"></main>
-<div class="footer">LUMINOUS WEB PROTOTYPE · 本地体验版本<br>账号、进度与成绩保存在当前浏览器；清除浏览器站点数据会导致本地档案丢失。</div>
+<div id="app">
+
+  <!-- ========== 登录 ========== -->
+  <div class="screen active" id="scr-auth">
+    <div class="content">
+      <div class="brand">
+        <div class="logo">RHYTHM</div>
+        <div class="tag">4K FALLING · iOS</div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" data-mode="login">登 录</div>
+        <div class="tab" data-mode="register">注 册</div>
+      </div>
+      <div class="field">
+        <div class="label">UID</div>
+        <input id="in-uid" type="tel" inputmode="numeric" placeholder="6-12 位数字" maxlength="12">
+      </div>
+      <div class="field">
+        <div class="label">密码</div>
+        <input id="in-pw" type="password" placeholder="至少 4 位">
+      </div>
+      <div class="field" id="field-pid" style="display:none">
+        <div class="label">玩家 ID</div>
+        <input id="in-pid" type="text" placeholder="2-12 个字符" maxlength="12">
+      </div>
+      <div class="msg" id="auth-msg"></div>
+      <button class="btn primary" id="btn-auth" style="padding:16px;">进 入</button>
+    </div>
+  </div>
+
+  <!-- ========== 主页 ========== -->
+  <div class="screen" id="scr-home">
+    <div class="home-head">
+      <div class="who">欢迎回来，<b id="home-pid">—</b></div>
+      <div class="who">战力 <b id="home-power">0.00</b></div>
+    </div>
+    <div class="content">
+      <div class="home-grid">
+        <div class="home-tile wide" data-go="songs">
+          <div class="t">曲 库</div>
+          <div class="d">105 首曲目 · 1-15 级难度</div>
+        </div>
+        <div class="home-tile" data-go="stages">
+          <div class="t">闯 关</div>
+          <div class="d">100 关 · 终极关 16 级</div>
+        </div>
+        <div class="home-tile" data-go="rank">
+          <div class="t">排行榜</div>
+          <div class="d">分曲目 / 难度 / ACS</div>
+        </div>
+        <div class="home-tile" data-go="shop">
+          <div class="t">商 城</div>
+          <div class="d">角色 · 道具 · 立绘</div>
+        </div>
+        <div class="home-tile" data-go="profile">
+          <div class="t">个人主页</div>
+          <div class="d">五边形实力图</div>
+        </div>
+        <div class="home-tile wide" data-go="settings">
+          <div class="t">设 置</div>
+          <div class="d">流速 · 延迟 · 打击音效 · 轨道可视化</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;">
+        <div class="card" style="flex:1;text-align:center;">
+          <div class="label">璀璨币</div>
+          <div class="num" id="home-coins" style="font-size:24px;font-weight:700;">0</div>
+        </div>
+        <div class="card" style="flex:1;text-align:center;">
+          <div class="label">当前角色</div>
+          <div class="num" id="home-char" style="font-size:15px;font-weight:600;padding-top:4px;">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 曲库 ========== -->
+  <div class="screen" id="scr-songs">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>曲 库</h1>
+      <div class="sub" id="songs-count"></div>
+    </div>
+    <div class="diff-tabs" id="diff-tabs"></div>
+    <div class="content" id="song-list"></div>
+  </div>
+
+  <!-- ========== 游戏 ========== -->
+  <div class="screen" id="scr-game">
+    <canvas id="gameCanvas"></canvas>
+    <div class="progress-line" id="progress-line"></div>
+    <div class="game-hud">
+      <div class="l">
+        <div id="hud-title" style="font-size:11px;color:#666;letter-spacing:.12em;"></div>
+        <div class="score" id="hud-score" style="margin-top:4px;">0</div>
+      </div>
+      <div class="c">
+        <div class="combo" id="hud-combo"></div>
+      </div>
+      <div class="r">
+        <div id="hud-lv"></div>
+        <div id="hud-time"></div>
+      </div>
+    </div>
+    <div class="game-pause" id="btn-pause">‖</div>
+  </div>
+
+  <!-- ========== 结算 ========== -->
+  <div class="screen" id="scr-result">
+    <div class="content" id="result-body"></div>
+  </div>
+
+  <!-- ========== 排行榜 ========== -->
+  <div class="screen" id="scr-rank">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>排行榜</h1>
+    </div>
+    <div class="diff-tabs" id="rank-tabs"></div>
+    <div class="content" id="rank-list"></div>
+  </div>
+
+  <!-- ========== 商城 ========== -->
+  <div class="screen" id="scr-shop">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>商 城</h1>
+      <div class="sub" id="shop-coins"></div>
+    </div>
+    <div class="content">
+      <div class="shop-grid" id="shop-grid"></div>
+      <div class="card" style="margin-top:16px;">
+        <div class="label">角色说明</div>
+        <p style="font-size:12px;color:#7a7a84;line-height:1.9;margin:0;letter-spacing:.02em;">
+          角色影响「大完美」判定窗口（基础 ±25ms，最高 ±60ms）与道具数量。<br>
+          道具会在判定为 GREAT 或 MISS 时自动消耗一枚，将该判定提升为「小完美」。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 个人主页 ========== -->
+  <div class="screen" id="scr-profile">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>个人主页</h1>
+    </div>
+    <div class="content" id="profile-body"></div>
+  </div>
+
+  <!-- ========== 闯关 ========== -->
+  <div class="screen" id="scr-stages">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>闯 关</h1>
+      <div class="sub" id="stage-progress"></div>
+    </div>
+    <div class="content" id="stage-list"></div>
+  </div>
+
+  <!-- ========== 设置 ========== -->
+  <div class="screen" id="scr-settings">
+    <div class="topbar">
+      <div class="iconbtn" data-back>←</div>
+      <h1>设 置</h1>
+    </div>
+    <div class="content" id="settings-body"></div>
+  </div>
+
 </div>
-<section class="game" id="game">
-<div class="gamebar"><button onclick="quitGame()">退出</button><span id="gameTitle">TRACK / 01</span><span id="gameInfo">1.0x · 00:00</span></div><div class="progress"><i id="progressBar"></i></div>
-<div class="playarea"><div class="lanes" id="lanes"><div class="judge" id="judge">READY</div><div class="combo" id="combo">0 COMBO</div><div class="hitline"></div><div class="hitpads" id="hitpads"></div></div></div>
-<div class="result" id="result"><div class="resultbox"><h2>TRACK COMPLETE</h2><div class="score" id="resultScore">0.00%</div><div class="grade" id="resultGrade">D</div><div class="resultstats"><span>大完美<b id="rP">0</b></span><span>小完美<b id="rS">0</b></span><span>GREAT<b id="rG">0</b></span><span>MISS<b id="rM">0</b></span></div><p id="rewardText" class="muted small"></p><button class="btn primary" onclick="closeResult()">返回</button></div></div>
-</section>
-<div class="modal" id="modal"><div class="modalbox" id="modalContent"></div></div><div class="toast" id="toast"></div>
+
+<div class="modal-mask" id="modal-mask">
+  <div class="modal" id="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <div class="row" id="modal-actions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const $=s=>document.querySelector(s), storeKey='luminous_single_v1';
-const defaultState={users:{},current:null,settings:{speed:5,offset:0,scale:100,sound:'soft',volume:65,quality:'native'},scores:[],coins:0,owned:['Aster'],equipped:'Aster',cleared:[],tags:[],achievements:[],};
-let state;try{state=Object.assign(defaultState,JSON.parse(localStorage.getItem(storeKey)||'{}'));}catch(e){state=defaultState}
-state.settings=Object.assign(defaultState.settings,state.settings||{});state.users=state.users||{};state.scores=state.scores||[];state.owned=state.owned||['Aster'];state.cleared=state.cleared||[];state.tags=state.tags||[];
-function save(){localStorage.setItem(storeKey,JSON.stringify(state));}
-function toast(t){let el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
-function user(){return state.current?state.users[state.current]:null}
-function ensureGuest(){if(!user())toast('当前为访客模式，成绩仅保存在本机');}
-const tracks=[];const names=['Silver Horizon','Glass Garden','Afterglow','Blue Meridian','Quiet Orbit','Starlit Memory','Prism Dive','Winter Signal','Lunar Echo','Velvet Sky'];
-for(let d=1;d<=15;d++)for(let n=1;n<=5;n++)tracks.push({id:`T${String(d).padStart(2,'0')}-${n}`,title:names[(d+n-2)%names.length],artist:['Auralis','Mirae','Nocturne Lab','K. Serein','LUMI'][n-1],diff:d,level:`${d}.${n}`,duration:96+((d*17+n*11)%55),bpm:112+((d*13+n*7)%78)});
-const chars=[{name:'Aster',price:0,power:0,charges:0,desc:'初始角色 · 标准判定'},{name:'Liora',price:180,power:5,charges:1,desc:'轻柔辅助 · 1次GREAT保护'},{name:'Seren',price:420,power:10,charges:2,desc:'星辉辅助 · 2次GREAT保护'},{name:'Eirene',price:850,power:15,charges:3,desc:'银月辅助 · 3次GREAT保护'},{name:'Vesper',price:1500,power:20,charges:4,desc:'极光辅助 · 4次GREAT保护'}];
-function page(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));({home:home,library:library,campaign:campaign,ranking:ranking,shop:shop,profile:profile,settings:settings}[p]||home)();window.scrollTo(0,0)}
-$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)page(b.dataset.page)});
-function home(){let u=user();$('#content').innerHTML=`<section class="hero"><div class="panel"><div class="eyebrow">A NEW RHYTHM BEGINS</div><h1>让每一道音符<br>落在星轨之上。</h1><p>以精准、节奏与专注，记录你的每一次演奏。探索曲库，挑战关卡，收集原创角色，建立属于自己的节奏档案。</p><button class="btn primary" onclick="page('library')">进入曲库</button> <button class="btn" onclick="page('campaign')">继续闯关</button></div><div class="heroart"><span>LUMINOUS / CHAPTER 01</span></div></section><div class="stats"><div class="stat"><small>当前战力</small><strong>${u?(u.power||0).toFixed(2):'0.00'}</strong></div><div class="stat"><small>璀璨币</small><strong>${state.coins||0}</strong></div><div class="stat"><small>已通关关卡</small><strong>${state.cleared.length}/100</strong></div><div class="stat"><small>记录谱面</small><strong>${state.scores.length}</strong></div></div><section style="margin-top:24px"><div class="sectionhead"><div><h2>推荐谱面</h2><p>从一段新的节奏开始</p></div><button class="btn" onclick="page('library')">全部曲目</button></div><div class="grid">${tracks.slice(8,12).map(songCard).join('')}</div></section>`;syncTop()}
-function songCard(t){return `<article class="song"><div class="cover"></div><h3>${t.title}</h3><p>${t.artist} · ${t.bpm} BPM · ${t.duration}s</p><div class="row"><span class="pill">LEVEL ${t.diff}</span><button class="btn primary" onclick="startTrack('${t.id}')">游玩</button></div></article>`}
-function library(){let cards=tracks.map(songCard).join('');$('#content').innerHTML=`<div class="sectionhead"><div><h2>曲库 / MUSIC SELECT</h2><p>15个难度等级 · 每级5张谱面 · 原型程序生成节奏图</p></div></div><div class="panel" style="margin-bottom:15px"><div class="row"><div class="field" style="flex:1;margin:0"><label>筛选难度</label><select id="diffFilter" onchange="filterTracks()"><option value="0">全部难度</option>${Array.from({length:15},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div><div class="field" style="flex:1;margin:0"><label>排序</label><select id="sortFilter" onchange="filterTracks()"><option value="asc">难度由低到高</option><option value="desc">难度由高到低</option></select></div></div></div><div class="grid" id="trackGrid">${cards}</div>`}
-function filterTracks(){let d=+$('#diffFilter').value,arr=tracks.filter(t=>!d||t.diff===d);arr.sort((a,b)=>$('#sortFilter').value==='asc'?a.diff-b.diff:b.diff-a.diff);$('#trackGrid').innerHTML=arr.map(songCard).join('')}
-function campaign(){let levels=Array.from({length:100},(_,i)=>i+1);$('#content').innerHTML=`<div class="sectionhead"><div><h2>星轨远征 / CAMPAIGN</h2><p>100个阶段 · 每10关为奖励关 · 终极关另行开放</p></div><span class="pill">${state.cleared.length}/100 CLEARED</span></div><div class="panel" style="margin-bottom:15px"><div class="row"><div><b>远征进度</b><p class="muted small">普通关卡按进度提升难度；奖励关不可跳过。</p></div><button class="btn" onclick="startUltimate()">终极关 · LV.16</button></div></div><div class="grid">${levels.map(n=>{let reward=n%10===0,done=state.cleared.includes(n),locked=n>1&&!state.cleared.includes(n-1);return `<article class="song"><div class="row"><span class="pill">${reward?'REWARD STAGE':'STAGE '+String(n).padStart(3,'0')}</span><span class="small muted">${done?'已通关':locked?'未解锁':'可挑战'}</span></div><h3 style="margin-top:15px">第 ${n} 关</h3><p>推荐等级 ${Math.min(15,Math.ceil(n/7))} · ${reward?'通关获得专属标签':'完成后解锁下一关'}</p><div class="row"><button class="btn primary" ${locked?'disabled':''} onclick="startStage(${n})">开始挑战</button>${!reward&&!done?`<button class="btn" onclick="skipStage(${n})">跳过 · 80币</button>`:''}</div></article>`}).join('')}</div>`}
-function ranking(){let rows=[...state.scores].sort((a,b)=>b.acc-a.acc).slice(0,100);$('#content').innerHTML=`<div class="sectionhead"><div><h2>排行榜 / LEADERBOARD</h2><p>当前浏览器保存的成绩记录 · 最佳成绩优先</p></div></div><div class="panel"><div class="row" style="margin-bottom:12px"><span class="muted small">总榜 · ACC 排序</span><span class="pill">LOCAL ARCHIVE</span></div><table class="table"><thead><tr><th>#</th><th>玩家</th><th>谱面</th><th>难度</th><th>ACC</th><th>评价</th><th>设备</th></tr></thead><tbody>${rows.length?rows.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.player)}</td><td>${esc(s.title)}</td><td>${s.diff}</td><td>${s.acc.toFixed(2)}%</td><td><b>${s.grade}</b></td><td>${s.device}</td></tr>`).join(''):`<tr><td colspan="7" class="muted">暂无成绩。完成一张谱面后，记录会显示在这里。</td></tr>`}</tbody></table><p class="small muted">提示：本地版排行榜只包含本浏览器的记录，不是跨设备实时联网榜单。</p></div>`}
-function shop(){let charsHtml=chars.map(c=>`<div class="shopchar"><div class="portrait">${c.name.slice(0,1)}</div><div style="flex:1"><b>${c.name}</b><p class="small muted">${c.desc}</p><span class="small">判定辅助 +${c.power}ms · 保护次数 ${c.charges}</span></div><div>${state.owned.includes(c.name)?`<button class="btn ${state.equipped===c.name?'primary':''}" onclick="equip('${c.name}')">${state.equipped===c.name?'使用中':'装备'}</button>`:`<button class="btn primary" ${state.coins<c.price?'disabled':''} onclick="buy('${c.name}')">${c.price} 币</button>`}</div></div>`).join('');$('#content').innerHTML=`<div class="sectionhead"><div><h2>角色商城 / CHARACTER ARCHIVE</h2><p>收集角色，选择你的演奏搭档</p></div><span class="pill">${state.coins} 璀璨币</span></div><div class="panel"><div class="eyebrow">ORIGINAL CHARACTER COLLECTION</div><h2 style="font-size:22px;margin:8px 0 18px">角色陈列室</h2><div style="display:grid;gap:11px">${charsHtml}</div><p class="small muted" style="margin-top:17px">当前为占位立绘展示。辅助角色仅在本地练习模式生效；排行榜数据会标记辅助状态。购买和装备状态保存在本机。</p></div>`}
-function profile(){let u=user(),vals=[u?.power||0,Math.min(100,state.scores.length*5),Math.min(100,state.cleared.length),Math.min(100,state.scores.filter(s=>s.grade==='AP').length*20),Math.min(100,state.achievements?.length*12||0)];$('#content').innerHTML=`<div class="sectionhead"><div><h2>玩家档案 / PLAYER PROFILE</h2><p>演奏记录、实力分布与个人标签</p></div></div><div class="columns"><div class="panel"><div class="profilehead"><div class="bigavatar">${u?esc((u.display||'L')[0].toUpperCase()):'L'}</div><div><h2 style="margin:0">${u?esc(u.display):'Guest Player'}</h2><p class="small muted">UID: ${u?u.uid:'未登录'} · ${u?'本地档案':'访客档案'}</p></div></div><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><small>战力</small><strong>${(u?.power||0).toFixed(2)}</strong></div><div class="stat"><small>谱面记录</small><strong>${state.scores.length}</strong></div></div><h3 style="font-size:14px;margin-top:22px">展示标签</h3><p>${state.tags.length?state.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(' '):'<span class="muted small">尚未获得奖励关标签</span>'}</p></div><div class="panel"><h3 style="margin:0 0 8px">五边形实力图</h3><p class="small muted">综合、稳定、远征、AP、成就（原型指标）</p><div class="canvaswrap"><canvas class="radar" id="radar" width="430" height="350"></canvas></div></div></div>`;drawRadar(vals)}
-function drawRadar(v){let c=$('#radar');if(!c)return;let x=c.getContext('2d'),cx=215,cy=170,r=115;x.clearRect(0,0,430,350);for(let k=1;k<=4;k++){x.beginPath();for(let i=0;i<5;i++){let a=-Math.PI/2+i*2*Math.PI/5,rr=r*k/4;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.strokeStyle='#e0e5ef';x.stroke()}let pts=v.map((z,i)=>{let a=-Math.PI/2+i*2*Math.PI/5;return[cx+Math.cos(a)*r*z/100,cy+Math.sin(a)*r*z/100]});x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fillStyle='#879bd044';x.fill();x.strokeStyle='#788fc8';x.lineWidth=2;x.stroke();['综合','稳定','远征','AP','成就'].forEach((s,i)=>{let a=-Math.PI/2+i*2*Math.PI/5;x.fillStyle='#748098';x.font='12px sans-serif';x.textAlign='center';x.fillText(s,cx+Math.cos(a)*145,cy+Math.sin(a)*145+4)})}
-function settings(){let s=state.settings;$('#content').innerHTML=`<div class="sectionhead"><div><h2>设置 / CONFIGURATION</h2><p>显示、音频与判定校准</p></div></div><div class="columns"><div class="panel"><h3>游玩设置</h3><div class="field"><label>流速 <b id="speedVal">${s.speed.toFixed(1)}x</b></label><input id="speed" type="range" min=".5" max="10" step=".1" value="${s.speed}" oninput="$('#speedVal').textContent=(+this.value).toFixed(1)+'x';saveSetting('speed',+this.value)"></div><div class="field"><label>谱面轨道宽度 <b id="scaleVal">${s.scale}%</b></label><input type="range" min="65" max="125" value="${s.scale}" oninput="$('#scaleVal').textContent=this.value+'%';saveSetting('scale',+this.value)"></div><div class="field"><label>延迟校准 <b id="offsetVal">${s.offset} ms</b></label><input type="range" min="-200" max="200" step="5" value="${s.offset}" oninput="$('#offsetVal').textContent=this.value+' ms';saveSetting('offset',+this.value)"></div><div class="field"><label>渲染质量</label><select onchange="saveSetting('quality',this.value)"><option value="native" ${s.quality==='native'?'selected':''}>原生分辨率</option><option value="4k" ${s.quality==='4k'?'selected':''}>4K画布（设备支持时）</option></select></div></div><div class="panel"><h3>音频设置</h3><div class="field"><label>打击音效</label><select onchange="saveSetting('sound',this.value)"><option value="soft" ${s.sound==='soft'?'selected':''}>柔和木质</option><option value="glass" ${s.sound==='glass'?'selected':''}>清透玻璃</option><option value="digital" ${s.sound==='digital'?'selected':''}>电子短音</option><option value="off" ${s.sound==='off'?'selected':''}>关闭</option></select></div><div class="field"><label>音量 <b id="volVal">${s.volume}%</b></label><input type="range" min="0" max="100" value="${s.volume}" oninput="$('#volVal').textContent=this.value+'%';saveSetting('volume',+this.value)"></div><button class="btn primary" onclick="testSound()">试听打击音效</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>本地数据</h3><p class="small muted">此单文件版本使用浏览器 localStorage 保存。建议定期导出备份。</p><button class="btn" onclick="exportData()">导出档案 JSON</button> <button class="btn" onclick="importData()">导入档案</button></div></div>`}
-function saveSetting(k,v){state.settings[k]=v;save()}
-function syncTop(){let u=user();$('#topUser').textContent=u?u.display:'访客模式';$('#topAvatar').textContent=u?(u.display||'L')[0].toUpperCase():'L';$('#accountBtn').textContent=u?'退出登录':'登录 / 注册'}
-function openAccount(){if(user()){if(confirm('退出当前账号？本地数据会保留。')){state.current=null;save();syncTop();page('home')}return}$('#modalContent').innerHTML=`<h3>玩家账号</h3><p class="small muted">本地演示账号，不会上传到服务器。</p><div class="field"><label>玩家自设 ID</label><input id="regName" maxlength="18" placeholder="输入不重复的玩家ID"></div><div class="field"><label>密码</label><input id="regPass" type="password" placeholder="至少6位"></div><div class="row"><button class="btn primary" onclick="register()">创建账号</button><button class="btn" onclick="loginForm()">已有账号登录</button><button class="btn" onclick="closeModal()">取消</button></div>`;showModal()}
-function loginForm(){ $('#modalContent').innerHTML=`<h3>登录</h3><div class="field"><label>玩家 ID</label><input id="loginName"></div><div class="field"><label>密码</label><input id="loginPass" type="password"></div><button class="btn primary" onclick="login()">登录</button> <button class="btn" onclick="openAccount()">返回</button>`}
-function register(){let name=$('#regName').value.trim(),pass=$('#regPass').value;if(name.length<3||pass.length<6)return toast('ID至少3位，密码至少6位');if(state.users[name])return toast('该玩家ID已存在');let uid='LU'+Math.random().toString(36).slice(2,9).toUpperCase();state.users[name]={uid,display:name,pass, power:0,achievements:[]};state.current=name;save();closeModal();syncTop();page('home');toast('账号创建成功')}
-function login(){let n=$('#loginName').value.trim(),p=$('#loginPass').value;if(!state.users[n]||state.users[n].pass!==p)return toast('账号或密码错误');state.current=n;save();closeModal();syncTop();page('home');toast('登录成功')}
-function showModal(){$('#modal').classList.add('show')}function closeModal(){$('#modal').classList.remove('show')}
-function equip(n){state.equipped=n;save();shop();toast('已装备 '+n)}function buy(n){let c=chars.find(x=>x.name===n);if(state.coins<c.price)return toast('璀璨币不足');state.coins-=c.price;state.owned.push(n);state.equipped=n;save();shop();toast('购买成功')}
-function startTrack(id){let t=tracks.find(x=>x.id===id);if(t)beginGame(t,null)}
-function startStage(n){if(n>1&&!state.cleared.includes(n-1))return toast('请先完成上一关');let d=Math.min(15,Math.ceil(n/7));let options=tracks.filter(t=>t.diff===d&&!state.scores.some(s=>s.stage===n&&s.track===t.id));let t=options[0]||tracks[(n*7)%tracks.length];beginGame(t,n)}
-function skipStage(n){if(state.coins<80)return toast('璀璨币不足');if(!confirm('消耗80璀璨币跳过本关？'))return;state.coins-=80;state.cleared.push(n);save();campaign();toast('关卡已跳过')}
-function startUltimate(){beginGame({id:'ULTIMATE-100',title:'Beyond the Silver Gate',artist:'LUMINOUS',diff:16,duration:110,bpm:190},'ultimate')}
-let game=null,raf=0,last=0,ac=null;
-function beginGame(t,stage){ensureGuest();game={t,stage,start:0,notes:[],counts:{p:0,s:0,g:0,m:0},combo:0,maxCombo:0,score:0,hit:[],done:false,protected:chars.find(c=>c.name===state.equipped)?.charges||0};let total=Math.floor(t.duration*(t.diff+2)*.22);let gap=t.duration*1000/Math.max(1,total);for(let i=0;i<total;i++){let lane=(i*7+Math.floor(i/3))%4;game.notes.push({time:1600+i*gap+(Math.sin(i*3)*90),lane,len:i%11===0?Math.max(180,Math.min(900,gap*.65)):0,hit:false})}$('#gameTitle').textContent=t.title+' / LV.'+t.diff;$('#gameInfo').textContent=state.settings.speed.toFixed(1)+'x · '+t.duration+'s';$('#result').classList.remove('show');$('#game').classList.add('show');$('#lanes').style.width=`min(${state.settings.scale}vw, ${620*state.settings.scale/100}px, 70vh)`;$('#lanes').querySelectorAll('.note').forEach(n=>n.remove());$('#hitpads').innerHTML=Array.from({length:4},(_,i)=>`<button onpointerdown="hitLane(${i})">${i+1}</button>`).join('');$('#judge').textContent='READY';$('#combo').textContent='0 COMBO';game.start=performance.now()+1200;last=0;raf=requestAnimationFrame(loop)}
-function loop(now){if(!game||game.done)return;if(!last)last=now;let elapsed=now-game.start;if(elapsed<0){raf=requestAnimationFrame(loop);return}let duration=game.t.duration*1000;let ratio=Math.min(1,elapsed/duration);$('#progressBar').style.width=(ratio*100)+'%';let sp=state.settings.speed, hitY=$('#lanes').clientHeight*.76;game.notes.forEach(n=>{if(n.hit)return;let dt=n.time-elapsed;let y=hitY-dt*sp*.34;if(y<-30||y>$('#lanes').clientHeight+30)return;let lane=$('#lanes').children[n.lane];if(!n.el){n.el=document.createElement('div');n.el.className='note'+(n.len?' long':'');lane.appendChild(n.el)}n.el.style.top=(y-(n.len? n.len*sp*.12:0))+'px';n.el.style.height=(n.len?Math.max(12,n.len*sp*.12):12)+'px';if(dt< -190){n.hit=true;n.el.remove();judge('m')}});if(elapsed>=duration){finishGame();return}last=now;raf=requestAnimationFrame(loop)}
-function hitLane(l){if(!game||game.done)return;let elapsed=performance.now()-game.start-(state.settings.offset||0);let n=game.notes.filter(x=>!x.hit&&x.lane===l).sort((a,b)=>Math.abs(a.time-elapsed)-Math.abs(b.time-elapsed))[0];if(!n)return;let diff=Math.abs(n.time-elapsed);let bonus=(chars.find(c=>c.name===state.equipped)?.power||0);let perfect=25+bonus;if(diff>150)return; n.hit=true;if(n.el)n.el.remove();if(diff<=perfect)judge('p');else if(diff<=65+bonus)judge('s');else if(diff<=120+bonus)judge('g');else judge('m')}
-function judge(k){if(!game)return;game.counts[k]++;if(k==='p'||k==='s'){game.combo++;game.maxCombo=Math.max(game.combo,game.maxCombo)}else{game.combo=0;if(k==='g'&&game.protected>0){game.protected--;game.counts.g--;game.counts.s++}}let text={p:'PERFECT',s:'PERFECT',g:'GREAT',m:'MISS'}[k];$('#judge').textContent=text;$('#combo').textContent=game.combo+' COMBO';if(state.settings.sound!=='off')beep(k); }
-function beep(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type=state.settings.sound==='digital'?'square':state.settings.sound==='glass'?'sine':'triangle';o.frequency.value=k==='p'?880:k==='s'?720:k==='g'?480:220;g.gain.value=(state.settings.volume/100)*.035;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.045)}catch(e){}}
-function finishGame(){if(!game||game.done)return;game.done=true;cancelAnimationFrame(raf);let c=game.counts,total=game.notes.length,acc=total?((c.p*1+c.s*.98+c.g*.5)/total)*100:0;let grade=acc>=100?'AP':acc>=99.5?'SSS':acc>=97.5?'SS':acc>=95?'S':acc>=90?'A':acc>=70?'B':acc>=60?'C':acc>=50?'D':'D';let reward=grade==='D'||grade==='C'?0:Math.round(game.t.diff*(grade==='AP'?12:grade==='SSS'?9:grade==='SS'?7:grade==='S'?5:grade==='A'?3:1));state.coins+=reward;let powerGain=Math.max(0,Math.min(.18,(acc/100)*(game.t.diff/16)*.18));let u=user();if(u)u.power=Math.min(16,(u.power||0)+powerGain);let player=u?u.display:'Guest';let device='iOS / Web';let record={player,title:game.t.title,diff:game.t.diff,acc,grade,device,track:game.t.id,stage:game.stage||null,time:Date.now(),assist:state.equipped!=='Aster'};let old=state.scores.findIndex(s=>s.player===player&&s.track===record.track);if(old<0)state.scores.push(record);else if(state.scores[old].acc<acc)state.scores[old]=record;if(game.stage==='ultimate'||typeof game.stage==='number'){if(typeof game.stage==='number'&&!state.cleared.includes(game.stage))state.cleared.push(game.stage);if(typeof game.stage==='number'&&game.stage%10===0&&!state.tags.includes('星轨远征 '+game.stage))state.tags.push('星轨远征 '+game.stage)}save();$('#resultScore').textContent=acc.toFixed(2)+'%';$('#resultGrade').textContent=grade;$('#rP').textContent=c.p;$('#rS').textContent=c.s;$('#rG').textContent=c.g;$('#rM').textContent=c.m;$('#rewardText').textContent=`获得 ${reward} 璀璨币 · 战力 +${powerGain.toFixed(2)} · ${record.assist?'辅助模式':'标准模式'}`;$('#result').classList.add('show')}
-function quitGame(){if(game&&!game.done&&confirm('确定退出本次游玩？本次未完成成绩不会结算。')){game.done=true;cancelAnimationFrame(raf);$('#game').classList.remove('show');page('home')}}
-function closeResult(){$('#game').classList.remove('show');$('#result').classList.remove('show');game=null;page('home')}
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown','ArrowUp','ArrowRight','d','f','j','k'].includes(e.key.toLowerCase())){let m={'ArrowLeft':0,'d':0,'ArrowDown':1,'f':1,'ArrowUp':2,'j':2,'ArrowRight':3,'k':3};hitLane(m[e.key]??m[e.key.toLowerCase()])}});
-function testSound(){if(state.settings.sound==='off')return toast('音效已关闭');beep('p')}
-function exportData(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='luminous-profile.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(){let i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{let f=i.files[0],r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.users||!d.settings)throw 0;state=d;save();syncTop();page('home');toast('档案导入成功')}catch(e){toast('文件格式无效')}};r.readAsText(f)};i.click()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-syncTop();home();
+'use strict';
+
+/* ============================================================
+   基础工具
+   ============================================================ */
+const $  = (s, e) => (e || document).querySelector(s);
+const $$ = (s, e) => Array.from((e || document).querySelectorAll(s));
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+function fmt(n, d) { return Number(n).toFixed(d === undefined ? 2 : d); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 1600);
+}
+function modal(title, text, actions) {
+  $('#modal-title').textContent = title;
+  $('#modal-text').innerHTML = text;
+  const box = $('#modal-actions');
+  box.innerHTML = '';
+  (actions || [{ label: '知道了', fn: () => {} }]).forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'btn' + (a.primary ? ' primary' : '');
+    b.style.flex = '1';
+    b.textContent = a.label;
+    b.onclick = () => { closeModal(); if (a.fn) a.fn(); };
+    box.appendChild(b);
+  });
+  $('#modal-mask').classList.add('show');
+}
+function closeModal() { $('#modal-mask').classList.remove('show'); }
+
+/* ============================================================
+   数据存储
+   ============================================================ */
+const STORE_KEY = 'rhythm4k_db_v1';
+let DB = { accounts: {}, session: null };
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.accounts) DB = parsed;
+    }
+  } catch (e) { console.warn('load fail', e); }
+}
+function saveDB() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) { console.warn('save fail', e); }
+}
+function curAcc() {
+  return DB.session ? DB.accounts[DB.session] : null;
+}
+function ensureSave() {
+  saveDB();
+}
+
+/* ============================================================
+   角色数据（2D 动漫风格立绘）
+   ============================================================ */
+const CHARACTERS = [
+  { id: 'c0', name: '无', price: 0, bonus: 0, items: 0,
+    hair: '#3a3a44', skin: '#f5e2d4', eye: '#8a8a94', cloth: '#1a1a20', cloth2: '#2a2a32',
+    bg1: '#1b1b22', bg2: '#08080a', desc: '未装备角色' },
+  { id: 'c1', name: '霜月', price: 800, bonus: 5, items: 1,
+    hair: '#d8e6ff', skin: '#ffe9dd', eye: '#6fa8ff', cloth: '#2a3a55', cloth2: '#4a6a95',
+    bg1: '#2b3a52', bg2: '#0a0d14', desc: '大完美 +5ms · 道具 1' },
+  { id: 'c2', name: '流影', price: 1600, bonus: 12, items: 2,
+    hair: '#2b2b3a', skin: '#ffe4d2', eye: '#b06bff', cloth: '#1a1a22', cloth2: '#3a2a5a',
+    bg1: '#261a3a', bg2: '#0a0710', desc: '大完美 +12ms · 道具 2' },
+  { id: 'c3', name: '夜空', price: 3000, bonus: 22, items: 3,
+    hair: '#3a2a4a', skin: '#ffe0cc', eye: '#ffcf5c', cloth: '#241a33', cloth2: '#4a2a5a',
+    bg1: '#2a1a3a', bg2: '#0b0610', desc: '大完美 +22ms · 道具 3' },
+  { id: 'c4', name: '绯焰', price: 5000, bonus: 35, items: 5,
+    hair: '#e04a3a', skin: '#ffe4d0', eye: '#ff9a3c', cloth: '#3a1512', cloth2: '#6a2018',
+    bg1: '#3a1512', bg2: '#100604', desc: '大完美 +35ms · 道具 5' },
+];
+const CHAR_MAP = {};
+CHARACTERS.forEach(c => CHAR_MAP[c.id] = c);
+
+function charArt(c) {
+  const gid = 'grad_' + c.id;
+  return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${c.bg1}"/>
+      <stop offset="100%" stop-color="${c.bg2}"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="240" fill="url(#${gid})"/>
+  <ellipse cx="100" cy="118" rx="62" ry="78" fill="${c.hair}" opacity=".95"/>
+  <path d="M38 240 C44 194 68 172 100 167 C132 172 156 194 162 240 Z" fill="${c.cloth}"/>
+  <path d="M86 168 C92 186 108 186 114 168 L100 180 Z" fill="${c.cloth2}"/>
+  <rect x="90" y="142" width="20" height="28" rx="9" fill="${c.skin}"/>
+  <ellipse cx="100" cy="110" rx="41" ry="47" fill="${c.skin}"/>
+  <ellipse cx="100" cy="150" rx="30" ry="14" fill="${c.skin}" opacity=".6"/>
+  <ellipse cx="82" cy="106" rx="8.5" ry="11" fill="${c.eye}"/>
+  <ellipse cx="118" cy="106" rx="8.5" ry="11" fill="${c.eye}"/>
+  <circle cx="85" cy="101" r="3.2" fill="#ffffff"/>
+  <circle cx="121" cy="101" r="3.2" fill="#ffffff"/>
+  <ellipse cx="82" cy="112" rx="8.5" ry="5" fill="${c.eye}" opacity=".35"/>
+  <ellipse cx="118" cy="112" rx="8.5" ry="5" fill="${c.eye}" opacity=".35"/>
+  <path d="M95 131 Q100 136 105 131" stroke="#b9806f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M56 98 C58 46 100 40 100 40 C100 40 142 46 144 98 C132 68 118 74 100 74 C82 74 68 68 56 98 Z" fill="${c.hair}"/>
+  <path d="M72 60 C80 50 96 48 100 48 C104 48 120 50 128 60" stroke="${c.hair}" stroke-width="2" fill="none" opacity=".5"/>
+  </svg>`;
+}
+
+/* ============================================================
+   曲库生成（105 首 / 15 级 · 每级 7 首）
+   ============================================================ */
+const TITLES_A = ['Neon','Frost','Velvet','Echo','Prism','Cobalt','Lunar','Aether','Violet','Static',
+                  'Halo','Onyx','Nova','Quartz','Zephyr','Sable','Cinder','Lumen','Nimbus','Pulse'];
+const TITLES_B = ['Drift','Bloom','Circuit','Requiem','Cascade','Sonata','Horizon','Ascent','Fracture',
+                  'Mirage','Elegy','Vortex','Anthem','Prelude','Reverie','Sequence','Paradox','Odyssey',
+                  'Cadence','Origin'];
+
+const SONGS = [];
+(function buildSongs() {
+  const rnd = mulberry32(20240607);
+  for (let i = 0; i < 105; i++) {
+    const level = Math.floor(i / 7) + 1;          // 1..15，每级 7 首
+    const a = TITLES_A[i % 20];
+    const b = TITLES_B[Math.floor(i / 20) % 20];
+    const bpm = Math.round(64 + level * 7 + rnd() * 12);
+    const duration = Math.round(92 + rnd() * 38); // 92~130 秒，均 > 90s
+    SONGS.push({
+      id: 's' + i, index: i,
+      title: a + ' ' + b,
+      level, bpm, duration,
+      seed: Math.floor(rnd() * 1e9),
+    });
+  }
+})();
+const SONG_MAP = {};
+SONGS.forEach(s => SONG_MAP[s.id] = s);
+
+/* ============================================================
+   谱面生成器
+   ============================================================ */
+function generateChart(song, level) {
+  const rnd = mulberry32((song.seed + level * 7919) >>> 0);
+  const beat = 60000 / song.bpm;
+  const step = beat / 4;                 // 16 分音符网格
+  const leadIn = 1800;
+  const tail = 1400;
+  const total = song.duration * 1000;
+  const playEnd = total - tail;
+
+  const nps = 1.0 + level * 0.55;        // 每秒音符数
+  const p = clamp(nps * step / 1000, 0.05, 0.9);
+
+  const notes = [];
+  let lastLane = -1;
+  let i = 0;
+
+  while (leadIn + i * step < playEnd) {
+    const t = Math.round(leadIn + i * step);
+    if (rnd() < p) {
+      let lane = Math.floor(rnd() * 4);
+      if (lane === lastLane && rnd() < 0.72) {
+        lane = (lane + 1 + Math.floor(rnd() * 3)) % 4;
+      }
+      lastLane = lane;
+
+      const lnChance = 0.018 + level * 0.008;
+      if (level >= 2 && rnd() < lnChance) {
+        const lenSteps = 2 + Math.floor(rnd() * (2 + level * 0.6));
+        const endT = Math.min(t + lenSteps * step, playEnd);
+        const hold = Math.round(endT - t);
+        if (hold >= step * 1.5) {
+          notes.push({ time: t, lane, hold });
+          i += Math.max(1, Math.round(lenSteps * 0.75));
+          continue;
+        }
+      }
+      notes.push({ time: t, lane, hold: 0 });
+    }
+    i++;
+  }
+  return notes;
+}
+
+/* 关卡专用 16 级终极谱面 */
+function generateUltimateChart(song) {
+  return generateChart(song, 16);
+}
+
+/* ============================================================
+   关卡配置（100 关）
+   ============================================================ */
+const STAGE_COUNT = 100;
+function stageSong(stage) { return SONGS[stage - 1]; }
+function stageLevel(stage) {
+  if (stage >= 100) return 16;
+  return clamp(Math.ceil(stage * 15 / 100), 1, 15);
+}
+function isRewardStage(stage) { return stage % 10 === 0; }
+function stageTagName(stage) {
+  const names = ['星陨','霜华','流萤','夜莺','烬火','沧澜','霁月','玄霄','无相','终焉'];
+  return names[Math.floor(stage / 10) - 1] || ('试炼' + stage);
+}
+function stageSkipCost(stage) {
+  return 80 + stage * 14;
+}
+
+/* ============================================================
+   评级 / 奖励 / 战力
+   ============================================================ */
+function rankOf(acs, allBig) {
+  if (allBig && acs >= 100) return 'AP';
+  if (acs >= 99.5) return 'SSS';
+  if (acs >= 97.5) return 'SS';
+  if (acs >= 95) return 'S';
+  if (acs >= 90) return 'A';
+  if (acs >= 70) return 'B';
+  if (acs >= 60) return 'C';
+  return 'D';
+}
+function coinReward(rank, level) {
+  const mult = { D: 0, C: 0, B: 1.0, A: 1.5, S: 2.0, SS: 2.5, SSS: 3.0, AP: 4.0 }[rank] || 0;
+  return Math.round(level * 10 * mult);
+}
+function powerOf(level, acs) {
+  return clamp(level * (0.4 + 0.6 * acs / 100), 0, 16);
+}
+
+/* ============================================================
+   音频引擎
+   ============================================================ */
+let AC = null;
+let noiseBuf = null;
+function getAC() {
+  if (!AC) {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    AC = new Ctor();
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+function getNoise(ctx) {
+  if (!noiseBuf) {
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuf;
+}
+
+const MUSIC_SCALE = [261.63, 293.66, 311.13, 392.00, 415.30, 466.16, 523.25];
+
+class MusicPlayer {
+  constructor(ctx, bpm, seed, volume) {
+    this.ctx = ctx;
+    this.bpm = bpm;
+    this.beat = 60 / bpm;
+    this.seed = seed;
+    this.master = ctx.createGain();
+    this.master.gain.value = volume === undefined ? 0.45 : volume;
+    this.master.connect(ctx.destination);
+    this.noise = getNoise(ctx);
+    this.startTime = 0;
+    this.bar = 0;
+    this.timer = null;
+    this.running = false;
+  }
+  start() {
+    this.startTime = this.ctx.currentTime + 0.12;
+    this.bar = 0;
+    this.running = true;
+    this.tick();
+    this.timer = setInterval(() => this.tick(), 40);
+  }
+  stop() {
+    this.running = false;
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    try { this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04); } catch (e) {}
+  }
+  tick() {
+    if (!this.running) return;
+    const now = this.ctx.currentTime;
+    const horizon = now + 0.35;
+    let guard = 0;
+    while (this.startTime + this.bar * 4 * this.beat < horizon && guard++ < 40) {
+      this.scheduleBar(this.bar);
+      this.bar++;
+    }
+  }
+  scheduleBar(b) {
+    const t0 = this.startTime + b * 4 * this.beat;
+    const r = mulberry32((this.seed + b * 131) >>> 0);
+
+    for (let i = 0; i < 4; i++) {
+      const t = t0 + i * this.beat;
+      if (i === 0 || i === 2) this.kick(t);
+      if (i === 1 || i === 3) this.snare(t);
+      this.hat(t + this.beat * 0.5);
+      if (r() < 0.55) this.hat(t + this.beat * 0.75);
+      if (r() < 0.35) this.hat(t + this.beat * 0.25);
+    }
+
+    // 低音
+    const bassRoot = MUSIC_SCALE[Math.floor(r() * 4)] / 2;
+    this.bass(t0, bassRoot);
+    this.bass(t0 + this.beat * 2, bassRoot * (r() < 0.5 ? 1 : 1.5));
+
+    // 主旋律
+    for (let i = 0; i < 8; i++) {
+      if (r() < 0.52) {
+        const t = t0 + i * this.beat / 2;
+        const f = MUSIC_SCALE[Math.floor(r() * MUSIC_SCALE.length)];
+        this.lead(t, f, this.beat / 2 * 0.85);
+      }
+    }
+  }
+  kick(t) {
+    const ctx = this.ctx;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(46, t + 0.11);
+    g.gain.setValueAtTime(0.85, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + 0.21);
+  }
+  snare(t) {
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 1900; bp.Q.value = 1.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.42, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    src.connect(bp); bp.connect(g); g.connect(this.master);
+    src.start(t); src.stop(t + 0.15);
+  }
+  hat(t) {
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 7200;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    src.connect(hp); hp.connect(g); g.connect(this.master);
+    src.start(t); src.stop(t + 0.055);
+  }
+  bass(t, freq) {
+    const ctx = this.ctx;
+    const o = ctx.createOscillator();
+    o.type = 'sawtooth'; o.frequency.value = freq;
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(900, t);
+    f.frequency.exponentialRampToValueAtTime(200, t + 0.3);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.3, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(f); f.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + 0.38);
+  }
+  lead(t, freq, dur) {
+    const ctx = this.ctx;
+    const o = ctx.createOscillator();
+    o.type = 'triangle'; o.frequency.value = freq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.17, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+}
+
+/* 打击音效 */
+const HIT_SOUNDS = {
+  click: { name: '木叩' },
+  glass: { name: '玻璃' },
+  synth: { name: '合成' },
+  wood:  { name: '木质' },
+};
+function playHitSound(kind) {
+  const ctx = getAC();
+  const t = ctx.currentTime;
+  const g = ctx.createGain();
+  g.connect(ctx.destination);
+  if (kind === 'glass') {
+    const o = ctx.createOscillator();
+    o.type = 'sine'; o.frequency.setValueAtTime(1800, t);
+    o.frequency.exponentialRampToValueAtTime(2600, t + 0.05);
+    g.gain.setValueAtTime(0.16, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g); o.start(t); o.stop(t + 0.14);
+  } else if (kind === 'synth') {
+    const o = ctx.createOscillator();
+    o.type = 'square'; o.frequency.setValueAtTime(880, t);
+    o.frequency.exponentialRampToValueAtTime(440, t + 0.04);
+    g.gain.setValueAtTime(0.09, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+    o.connect(g); o.start(t); o.stop(t + 0.09);
+  } else if (kind === 'wood') {
+    const src = ctx.createBufferSource();
+    src.buffer = getNoise(ctx);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 2.5;
+    g.gain.setValueAtTime(0.22, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    src.connect(bp); bp.connect(g); src.start(t); src.stop(t + 0.07);
+  } else {
+    const o = ctx.createOscillator();
+    o.type = 'sine'; o.frequency.setValueAtTime(1200, t);
+    o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
+    g.gain.setValueAtTime(0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g); o.start(t); o.stop(t + 0.07);
+  }
+}
+
+/* ============================================================
+   账号系统
+   ============================================================ */
+function defaultAccount(uid, pw, pid) {
+  return {
+    uid, password: hash(pw), playerId: pid,
+    createdAt: Date.now(),
+    settings: {
+      speed: 4.0,
+      offset: 0,
+      hitSound: 'click',
+      laneScale: 1.0,
+      volume: 0.55,
+    },
+    coins: 0,
+    owned: ['c0'],
+    equipped: 'c0',
+    scores: {},              // key: songId:level -> {acs,rank,power,combo,maxCombo,time}
+    stage: { current: 1, cleared: [], tags: [] },
+    stats: {
+      plays: 0, totalNotes: 0, big: 0, small: 0, great: 0, miss: 0,
+      totalPowerMax: 0, maxLevelCleared: 0, totalDuration: 0,
+    },
+    power: 0,
+  };
+}
+
+/* ============================================================
+   屏幕切换
+   ============================================================ */
+let currentScreen = 'scr-auth';
+function go(id) {
+  if (currentScreen === id) return;
+  const old = $('#' + currentScreen);
+  const neu = $('#' + id);
+  if (old) old.classList.remove('active');
+  if (neu) neu.classList.add('active');
+  currentScreen = id;
+  if (id === 'scr-home') renderHome();
+  if (id === 'scr-songs') renderSongs();
+  if (id === 'scr-rank') renderRank();
+  if (id === 'scr-shop') renderShop();
+  if (id === 'scr-profile') renderProfile();
+  if (id === 'scr-stages') renderStages();
+  if (id === 'scr-settings') renderSettings();
+}
+
+/* ============================================================
+   认证界面
+   ============================================================ */
+let authMode = 'login';
+$$('#scr-auth .tab').forEach(t => {
+  t.onclick = () => {
+    authMode = t.dataset.mode;
+    $$('#scr-auth .tab').forEach(x => x.classList.toggle('active', x === t));
+    $('#field-pid').style.display = authMode === 'register' ? 'flex' : 'none';
+    $('#btn-auth').textContent = authMode === 'register' ? '注 册 并 进 入' : '进 入';
+    $('#auth-msg').textContent = '';
+  };
+});
+
+$('#btn-auth').onclick = () => {
+  const uidv = $('#in-uid').value.trim();
+  const pw = $('#in-pw').value;
+  const pid = $('#in-pid').value.trim();
+  const msg = $('#auth-msg');
+
+  if (authMode === 'register') {
+    if (!/^\d{6,12}$/.test(uidv)) return showAuthMsg('UID 需为 6-12 位数字');
+    if (DB.accounts[uidv]) return showAuthMsg('该 UID 已被注册');
+    if (!pw || pw.length < 4) return showAuthMsg('密码至少 4 位');
+    if (!pid || pid.length < 2) return showAuthMsg('玩家 ID 至少 2 个字符');
+    if (Object.values(DB.accounts).some(a => a.playerId === pid)) return showAuthMsg('该玩家 ID 已被使用');
+
+    DB.accounts[uidv] = defaultAccount(uidv, pw, pid);
+    DB.session = uidv;
+    saveDB();
+    showAuthMsg('注册成功', true);
+    setTimeout(() => { getAC(); go('scr-home'); }, 400);
+  } else {
+    const acc = DB.accounts[uidv];
+    if (!acc) return showAuthMsg('账号不存在');
+    if (acc.password !== hash(pw)) return showAuthMsg('密码错误');
+    DB.session = uidv;
+    saveDB();
+    showAuthMsg('登录成功', true);
+    setTimeout(() => { getAC(); go('scr-home'); }, 400);
+  }
+};
+function showAuthMsg(t, ok) {
+  const m = $('#auth-msg');
+  m.textContent = t;
+  m.classList.toggle('ok', !!ok);
+}
+// 自动恢复会话
+(function restoreSession() {
+  loadDB();
+  if (DB.session && DB.accounts[DB.session]) {
+    $('#scr-auth').classList.remove('active');
+    $('#scr-home').classList.add('active');
+    currentScreen = 'scr-home';
+    renderHome();
+  }
+})();
+
+/* ============================================================
+   主页
+   ============================================================ */
+function renderHome() {
+  const a = curAcc();
+  if (!a) return;
+  $('#home-pid').textContent = a.playerId;
+  $('#home-power').textContent = fmt(a.power || 0, 2);
+  $('#home-coins').textContent = a.coins;
+  $('#home-char').textContent = CHAR_MAP[a.equipped].name;
+}
+$$('[data-go]').forEach(el => {
+  el.onclick = () => go('scr-' + el.dataset.go);
+});
+$$('[data-back]').forEach(el => {
+  el.onclick = () => go('scr-home');
+});
+
+/* ============================================================
+   曲库
+   ============================================================ */
+let songFilter = 1;
+function buildDiffTabs() {
+  const box = $('#diff-tabs');
+  box.innerHTML = '';
+  for (let i = 1; i <= 15; i++) {
+    const d = document.createElement('div');
+    d.className = 'diff-tab' + (i === songFilter ? ' active' : '');
+    d.textContent = 'LV.' + i;
+    d.onclick = () => {
+      songFilter = i;
+      $$('#diff-tabs .diff-tab').forEach(x => x.classList.toggle('active', x === d));
+      renderSongList();
+    };
+    box.appendChild(d);
+  }
+}
+function renderSongs() {
+  buildDiffTabs();
+  renderSongList();
+  $('#songs-count').textContent = SONGS.length + ' TRACKS';
+}
+function renderSongList() {
+  const a = curAcc();
+  const list = $('#song-list');
+  list.innerHTML = '';
+  const arr = SONGS.filter(s => s.level === songFilter);
+  arr.forEach((s, i) => {
+    const key = s.id + ':' + s.level;
+    const sc = a.scores[key];
+    const row = document.createElement('div');
+    row.className = 'song-row';
+    row.innerHTML = `
+      <div class="idx">${String(s.index + 1).padStart(3, '0')}</div>
+      <div class="info">
+        <div class="name">${s.title}</div>
+        <div class="meta">${s.bpm} BPM · ${s.duration}s${sc ? ' · 最佳 ' + fmt(sc.acs, 1) + '%' : ''}</div>
+      </div>
+      ${sc ? `<div class="rankchip ${sc.rank}">${sc.rank}</div>` : ''}
+      <div class="lvbadge ${s.level >= 12 ? 'hi' : ''}">${s.level}</div>
+    `;
+    row.onclick = () => startGame(s, s.level, 'free', 0);
+    list.appendChild(row);
+  });
+}
+
+/* ============================================================
+   游戏引擎
+   ============================================================ */
+const PERFECT_SMALL_WIN = 90;
+const GREAT_WIN = 150;
+
+const G = {
+  running: false,
+  song: null,
+  level: 1,
+  mode: 'free',
+  stageNum: 0,
+  chart: [],
+  state: [],
+  time: 0,
+  judgeTime: 0,
+  audioStart: 0,
+  player: null,
+  speed: 4,
+  offset: 0,
+  perfectWin: 25,
+  items: 0,
+  laneScale: 1,
+  hitSound: 'click',
+  pressed: [false, false, false, false],
+  counts: { big: 0, small: 0, great: 0, miss: 0 },
+  total: 0,
+  combo: 0,
+  maxCombo: 0,
+  itemUsed: 0,
+  raf: null,
+  floaters: [],
+  endTime: 0,
+  finished: false,
+};
+
+let canvas, cctx, DPR = 1, CW = 0, CH = 0;
+
+function initCanvas() {
+  canvas = $('#gameCanvas');
+  cctx = canvas.getContext('2d', { alpha: false });
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+}
+function resizeCanvas() {
+  if (!canvas) return;
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  CW = canvas.clientWidth;
+  CH = canvas.clientHeight;
+  canvas.width = Math.round(CW * DPR);
+  canvas.height = Math.round(CH * DPR);
+  cctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+initCanvas();
+
+function startGame(song, level, mode, stageNum) {
+  const a = curAcc();
+  if (!a) return;
+
+  const ch = CHAR_MAP[a.equipped] || CHAR_MAP.c0;
+
+  G.running = true;
+  G.finished = false;
+  G.song = song;
+  G.level = level;
+  G.mode = mode;
+  G.stageNum = stageNum;
+  G.speed = clamp(a.settings.speed, 0.5, 10);
+  G.offset = a.settings.offset || 0;
+  G.laneScale = a.settings.laneScale || 1;
+  G.hitSound = a.settings.hitSound || 'click';
+  G.perfectWin = 25 + ch.bonus;             // 最大 60
+  G.items = ch.items;
+  G.itemUsed = 0;
+  G.pressed = [false, false, false, false];
+  G.counts = { big: 0, small: 0, great: 0, miss: 0 };
+  G.combo = 0;
+  G.maxCombo = 0;
+  G.floaters = [];
+
+  G.chart = level === 16 ? generateUltimateChart(song) : generateChart(song, level);
+  G.state = G.chart.map(n => ({
+    time: n.time, lane: n.lane, hold: n.hold,
+    judged: false, registered: false, result: null,
+    holding: false, holdEnd: 0,
+  }));
+  G.total = G.state.length;
+  G.endTime = song.duration * 1000;
+
+  $('#hud-title').textContent = song.title;
+  $('#hud-lv').textContent = 'LV.' + level;
+  $('#hud-score').textContent = '0';
+  $('#hud-combo').textContent = '';
+  $('#progress-line').style.width = '0%';
+
+  go('scr-game');
+  resizeCanvas();
+
+  const ctx = getAC();
+  G.player = new MusicPlayer(ctx, song.bpm, song.seed, a.settings.volume);
+  G.player.start();
+  G.audioStart = G.player.startTime;
+  G.time = 0;
+  G.judgeTime = 0;
+
+  G.raf = requestAnimationFrame(gameLoop);
+}
+
+function gameLoop() {
+  if (!G.running) return;
+  G.raf = requestAnimationFrame(gameLoop);
+
+  const ctx = getAC();
+  const t = (ctx.currentTime - G.audioStart) * 1000;
+  G.time = t;
+  G.judgeTime = t - G.offset;
+
+  updateGame();
+  renderGame();
+
+  // HUD
+  const pct = clamp(t / G.endTime * 100, 0, 100);
+  $('#progress-line').style.width = pct + '%';
+  const remain = Math.max(0, Math.ceil((G.endTime - t) / 1000));
+  $('#hud-time').textContent = remain + 's';
+
+  if (t > G.endTime + 600 && !G.finished) {
+    finishGame();
+  }
+}
+
+/* ---------- 判定 ---------- */
+function registerResult(n, res) {
+  if (n.registered) return;
+  n.registered = true;
+
+  if ((res === 'great' || res === 'miss') && G.items > 0) {
+    G.items--;
+    G.itemUsed++;
+    res = 'small';
+  }
+
+  G.counts[res]++;
+  if (res === 'miss') {
+    G.combo = 0;
+  } else {
+    G.combo++;
+    if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+  }
+
+  if (res !== 'miss') playHitSound(G.hitSound);
+
+  const label = res === 'big' ? 'PERFECT' : res === 'small' ? 'GREAT+' : res === 'great' ? 'GREAT' : 'MISS';
+  G.floaters.push({ t: G.time, lane: n.lane, label, res });
+  if (G.floaters.length > 24) G.floaters.shift();
+
+  updateHud();
+}
+
+function updateHud() {
+  const c = G.counts;
+  const done = c.big + c.small + c.great + c.miss;
+  const acs = done > 0 ? (c.big * 1.0 + c.small * 0.98 + c.great * 0.6) / done * 100 : 100;
+  $('#hud-score').textContent = fmt(acs, 2) + '%';
+  $('#hud-combo').textContent = G.combo >= 3 ? G.combo : '';
+}
+
+function updateGame() {
+  const jt = G.judgeTime;
+
+  // 漏判
+  for (let i = 0; i < G.state.length; i++) {
+    const n = G.state[i];
+    if (n.judged) continue;
+    if (jt - n.time > GREAT_WIN) {
+      n.judged = true;
+      n.result = 'miss';
+      registerResult(n, 'miss');
+    } else break;
+  }
+
+  // 长按音符结束
+  for (let i = 0; i < G.state.length; i++) {
+    const n = G.state[i];
+    if (n.holding && G.time >= n.holdEnd) {
+      n.holding = false;
+      registerResult(n, n.result || 'miss');
+    }
+  }
+}
+
+function pressLane(lane) {
+  if (!G.running) return;
+  G.pressed[lane] = true;
+
+  const jt = G.judgeTime;
+  let idx = -1, bestD = Infinity;
+  for (let i = 0; i < G.state.length; i++) {
+    const n = G.state[i];
+    if (n.lane !== lane || n.judged) continue;
+    if (n.time - jt > GREAT_WIN) break;
+    const d = Math.abs(n.time - jt);
+    if (d < bestD) { bestD = d; idx = i; }
+  }
+
+  if (idx >= 0 && bestD <= GREAT_WIN) {
+    const n = G.state[idx];
+    let res;
+    if (bestD <= G.perfectWin) res = 'big';
+    else if (bestD <= PERFECT_SMALL_WIN) res = 'small';
+    else res = 'great';
+
+    n.judged = true;
+    n.result = res;
+
+    if (n.hold > 0) {
+      n.holding = true;
+      n.holdEnd = n.time + n.hold;
+    } else {
+      registerResult(n, res);
+    }
+  }
+}
+
+function releaseLane(lane) {
+  G.pressed[lane] = false;
+  if (!G.running) return;
+  for (let i = 0; i < G.state.length; i++) {
+    const n = G.state[i];
+    if (n.holding && n.lane === lane) {
+      if (G.time < n.holdEnd - 60) n.result = 'miss';
+      n.holding = false;
+      registerResult(n, n.result || 'miss');
+      break;
+    }
+  }
+}
+
+/* ---------- 渲染 ---------- */
+function renderGame() {
+  const W = CW, H = CH;
+  cctx.fillStyle = '#08080a';
+  cctx.fillRect(0, 0, W, H);
+
+  const laneAreaW = Math.min(W * 0.92, 460 * G.laneScale);
+  const laneW = laneAreaW / 4;
+  const x0 = (W - laneAreaW) / 2;
+  const trackH = H * 0.76;
+  const hitY = H * 0.82;
+
+  // 轨道背景
+  for (let i = 0; i < 4; i++) {
+    cctx.fillStyle = (i % 2 === 0) ? '#0b0b0e' : '#0d0d11';
+    cctx.fillRect(x0 + i * laneW, 0, laneW, H);
+  }
+  // 分隔线
+  cctx.strokeStyle = '#17171c';
+  cctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    cctx.beginPath();
+    cctx.moveTo(x0 + i * laneW, 0);
+    cctx.lineTo(x0 + i * laneW, H);
+    cctx.stroke();
+  }
+
+  // 判定线
+  cctx.strokeStyle = '#ffffff';
+  cctx.lineWidth = 2;
+  cctx.beginPath();
+  cctx.moveTo(x0, hitY);
+  cctx.lineTo(x0 + laneAreaW, hitY);
+  cctx.stroke();
+
+  // 判定光晕
+  for (let i = 0; i < 4; i++) {
+    if (G.pressed[i]) {
+      const grd = cctx.createLinearGradient(0, hitY - 40, 0, hitY + 20);
+      grd.addColorStop(0, 'rgba(255,255,255,0)');
+      grd.addColorStop(1, 'rgba(255,255,255,0.18)');
+      cctx.fillStyle = grd;
+      cctx.fillRect(x0 + i * laneW, hitY - 40, laneW, 60);
+    }
+  }
+
+  const fallTime = 2000 / G.speed;
+  const pxPerMs = trackH / fallTime;
+  const nw = laneW * 0.8;
+  const pad = (laneW - nw) / 2;
+  const headH = 14;
+
+  for (let i = 0; i < G.state.length; i++) {
+    const n = G.state[i];
+    if (n.registered) continue;
+
+    const y = hitY - (n.time - G.time) * pxPerMs;
+    if (y < -H && n.hold === 0) continue;
+    if (y > H + 200) continue;
+
+    const nx = x0 + n.lane * laneW + pad;
+
+    // 长条
+    if (n.hold > 0) {
+      const hlen = n.hold * pxPerMs * G.laneScale;
+      const tailY = y + hlen;
+
+      cctx.fillStyle = n.holding ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.16)';
+      cctx.fillRect(nx, Math.max(y, -40), nw, Math.max(0, tailY - Math.max(y, -40)));
+
+      // 尾部
+      cctx.fillStyle = n.judged ? 'rgba(255,255,255,0.3)' : '#cfcfd8';
+      cctx.fillRect(nx, tailY - 6, nw, 8);
+    }
+
+    // 头部
+    if (y > -60 && y < H + 40) {
+      cctx.fillStyle = n.judged ? 'rgba(255,255,255,0.3)' : '#ffffff';
+      roundRect(cctx, nx, y - headH / 2, nw, headH, 5);
+      cctx.fill();
+    }
+  }
+
+  // 判定飘字
+  const now = G.time;
+  G.floaters = G.floaters.filter(f => now - f.t < 700);
+  for (const f of G.floaters) {
+    const age = (now - f.t) / 700;
+    const alpha = 1 - age;
+    const fy = hitY - 46 - age * 40;
+    const fx = x0 + f.lane * laneW + laneW / 2;
+    cctx.globalAlpha = alpha;
+    cctx.fillStyle = f.res === 'miss' ? '#666' : f.res === 'great' ? '#b0b0bb' : '#ffffff';
+    cctx.font = '700 14px -apple-system, sans-serif';
+    cctx.textAlign = 'center';
+    cctx.fillText(f.label, fx, fy);
+    cctx.globalAlpha = 1;
+  }
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* ---------- 输入 ---------- */
+function laneFromX(clientX) {
+  const W = CW;
+  const laneAreaW = Math.min(W * 0.92, 460 * G.laneScale);
+  const laneW = laneAreaW / 4;
+  const x0 = (W - laneAreaW) / 2;
+  const rel = clientX - x0;
+  if (rel < 0) return 0;
+  if (rel >= laneAreaW) return 3;
+  return clamp(Math.floor(rel / laneW), 0, 3);
+}
+
+const pointerMap = new Map(); // pointerId -> lane
+
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const lane = laneFromX(e.clientX);
+  pointerMap.set(e.pointerId, lane);
+  pressLane(lane);
+}, { passive: false });
+
+function handlePointerUp(e) {
+  const lane = pointerMap.get(e.pointerId);
+  if (lane !== undefined) {
+    pointerMap.delete(e.pointerId);
+    releaseLane(lane);
+  }
+}
+canvas.addEventListener('pointerup', handlePointerUp);
+canvas.addEventListener('pointercancel', handlePointerUp);
+canvas.addEventListener('pointerleave', handlePointerUp);
+
+// 键盘
+const KEYMAP = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3 };
+const keyDown = {};
+window.addEventListener('keydown', e => {
+  if (currentScreen !== 'scr-game') return;
+  const lane = KEYMAP[e.code];
+  if (lane !== undefined && !keyDown[e.code]) {
+    keyDown[e.code] = true;
+    pressLane(lane);
+    e.preventDefault();
+  }
+});
+window.addEventListener('keyup', e => {
+  const lane = KEYMAP[e.code];
+  if (lane !== undefined && keyDown[e.code]) {
+    keyDown[e.code] = false;
+    releaseLane(lane);
+  }
+});
+
+/* ---------- 暂停 / 结束 ---------- */
+$('#btn-pause').onclick = () => {
+  if (!G.running) return;
+  modal('暂停', '当前进度会保留，离开将不会结算成绩。', [
+    { label: '继续', primary: true },
+    { label: '退出', fn: () => abortGame() },
+  ]);
+};
+
+function abortGame() {
+  G.running = false;
+  if (G.raf) cancelAnimationFrame(G.raf);
+  if (G.player) { G.player.stop(); G.player = null; }
+  G.state.forEach(n => { n.registered = true; });
+  go('scr-home');
+}
+
+function finishGame() {
+  G.finished = true;
+  G.running = false;
+  if (G.raf) cancelAnimationFrame(G.raf);
+  if (G.player) { G.player.stop(); G.player = null; }
+
+  const a = curAcc();
+  const c = G.counts;
+  const total = G.total || 1;
+
+  const acs = (c.big * 1.0 + c.small * 0.98 + c.great * 0.6) / total * 100;
+  const allBig = (c.big === total);
+  const rank = rankOf(acs, allBig);
+  const coins = coinReward(rank, G.level);
+  const power = powerOf(G.level, acs);
+
+  // 存档
+  a.stats.plays++;
+  a.stats.totalNotes += total;
+  a.stats.big += c.big;
+  a.stats.small += c.small;
+  a.stats.great += c.great;
+  a.stats.miss += c.miss;
+  a.stats.totalDuration += G.song.duration;
+  a.coins += coins;
+  if (power > (a.power || 0)) a.power = power;
+  if (G.level > a.stats.maxLevelCleared && acs >= 60) a.stats.maxLevelCleared = G.level;
+
+  const key = G.song.id + ':' + G.level;
+  const prev = a.scores[key];
+  if (!prev || acs > prev.acs) {
+    a.scores[key] = {
+      acs, rank, power,
+      combo: c.big + c.small + c.great,
+      maxCombo: G.maxCombo,
+      itemUsed: G.itemUsed,
+      time: Date.now(),
+    };
+  }
+
+  // 闯关进度
+  let stageCleared = false;
+  if (G.mode === 'stage' && G.stageNum > 0) {
+    if (acs >= 60) {
+      if (!a.stage.cleared.includes(G.stageNum)) {
+        a.stage.cleared.push(G.stageNum);
+        stageCleared = true;
+      }
+      if (a.stage.current < G.stageNum + 1 && G.stageNum < 100) {
+        a.stage.current = G.stageNum + 1;
+      }
+      // 奖励关标签
+      if (isRewardStage(G.stageNum)) {
+        const tag = stageTagName(G.stageNum);
+        if (!a.stage.tags.includes(tag)) {
+          a.stage.tags.push(tag);
+          toast('获得标签：' + tag);
+        }
+      }
+    }
+  }
+
+  ensureSave();
+  renderResult(acs, rank, coins, power, c, total, stageCleared);
+  go('scr-result');
+}
+
+/* ============================================================
+   结算界面
+   ============================================================ */
+function renderResult(acs, rank, coins, power, c, total, stageCleared) {
+  const body = $('#result-body');
+  const pctBig = c.big / total * 100;
+  const pctSmall = c.small / total * 100;
+  const pctGreat = c.great / total * 100;
+  const pctMiss = c.miss / total * 100;
+
+  body.innerHTML = `
+    <div class="result-hero">
+      <div class="result-rank">${rank}</div>
+      <div class="result-acs">${fmt(acs, 2)}%</div>
+      <div class="result-song">${G.song.title} · LV.${G.level}${G.mode === 'stage' ? ' · 第 ' + G.stageNum + ' 关' : ''}</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="k">最大连击</div>
+        <div class="v">${G.maxCombo}</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">战力</div>
+        <div class="v">${fmt(power, 2)}</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">璀璨币</div>
+        <div class="v">+${coins}</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">道具消耗</div>
+        <div class="v">${G.itemUsed}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">判定分布</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px;">
+        <div><span style="color:#fff;font-weight:700;">${c.big}</span> <span style="color:#666;">大完美</span></div>
+        <div><span style="color:#c0c0cc;font-weight:700;">${c.small}</span> <span style="color:#666;">小完美</span></div>
+        <div><span style="color:#7a7a86;font-weight:700;">${c.great}</span> <span style="color:#666;">GREAT</span></div>
+        <div><span style="color:#44444c;font-weight:700;">${c.miss}</span> <span style="color:#666;">MISS</span></div>
+      </div>
+      <div class="judge-bar">
+        <i class="jb-big" style="width:${pctBig}%"></i>
+        <i class="jb-small" style="width:${pctSmall}%"></i>
+        <i class="jb-great" style="width:${pctGreat}%"></i>
+        <i class="jb-miss" style="width:${pctMiss}%"></i>
+      </div>
+      <div style="font-size:11px;color:#55555f;margin-top:10px;letter-spacing:.06em;">
+        总音符 ${total}${stageCleared ? ' · 关卡已通关' : ''}
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn" id="res-again" style="flex:1;">再来一次</button>
+      <button class="btn primary" id="res-home" style="flex:1;">返回主页</button>
+    </div>
+  `;
+
+  $('#res-again').onclick = () => {
+    const s = G.song, lv = G.level, m = G.mode, sn = G.stageNum;
+    startGame(s, lv, m, sn);
+  };
+  $('#res-home').onclick = () => go('scr-home');
+}
+
+/* ============================================================
+   排行榜
+   ============================================================ */
+let rankTab = 'power';
+function deviceClass() {
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua)) return 'iOS 设备';
+  if (/Android/.test(ua)) return 'Android 设备';
+  if (/Macintosh/.test(ua)) return 'macOS 设备';
+  if (/Windows/.test(ua)) return 'Windows 设备';
+  return '其他设备';
+}
+const DEVICE_TAG = deviceClass();
+
+function buildRankTabs() {
+  const box = $('#rank-tabs');
+  box.innerHTML = '';
+  const tabs = [
+    { k: 'power', n: '战力榜' },
+    { k: 'acs', n: 'ACS 榜' },
+    { k: 'stage', n: '闯关榜' },
+  ];
+  tabs.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'diff-tab' + (rankTab === t.k ? ' active' : '');
+    d.textContent = t.n;
+    d.onclick = () => { rankTab = t.k; renderRank(); };
+    box.appendChild(d);
+  });
+}
+function renderRank() {
+  buildRankTabs();
+  const list = $('#rank-list');
+  list.innerHTML = '';
+  const rows = [];
+
+  for (const uid in DB.accounts) {
+    const a = DB.accounts[uid];
+    if (rankTab === 'power') {
+      rows.push({
+        uid, name: a.playerId,
+        val: a.power || 0,
+        sub: '战力',
+        tags: a.stage.tags || [],
+        device: DEVICE_TAG,
+      });
+    } else if (rankTab === 'acs') {
+      let best = 0, bestKey = null;
+      for (const k in a.scores) {
+        if (a.scores[k].acs > best) { best = a.scores[k].acs; bestKey = k; }
+      }
+      if (bestKey) {
+        const [sid, lv] = bestKey.split(':');
+        const s = SONG_MAP[sid];
+        rows.push({
+          uid, name: a.playerId,
+          val: best,
+          sub: (s ? s.title : sid) + ' · LV.' + lv,
+          tags: a.stage.tags || [],
+          device: DEVICE_TAG,
+        });
+      }
+    } else {
+      rows.push({
+        uid, name: a.playerId,
+        val: a.stage.cleared.length,
+        sub: '已通关卡数',
+        tags: a.stage.tags || [],
+        device: DEVICE_TAG,
+      });
+    }
+  }
+
+  rows.sort((x, y) => y.val - x.val);
+
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty">暂无记录</div>';
+    return;
+  }
+
+  rows.slice(0, 100).forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'lb-row' + (i === 0 ? ' top1' : '');
+    div.style.animationDelay = (i * 24) + 'ms';
+    const isPower = rankTab === 'power';
+    div.innerHTML = `
+      <div class="pos">${i + 1}</div>
+      <div class="who">
+        <div class="n">${escapeHtml(r.name)}</div>
+        <div class="m">${r.sub} · ${r.device}</div>
+        ${r.tags.length ? `<div class="tagline">${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="val">
+        <div class="a">${isPower ? fmt(r.val, 2) : fmt(r.val, 2) + (rankTab === 'acs' ? '%' : '')}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+/* ============================================================
+   商城
+   ============================================================ */
+function renderShop() {
+  const a = curAcc();
+  $('#shop-coins').textContent = a.coins + ' 璀璨币';
+  const grid = $('#shop-grid');
+  grid.innerHTML = '';
+
+  CHARACTERS.forEach(c => {
+    const owned = a.owned.includes(c.id);
+    const equipped = a.equipped === c.id;
+    const card = document.createElement('div');
+    card.className = 'shop-card' + (owned ? ' owned' : '') + (equipped ? ' equipped' : '');
+    card.innerHTML = `
+      ${equipped ? '<div class="equip-badge">使用中</div>' : ''}
+      <div class="shop-art">${charArt(c)}</div>
+      <div class="shop-info">
+        <div class="nm">${c.name}</div>
+        <div class="pr">${owned ? '已拥有' : c.price + ' 璀璨币'}</div>
+        <div class="st">${c.desc}</div>
+      </div>
+    `;
+    card.onclick = () => {
+      if (owned) {
+        if (equipped) return toast('该角色已在使用中');
+        a.equipped = c.id;
+        ensureSave();
+        toast('已切换至 ' + c.name);
+        renderShop();
+      } else {
+        if (a.coins < c.price) return toast('璀璨币不足');
+        modal('购买角色', `确认花费 <b>${c.price}</b> 璀璨币购买「${c.name}」？`, [
+          { label: '取消' },
+          { label: '确认购买', primary: true, fn: () => {
+            a.coins -= c.price;
+            a.owned.push(c.id);
+            a.equipped = c.id;
+            ensureSave();
+            toast('购买成功：' + c.name);
+            renderShop();
+          }},
+        ]);
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================================
+   个人主页（五边形实力图）
+   ============================================================ */
+function computeRadar(a) {
+  const s = a.stats;
+  const plays = Math.max(1, s.plays);
+
+  // 准确度
+  const totalNotes = Math.max(1, s.totalNotes);
+  const accScore = (s.big * 1.0 + s.small * 0.98 + s.great * 0.6) / totalNotes * 100;
+
+  // 速度：最高通关难度
+  const speedScore = clamp(s.maxLevelCleared / 16 * 100, 0, 100);
+
+  // 稳定度：最大连击占比
+  let maxComboRatio = 0;
+  let cnt = 0;
+  for (const k in a.scores) {
+    const sc = a.scores[k];
+    maxComboRatio += sc.maxCombo / Math.max(1, sc.combo + 1);
+    cnt++;
+  }
+  const stableScore = cnt > 0 ? clamp(maxComboRatio / cnt * 100, 0, 100) : 0;
+
+  // 耐力：累计时长
+  const staminaScore = clamp(s.totalDuration / 1800 * 100, 0, 100);
+
+  // 技巧：高难度通关数
+  let hardClears = 0;
+  for (const k in a.scores) {
+    const lv = parseInt(k.split(':')[1], 10);
+    if (lv >= 12 && a.scores[k].acs >= 60) hardClears++;
+  }
+  const techScore = clamp(hardClears / 15 * 100, 0, 100);
+
+  return [
+    { name: '准确', v: clamp(accScore, 0, 100) },
+    { name: '速度', v: speedScore },
+    { name: '稳定', v: stableScore },
+    { name: '耐力', v: staminaScore },
+    { name: '技巧', v: techScore },
+  ];
+}
+
+function radarSVG(data, size) {
+  const R = size * 0.36;
+  const cx = size / 2, cy = size / 2;
+  const n = data.length;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+
+  let grid = '';
+  for (let ring = 1; ring <= 4; ring++) {
+    const rr = R * ring / 4;
+    let pts = [];
+    for (let i = 0; i < n; i++) {
+      pts.push((cx + Math.cos(ang(i)) * rr).toFixed(1) + ',' + (cy + Math.sin(ang(i)) * rr).toFixed(1));
+    }
+    grid += `<polygon points="${pts.join(' ')}" fill="none" stroke="#1e1e24" stroke-width="1"/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    grid += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang(i)) * R).toFixed(1)}" y2="${(cy + Math.sin(ang(i)) * R).toFixed(1)}" stroke="#1e1e24" stroke-width="1"/>`;
+  }
+
+  let pts = [];
+  for (let i = 0; i < n; i++) {
+    const rr = R * clamp(data[i].v, 0, 100) / 100;
+    pts.push((cx + Math.cos(ang(i)) * rr).toFixed(1) + ',' + (cy + Math.sin(ang(i)) * rr).toFixed(1));
+  }
+
+  let labels = '';
+  for (let i = 0; i < n; i++) {
+    const lx = cx + Math.cos(ang(i)) * (R + 22);
+    const ly = cy + Math.sin(ang(i)) * (R + 22);
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="#666" font-family="-apple-system,sans-serif">${data[i].name}</text>`;
+  }
+
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+    ${grid}
+    <polygon points="${pts.join(' ')}" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    ${data.map((d, i) => {
+      const rr = R * clamp(d.v, 0, 100) / 100;
+      return `<circle cx="${(cx + Math.cos(ang(i)) * rr).toFixed(1)}" cy="${(cy + Math.sin(ang(i)) * rr).toFixed(1)}" r="3" fill="#fff"/>`;
+    }).join('')}
+    ${labels}
+  </svg>`;
+}
+
+function renderProfile() {
+  const a = curAcc();
+  const radar = computeRadar(a);
+  const ch = CHAR_MAP[a.equipped];
+  const body = $('#profile-body');
+
+  const playedCount = Object.keys(a.scores).length;
+
+  body.innerHTML = `
+    <div class="profile-head">
+      <div class="avatar">${charArt(ch)}</div>
+      <div>
+        <div class="pn">${escapeHtml(a.playerId)}</div>
+        <div class="pu">UID ${a.uid} · ${DEVICE_TAG}</div>
+      </div>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:14px;">
+      <div class="stat-box"><div class="k">战力</div><div class="v">${fmt(a.power || 0, 2)}</div></div>
+      <div class="stat-box"><div class="k">璀璨币</div><div class="v">${a.coins}</div></div>
+      <div class="stat-box"><div class="k">游玩次数</div><div class="v">${a.stats.plays}</div></div>
+      <div class="stat-box"><div class="k">已通关卡</div><div class="v">${a.stage.cleared.length}</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">五边形实力图</div>
+      <div class="radar-wrap">${radarSVG(radar, 260)}</div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#5a5a63;margin-top:6px;">
+        ${radar.map(r => `<div style="text-align:center;flex:1;"><div style="color:#aaa;font-weight:700;">${fmt(r.v, 0)}</div><div>${r.name}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="label">已获得标签</div>
+      ${a.stage.tags.length
+        ? `<div class="tagline">${a.stage.tags.map(t => `<span class="tag" style="font-size:11px;padding:5px 10px;">${escapeHtml(t)}</span>`).join('')}</div>`
+        : '<div style="font-size:12px;color:#3a3a42;letter-spacing:.05em;">通关奖励关可解锁标签</div>'}
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="label">游玩统计</div>
+      <div style="font-size:12px;color:#8a8a94;line-height:2.1;letter-spacing:.03em;">
+        已游玩曲目：${playedCount} 张<br>
+        累计音符：${a.stats.totalNotes}<br>
+        大完美 ${a.stats.big} · 小完美 ${a.stats.small} · GREAT ${a.stats.great} · MISS ${a.stats.miss}<br>
+        累计时长：${Math.floor(a.stats.totalDuration / 60)} 分 ${a.stats.totalDuration % 60} 秒
+      </div>
+    </div>
+
+    <button class="btn ghost" id="btn-logout" style="margin-top:16px;">退出登录</button>
+  `;
+
+  $('#btn-logout').onclick = () => {
+    modal('退出登录', '确认要退出当前账号吗？进度已实时保存。', [
+      { label: '取消' },
+      { label: '退出', primary: true, fn: () => {
+        DB.session = null;
+        ensureSave();
+        $('#scr-profile').classList.remove('active');
+        $('#scr-auth').classList.add('active');
+        currentScreen = 'scr-auth';
+        $('#in-pw').value = '';
+      }},
+    ]);
+  };
+}
+
+/* ============================================================
+   闯关模式
+   ============================================================ */
+function renderStages() {
+  const a = curAcc();
+  const list = $('#stage-list');
+  list.innerHTML = '';
+  $('#stage-progress').textContent = a.stage.cleared.length + ' / 100';
+
+  for (let st = 1; st <= STAGE_COUNT; st++) {
+    const cleared = a.stage.cleared.includes(st);
+    const current = a.stage.current === st;
+    const locked = st > a.stage.current && !cleared;
+    const reward = isRewardStage(st);
+    const song = stageSong(st);
+    const lv = stageLevel(st);
+    const skipCost = stageSkipCost(st);
+
+    const row = document.createElement('div');
+    row.className = 'stage-row' +
+      (cleared ? ' cleared' : '') +
+      (current ? ' current' : '') +
+      (locked ? ' locked' : '') +
+      (reward ? ' reward' : '');
+
+    row.innerHTML = `
+      <div class="sn">${String(st).padStart(3, '0')}</div>
+      <div class="si">
+        <div class="t">${song.title}${reward ? ' · 奖励关' : ''}${st === 100 ? ' · 终极关' : ''}</div>
+        <div class="m">LV.${lv}${cleared ? ' · 已通关' : locked ? ' · 未解锁' : ' · 可挑战'}${reward && cleared ? ' · 标签：' + stageTagName(st) : ''}</div>
+      </div>
+      <div class="act">
+        ${locked && !reward ? `<button class="btn sm" data-skip="${st}">跳过 ${skipCost}</button>` : ''}
+        ${!locked ? `<button class="btn sm primary" data-play="${st}">挑战</button>` : ''}
+      </div>
+    `;
+    list.appendChild(row);
+  }
+
+  // 绑定事件
+  $$('[data-play]', list).forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const st = parseInt(btn.dataset.play, 10);
+      const song = stageSong(st);
+      const lv = stageLevel(st);
+      startGame(song, lv, 'stage', st);
+    };
+  });
+  $$('[data-skip]', list).forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const st = parseInt(btn.dataset.skip, 10);
+      const cost = stageSkipCost(st);
+      if (a.coins < cost) return toast('璀璨币不足');
+      modal('跳过关卡', `确认花费 <b>${cost}</b> 璀璨币跳至第 ${st} 关？奖励关不可跳过。`, [
+        { label: '取消' },
+        { label: '确认跳过', primary: true, fn: () => {
+          a.coins -= cost;
+          a.stage.cleared.push(st);
+          if (a.stage.current < st + 1 && st < 100) a.stage.current = st + 1;
+          ensureSave();
+          toast('已跳过第 ' + st + ' 关');
+          renderStages();
+        }},
+      ]);
+    };
+  });
+}
+
+/* ============================================================
+   设置
+   ============================================================ */
+function renderSettings() {
+  const a = curAcc();
+  const s = a.settings;
+  const body = $('#settings-body');
+
+  body.innerHTML = `
+    <div class="card">
+      <div class="set-row">
+        <div>
+          <div class="sl">流速</div>
+          <div class="sd">0.5 - 10.0</div>
+        </div>
+        <div class="sr">
+          <input type="range" id="set-speed" min="0.5" max="10" step="0.1" value="${s.speed}">
+          <div class="val" id="val-speed">${fmt(s.speed, 1)}</div>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <div>
+          <div class="sl">延迟调节</div>
+          <div class="sd">-200ms ~ +200ms</div>
+        </div>
+        <div class="sr">
+          <input type="range" id="set-offset" min="-200" max="200" step="1" value="${s.offset}">
+          <div class="val" id="val-offset">${s.offset}ms</div>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <div>
+          <div class="sl">轨道可视化</div>
+          <div class="sd">影响轨道宽度与音符长短</div>
+        </div>
+        <div class="sr">
+          <input type="range" id="set-lane" min="0.6" max="1.6" step="0.05" value="${s.laneScale}">
+          <div class="val" id="val-lane">${fmt(s.laneScale, 2)}</div>
+        </div>
+      </div>
+
+      <div class="set-row">
+        <div>
+          <div class="sl">音量</div>
+          <div class="sd">0 - 100</div>
+        </div>
+        <div class="sr">
+          <input type="range" id="set-vol" min="0" max="1" step="0.05" value="${s.volume}">
+          <div class="val" id="val-vol">${Math.round(s.volume * 100)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="label">打击音效</div>
+      <select id="set-hitsound">
+        ${Object.keys(HIT_SOUNDS).map(k =>
+          `<option value="${k}" ${s.hitSound === k ? 'selected' : ''}>${HIT_SOUNDS[k].name}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="label">显示</div>
+      <div style="font-size:12px;color:#8a8a94;line-height:2;letter-spacing:.03em;">
+        分辨率：${window.screen.width} × ${window.screen.height} @${Math.round(window.devicePixelRatio * 100)}%<br>
+        渲染：requestAnimationFrame · 支持 120Hz<br>
+        设备：${DEVICE_TAG}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="label">账号</div>
+      <div style="font-size:12px;color:#8a8a94;line-height:2;letter-spacing:.03em;">
+        UID：${a.uid}<br>
+        玩家 ID：${escapeHtml(a.playerId)}
+      </div>
+    </div>
+  `;
+
+  const bind = (id, key, fmtFn, suffix) => {
+    const el = $('#' + id);
+    const label = $('#val-' + id.split('-')[1]);
+    el.oninput = () => {
+      const v = parseFloat(el.value);
+      a.settings[key] = v;
+      label.textContent = fmtFn(v) + (suffix || '');
+      ensureSave();
+    };
+  };
+  bind('set-speed', 'speed', v => fmt(v, 1));
+  bind('set-offset', 'offset', v => v, 'ms');
+  bind('set-lane', 'laneScale', v => fmt(v, 2));
+  bind('set-vol', 'volume', v => Math.round(v * 100));
+
+  $('#set-hitsound').onchange = e => {
+    a.settings.hitSound = e.target.value;
+    ensureSave();
+    playHitSound(e.target.value);
+  };
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+document.addEventListener('touchmove', e => {
+  if (currentScreen === 'scr-game') e.preventDefault();
+}, { passive: false });
+
+// 防止双击缩放
+let lastTouch = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouch < 300) e.preventDefault();
+  lastTouch = now;
+}, { passive: false });
+
+// 页面隐藏时保存
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) ensureSave();
+});
+window.addEventListener('beforeunload', ensureSave);
+
+// 初始化已完成：如果登录会话恢复后没有显示主页，则确保渲染
+if (currentScreen === 'scr-home') renderHome();
 </script>
-</body></html>
+</body>
+</html>
