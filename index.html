@@ -5,21 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>RHYTHM 4K</title>
+<meta name="theme-color" content="#08080a">
+<title>RHYTHM 4K v2.0</title>
 <style>
+:root{
+  /* iPhone 16 Pro Max 异形屏适配：灵动岛约 59pt，底部 Home 条 34pt */
+  --safe-top: max(env(safe-area-inset-top, 0px), 58px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 26px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --screen-radius: 46px;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{
   margin:0;padding:0;height:100%;background:#08080a;color:#f2f2f2;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
   overflow:hidden;user-select:none;-webkit-user-select:none;
   -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+  touch-action:manipulation;
 }
-#app{position:fixed;inset:0;display:flex;flex-direction:column;}
+#app{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  background:#08080a;
+  /* 异形屏圆角内收保护 */
+  border-radius:var(--screen-radius);
+  overflow:hidden;
+}
 
 /* ============ 通用 ============ */
 .screen{
   position:absolute;inset:0;display:flex;flex-direction:column;
-  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  padding-top:var(--safe-top);
+  padding-bottom:var(--safe-bottom);
+  padding-left:var(--safe-left);
+  padding-right:var(--safe-right);
   opacity:0;pointer-events:none;transform:translateY(14px) scale(.995);
   transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);
   background:#08080a;overflow:hidden;
@@ -28,19 +49,23 @@ html,body{
 
 .topbar{
   display:flex;align-items:center;gap:12px;
-  padding:14px 18px 10px;border-bottom:1px solid #17171b;flex-shrink:0;
+  padding:12px 18px 10px;border-bottom:1px solid #17171b;flex-shrink:0;
 }
 .topbar h1{font-size:16px;font-weight:600;letter-spacing:.08em;margin:0;flex:1;}
 .topbar .sub{font-size:11px;color:#666;letter-spacing:.1em;}
 
 .iconbtn{
-  width:34px;height:34px;border-radius:10px;border:1px solid #232328;
+  width:36px;height:36px;border-radius:11px;border:1px solid #232328;
   background:#101013;color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:13px;transition:.15s;
+  font-size:14px;transition:.15s;flex-shrink:0;
 }
 .iconbtn:active{background:#1c1c22;transform:scale(.94);}
 
-.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 18px 90px;-webkit-overflow-scrolling:touch;}
+.content{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 18px calc(var(--safe-bottom) + 50px);
+  -webkit-overflow-scrolling:touch;
+}
 .content::-webkit-scrollbar{width:0;}
 
 .btn{
@@ -48,13 +73,13 @@ html,body{
   padding:13px 18px;font-size:14px;font-weight:500;letter-spacing:.04em;
   transition:background .15s,transform .1s,border-color .15s;
   display:flex;align-items:center;justify-content:center;gap:8px;
-  font-family:inherit;
+  font-family:inherit;cursor:pointer;
 }
 .btn:active{transform:scale(.97);background:#1a1a20;}
 .btn.primary{background:#fff;color:#000;border-color:#fff;}
 .btn.primary:active{background:#d8d8d8;}
 .btn.ghost{background:transparent;border-color:#2a2a30;}
-.btn.sm{padding:9px 14px;font-size:12px;border-radius:10px;}
+.btn.sm{padding:8px 13px;font-size:12px;border-radius:9px;}
 .btn:disabled{opacity:.32;pointer-events:none;}
 
 input,select{
@@ -64,15 +89,16 @@ input,select{
 }
 input:focus,select:focus{border-color:#555;}
 input::placeholder{color:#444;}
-select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-gradient(135deg,#666 50%,transparent 50%);
+select{
+  background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-gradient(135deg,#666 50%,transparent 50%);
   background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px;}
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px;
+}
 
 .card{
   border:1px solid #1c1c21;background:#0c0c0f;border-radius:16px;padding:16px;
   transition:border-color .2s,background .2s;
 }
-
 .label{font-size:11px;color:#5a5a63;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
 
 /* ============ 登录 ============ */
@@ -91,6 +117,12 @@ select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-g
 .msg.ok{color:#5cff9d;}
 
 /* ============ 主页 ============ */
+.home-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px 10px;flex-shrink:0;
+}
+.home-head .who{font-size:13px;color:#8a8a94;letter-spacing:.05em;}
+.home-head .who b{color:#fff;font-weight:600;}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .home-tile{
   border:1px solid #1c1c21;background:#0c0c0f;border-radius:16px;
@@ -102,13 +134,6 @@ select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-g
 .home-tile .d{font-size:11px;color:#5a5a63;letter-spacing:.05em;}
 .home-tile .num{font-size:22px;font-weight:700;letter-spacing:.02em;}
 .home-tile.wide{grid-column:span 2;}
-
-.home-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 18px 12px;
-}
-.home-head .who{font-size:13px;color:#8a8a94;letter-spacing:.05em;}
-.home-head .who b{color:#fff;font-weight:600;}
 
 /* ============ 曲库 ============ */
 .diff-tabs{display:flex;gap:7px;overflow-x:auto;padding:10px 18px 4px;flex-shrink:0;}
@@ -144,30 +169,34 @@ select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-g
 .rankchip.A{color:#9a9aa5;border-color:#35353f;}
 
 /* ============ 游戏 ============ */
-#scr-game{padding:0;background:#08080a;}
-#gameCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;}
+#scr-game{padding:0;}
+#gameCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  touch-action:none;display:block;border-radius:var(--screen-radius);
+}
 .game-hud{
   position:absolute;top:0;left:0;right:0;
-  padding:calc(env(safe-area-inset-top) + 12px) 18px 0;
+  padding:calc(var(--safe-top) + 8px) calc(env(safe-area-inset-right,0px) + 20px) 0 calc(env(safe-area-inset-left,0px) + 20px);
   pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;
   font-variant-numeric:tabular-nums;
 }
-.game-hud .l{font-size:11px;color:#666;letter-spacing:.14em;}
+.game-hud .l{font-size:11px;color:#666;letter-spacing:.14em;max-width:38%;}
 .game-hud .score{font-size:20px;font-weight:700;letter-spacing:.02em;}
-.game-hud .c{text-align:center;}
+.game-hud .c{text-align:center;position:relative;z-index:2;}
 .game-hud .combo{font-size:26px;font-weight:800;letter-spacing:.04em;line-height:1;}
 .game-hud .r{text-align:right;font-size:11px;color:#666;letter-spacing:.12em;line-height:1.7;}
-.progress-line{position:absolute;top:0;left:0;height:2px;background:#fff;width:0;transition:width .1s linear;}
+.progress-line{position:absolute;top:0;left:0;height:2px;background:#fff;width:0;transition:width .1s linear;z-index:5;}
 .game-pause{
-  position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);
-  width:40px;height:40px;border-radius:12px;border:1px solid #26262c;
-  background:rgba(16,16,19,.85);color:#fff;font-size:12px;
+  position:absolute;right:calc(env(safe-area-inset-right,0px) + 18px);
+  bottom:calc(var(--safe-bottom) + 18px);
+  width:42px;height:42px;border-radius:13px;border:1px solid #26262c;
+  background:rgba(16,16,19,.85);color:#fff;font-size:13px;
   display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
 }
 
 /* ============ 结算 ============ */
-#scr-result .content{display:flex;flex-direction:column;gap:16px;padding-bottom:120px;}
-.result-hero{text-align:center;padding:26px 0 10px;animation:popIn .5s cubic-bezier(.22,1.4,.36,1);}
+#scr-result .content{display:flex;flex-direction:column;gap:16px;padding-bottom:110px;}
+.result-hero{text-align:center;padding:22px 0 8px;animation:popIn .5s cubic-bezier(.22,1.4,.36,1);}
 @keyframes popIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
 .result-rank{
   font-size:76px;font-weight:800;letter-spacing:.06em;line-height:1;
@@ -213,25 +242,34 @@ select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-g
 .shop-card:active{transform:scale(.98);}
 .shop-card.owned{border-color:#3a3a44;}
 .shop-card.equipped{border-color:#fff;}
-.shop-art{width:100%;aspect-ratio:5/6;display:block;background:#101013;}
-.shop-art svg{width:100%;height:100%;display:block;}
+.shop-art{
+  width:100%;aspect-ratio:3/4;display:block;background:#111115;
+  position:relative;overflow:hidden;
+}
+.shop-art img,.shop-art svg{width:100%;height:100%;object-fit:cover;display:block;}
 .shop-info{padding:11px 12px 13px;}
 .shop-info .nm{font-size:13px;font-weight:600;letter-spacing:.05em;}
 .shop-info .pr{font-size:11px;color:#7a7a84;margin-top:5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;}
 .shop-info .st{font-size:10px;color:#4a4a54;margin-top:4px;letter-spacing:.04em;line-height:1.5;}
 .equip-badge{
   position:absolute;top:9px;right:9px;font-size:9px;letter-spacing:.1em;
-  background:#fff;color:#000;padding:3px 7px;border-radius:6px;font-weight:700;
+  background:#fff;color:#000;padding:3px 7px;border-radius:6px;font-weight:700;z-index:3;
+}
+.art-upload-btn{
+  position:absolute;bottom:8px;right:8px;z-index:3;
+  background:rgba(8,8,10,.82);border:1px solid #33333c;color:#ddd;
+  font-size:10px;padding:5px 8px;border-radius:7px;letter-spacing:.05em;
+  backdrop-filter:blur(6px);
 }
 
 /* ============ 个人主页 ============ */
 .radar-wrap{display:flex;justify-content:center;padding:10px 0 4px;}
 .profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
 .avatar{
-  width:58px;height:58px;border-radius:16px;border:1px solid #26262c;
+  width:64px;height:64px;border-radius:16px;border:1px solid #26262c;
   background:#0e0e11;overflow:hidden;flex-shrink:0;
 }
-.avatar svg{width:100%;height:100%;display:block;}
+.avatar img,.avatar svg{width:100%;height:100%;object-fit:cover;display:block;}
 .profile-head .pn{font-size:18px;font-weight:600;letter-spacing:.04em;}
 .profile-head .pu{font-size:11px;color:#55555f;letter-spacing:.1em;margin-top:4px;}
 
@@ -251,8 +289,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-g
 .stage-row .si .m{font-size:10px;color:#4a4a54;letter-spacing:.07em;margin-top:3px;}
 .stage-row .act{flex-shrink:0;display:flex;gap:7px;}
 
-/* ============ 设置 ============ */
-.set-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #151519;}
+/* ============ 设置 & 实时预览 ============ */
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #151519;gap:10px;}
 .set-row:last-child{border-bottom:none;}
 .set-row .sl{font-size:13px;letter-spacing:.04em;}
 .set-row .sd{font-size:10px;color:#4a4a54;letter-spacing:.05em;margin-top:3px;}
@@ -262,13 +300,18 @@ input[type=range]{
   -webkit-appearance:none;width:130px;height:2px;background:#2a2a32;border-radius:2px;outline:none;padding:0;
 }
 input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;
   box-shadow:0 0 0 1px #08080a;cursor:pointer;
 }
+.preview-box{
+  width:100%;height:210px;border-radius:14px;border:1px solid #1c1c22;
+  background:#070709;overflow:hidden;position:relative;margin-top:4px;
+}
+.preview-box canvas{width:100%;height:100%;display:block;}
 
 /* ============ 弹窗 ============ */
 .modal-mask{
-  position:fixed;inset:0;background:rgba(4,4,6,.82);backdrop-filter:blur(10px);
+  position:fixed;inset:0;background:rgba(4,4,6,.84);backdrop-filter:blur(10px);
   display:flex;align-items:center;justify-content:center;padding:28px;z-index:200;
   opacity:0;pointer-events:none;transition:opacity .25s;
 }
@@ -284,13 +327,12 @@ input[type=range]::-webkit-slider-thumb{
 
 /* ============ 提示 ============ */
 .toast{
-  position:fixed;bottom:calc(env(safe-area-inset-bottom) + 28px);left:50%;
+  position:fixed;bottom:calc(var(--safe-bottom) + 24px);left:50%;
   transform:translateX(-50%) translateY(24px);background:#fff;color:#000;
   padding:11px 22px;border-radius:24px;font-size:13px;font-weight:500;letter-spacing:.05em;
   opacity:0;pointer-events:none;transition:.3s cubic-bezier(.22,1,.36,1);z-index:300;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
 .empty{text-align:center;padding:48px 0;color:#3a3a42;font-size:13px;letter-spacing:.1em;}
 </style>
 </head>
@@ -302,7 +344,7 @@ input[type=range]::-webkit-slider-thumb{
     <div class="content">
       <div class="brand">
         <div class="logo">RHYTHM</div>
-        <div class="tag">4K FALLING · iOS</div>
+        <div class="tag">4K FALLING · v2.0</div>
       </div>
       <div class="tabs">
         <div class="tab active" data-mode="login">登 录</div>
@@ -335,7 +377,7 @@ input[type=range]::-webkit-slider-thumb{
       <div class="home-grid">
         <div class="home-tile wide" data-go="songs">
           <div class="t">曲 库</div>
-          <div class="d">105 首曲目 · 1-15 级难度</div>
+          <div class="d">105 首曲目 · 1-15 级难度 · 纯点击谱面</div>
         </div>
         <div class="home-tile" data-go="stages">
           <div class="t">闯 关</div>
@@ -347,7 +389,7 @@ input[type=range]::-webkit-slider-thumb{
         </div>
         <div class="home-tile" data-go="shop">
           <div class="t">商 城</div>
-          <div class="d">角色 · 道具 · 立绘</div>
+          <div class="d">四位角色 · 立绘与道具</div>
         </div>
         <div class="home-tile" data-go="profile">
           <div class="t">个人主页</div>
@@ -355,7 +397,7 @@ input[type=range]::-webkit-slider-thumb{
         </div>
         <div class="home-tile wide" data-go="settings">
           <div class="t">设 置</div>
-          <div class="d">流速 · 延迟 · 打击音效 · 轨道可视化</div>
+          <div class="d">流速 · 延迟 · 打击音效 · 底板实时可视化</div>
         </div>
       </div>
       <div style="margin-top:18px;display:flex;gap:10px;">
@@ -388,7 +430,7 @@ input[type=range]::-webkit-slider-thumb{
     <div class="progress-line" id="progress-line"></div>
     <div class="game-hud">
       <div class="l">
-        <div id="hud-title" style="font-size:11px;color:#666;letter-spacing:.12em;"></div>
+        <div id="hud-title" style="font-size:11px;color:#666;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
         <div class="score" id="hud-score" style="margin-top:4px;">0</div>
       </div>
       <div class="c">
@@ -427,10 +469,11 @@ input[type=range]::-webkit-slider-thumb{
     <div class="content">
       <div class="shop-grid" id="shop-grid"></div>
       <div class="card" style="margin-top:16px;">
-        <div class="label">角色说明</div>
+        <div class="label">角色与立绘说明</div>
         <p style="font-size:12px;color:#7a7a84;line-height:1.9;margin:0;letter-spacing:.02em;">
-          角色影响「大完美」判定窗口（基础 ±25ms，最高 ±60ms）与道具数量。<br>
-          道具会在判定为 GREAT 或 MISS 时自动消耗一枚，将该判定提升为「小完美」。
+          角色影响「大完美」判定窗口（基础 ±25ms，上限 ±60ms）与道具数量。<br>
+          GREAT 或 MISS 判定时自动消耗 1 枚道具，提升为「小完美」。<br>
+          点击立绘右下角「换图」可直接从相册选择对应四张立绘并永久保存。
         </p>
       </div>
     </div>
@@ -505,7 +548,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 1600);
+  el._t = setTimeout(() => el.classList.remove('show'), 1800);
 }
 function modal(title, text, actions) {
   $('#modal-title').textContent = title;
@@ -523,19 +566,26 @@ function modal(title, text, actions) {
   $('#modal-mask').classList.add('show');
 }
 function closeModal() { $('#modal-mask').classList.remove('show'); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
 
 /* ============================================================
    数据存储
    ============================================================ */
-const STORE_KEY = 'rhythm4k_db_v1';
-let DB = { accounts: {}, session: null };
+const STORE_KEY = 'rhythm4k_db_v2';
+let DB = { accounts: {}, assets: {}, session: null };
 
 function loadDB() {
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem('rhythm4k_db_v1');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.accounts) DB = parsed;
+      if (parsed && parsed.accounts) {
+        DB.accounts = parsed.accounts;
+        DB.session = parsed.session || null;
+        DB.assets = parsed.assets || {};
+      }
     }
   } catch (e) { console.warn('load fail', e); }
 }
@@ -545,63 +595,120 @@ function saveDB() {
 function curAcc() {
   return DB.session ? DB.accounts[DB.session] : null;
 }
-function ensureSave() {
-  saveDB();
-}
+function ensureSave() { saveDB(); }
 
 /* ============================================================
-   角色数据（2D 动漫风格立绘）
+   角色数据（对应上传的四张立绘 + 空角色）
    ============================================================ */
 const CHARACTERS = [
-  { id: 'c0', name: '无', price: 0, bonus: 0, items: 0,
-    hair: '#3a3a44', skin: '#f5e2d4', eye: '#8a8a94', cloth: '#1a1a20', cloth2: '#2a2a32',
-    bg1: '#1b1b22', bg2: '#08080a', desc: '未装备角色' },
-  { id: 'c1', name: '霜月', price: 800, bonus: 5, items: 1,
-    hair: '#d8e6ff', skin: '#ffe9dd', eye: '#6fa8ff', cloth: '#2a3a55', cloth2: '#4a6a95',
-    bg1: '#2b3a52', bg2: '#0a0d14', desc: '大完美 +5ms · 道具 1' },
-  { id: 'c2', name: '流影', price: 1600, bonus: 12, items: 2,
-    hair: '#2b2b3a', skin: '#ffe4d2', eye: '#b06bff', cloth: '#1a1a22', cloth2: '#3a2a5a',
-    bg1: '#261a3a', bg2: '#0a0710', desc: '大完美 +12ms · 道具 2' },
-  { id: 'c3', name: '夜空', price: 3000, bonus: 22, items: 3,
-    hair: '#3a2a4a', skin: '#ffe0cc', eye: '#ffcf5c', cloth: '#241a33', cloth2: '#4a2a5a',
-    bg1: '#2a1a3a', bg2: '#0b0610', desc: '大完美 +22ms · 道具 3' },
-  { id: 'c4', name: '绯焰', price: 5000, bonus: 35, items: 5,
-    hair: '#e04a3a', skin: '#ffe4d0', eye: '#ff9a3c', cloth: '#3a1512', cloth2: '#6a2018',
-    bg1: '#3a1512', bg2: '#100604', desc: '大完美 +35ms · 道具 5' },
+  {
+    id: 'c0', name: '无', price: 0, bonus: 0, items: 0,
+    imgFile: '', hair: '#3a3a44', skin: '#f5e2d4', eye: '#8a8a94', cloth: '#1a1a20', cloth2: '#2a2a32',
+    bg1: '#1b1b22', bg2: '#08080a', desc: '未装备角色 · 大完美 ±25ms',
+  },
+  {
+    id: 'c1', name: '绯樱', price: 800, bonus: 10, items: 1,
+    imgFile: 'char1.jpg', hair: '#f7b8cc', skin: '#ffe6dc', eye: '#8f5bff', cloth: '#1c1c22', cloth2: '#f2f2f5',
+    bg1: '#f4d6e0', bg2: '#d5c5e8', desc: '粉发黑裙持镰少女 · 大完美 +10ms · 道具 1',
+  },
+  {
+    id: 'c2', name: '苍刃', price: 1600, bonus: 20, items: 2,
+    imgFile: 'char2.jpg', hair: '#f2f4f8', skin: '#fde6d8', eye: '#f0c040', cloth: '#f2f4f8', cloth2: '#18181f',
+    bg1: '#e4e7ec', bg2: '#b8c0cc', desc: '白发机能少年 · 大完美 +20ms · 道具 2',
+  },
+  {
+    id: 'c3', name: '星咒', price: 3000, bonus: 25, items: 3,
+    imgFile: 'char3.jpg', hair: '#8b4a2b', skin: '#ffe6da', eye: '#4cd964', cloth: '#1e2d55', cloth2: '#d4af37',
+    bg1: '#cdd3df', bg2: '#8f9cb5', desc: '棕发魔导少女 · 大完美 +25ms · 道具 3',
+  },
+  {
+    id: 'c4', name: '霜誓', price: 5000, bonus: 35, items: 5,
+    imgFile: 'char4.jpg', hair: '#e6e9f0', skin: '#ffe8de', eye: '#3da5ff', cloth: '#f5f7fa', cloth2: '#7ec2f0',
+    bg1: '#dfe8f2', bg2: '#9bb8d6', desc: '白发蓝甲骑士少女 · 大完美 +35ms(封顶60ms) · 道具 5',
+  },
 ];
 const CHAR_MAP = {};
 CHARACTERS.forEach(c => CHAR_MAP[c.id] = c);
 
-function charArt(c) {
+/* 生成 SVG 备用立绘 */
+function charSvgFallback(c) {
   const gid = 'grad_' + c.id;
-  return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${c.bg1}"/>
       <stop offset="100%" stop-color="${c.bg2}"/>
     </linearGradient>
   </defs>
-  <rect width="200" height="240" fill="url(#${gid})"/>
-  <ellipse cx="100" cy="118" rx="62" ry="78" fill="${c.hair}" opacity=".95"/>
-  <path d="M38 240 C44 194 68 172 100 167 C132 172 156 194 162 240 Z" fill="${c.cloth}"/>
-  <path d="M86 168 C92 186 108 186 114 168 L100 180 Z" fill="${c.cloth2}"/>
-  <rect x="90" y="142" width="20" height="28" rx="9" fill="${c.skin}"/>
-  <ellipse cx="100" cy="110" rx="41" ry="47" fill="${c.skin}"/>
-  <ellipse cx="100" cy="150" rx="30" ry="14" fill="${c.skin}" opacity=".6"/>
-  <ellipse cx="82" cy="106" rx="8.5" ry="11" fill="${c.eye}"/>
-  <ellipse cx="118" cy="106" rx="8.5" ry="11" fill="${c.eye}"/>
-  <circle cx="85" cy="101" r="3.2" fill="#ffffff"/>
-  <circle cx="121" cy="101" r="3.2" fill="#ffffff"/>
-  <ellipse cx="82" cy="112" rx="8.5" ry="5" fill="${c.eye}" opacity=".35"/>
-  <ellipse cx="118" cy="112" rx="8.5" ry="5" fill="${c.eye}" opacity=".35"/>
-  <path d="M95 131 Q100 136 105 131" stroke="#b9806f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M56 98 C58 46 100 40 100 40 C100 40 142 46 144 98 C132 68 118 74 100 74 C82 74 68 68 56 98 Z" fill="${c.hair}"/>
-  <path d="M72 60 C80 50 96 48 100 48 C104 48 120 50 128 60" stroke="${c.hair}" stroke-width="2" fill="none" opacity=".5"/>
+  <rect width="200" height="260" fill="url(#${gid})"/>
+  <ellipse cx="100" cy="122" rx="58" ry="74" fill="${c.hair}"/>
+  <path d="M40 260 C46 205 70 182 100 176 C130 182 154 205 160 260 Z" fill="${c.cloth}"/>
+  <path d="M86 176 C92 196 108 196 114 176 L100 190 Z" fill="${c.cloth2}"/>
+  <rect x="90" y="150" width="20" height="28" rx="9" fill="${c.skin}"/>
+  <ellipse cx="100" cy="114" rx="39" ry="45" fill="${c.skin}"/>
+  <ellipse cx="82" cy="110" rx="8" ry="10.5" fill="${c.eye}"/>
+  <ellipse cx="118" cy="110" rx="8" ry="10.5" fill="${c.eye}"/>
+  <circle cx="85" cy="105" r="3" fill="#ffffff"/>
+  <circle cx="121" cy="105" r="3" fill="#ffffff"/>
+  <path d="M56 102 C58 48 100 42 100 42 C100 42 142 48 144 102 C132 72 118 78 100 78 C82 78 68 72 56 102 Z" fill="${c.hair}"/>
   </svg>`;
 }
 
+/* 获取角色图片HTML：优先DB.assets(base64)，其次本地charX.jpg，最后SVG */
+function getCharVisual(c, isAvatar) {
+  const saved = DB.assets && DB.assets[c.id];
+  if (saved) {
+    return `<img src="${saved}" alt="${escapeHtml(c.name)}" draggable="false">`;
+  }
+  if (c.imgFile) {
+    const px = isAvatar ? 120 : 400;
+    return `<img src="${c.imgFile}" width="${px}" height="${px}" alt="${escapeHtml(c.name)}"
+      draggable="false"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div style="display:none;width:100%;height:100%;">${charSvgFallback(c)}</div>`;
+  }
+  return charSvgFallback(c);
+}
+
+/* 压缩并保存用户从相册选的自定义立绘 */
+function pickCharacterImage(charId) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 600, maxH = 800;
+        let w = img.width, h = img.height;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const cx = cv.getContext('2d');
+        cx.drawImage(img, 0, 0, w, h);
+        const dataUrl = cv.toDataURL('image/jpeg', 0.86);
+        DB.assets = DB.assets || {};
+        DB.assets[charId] = dataUrl;
+        ensureSave();
+        toast('立绘已更新并保存');
+        if (currentScreen === 'scr-shop') renderShop();
+        if (currentScreen === 'scr-profile') renderProfile();
+        if (currentScreen === 'scr-home') renderHome();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
 /* ============================================================
-   曲库生成（105 首 / 15 级 · 每级 7 首）
+   曲库生成（105 首 / 15 级 · 每级 7 首 · 时长均 > 90s）
    ============================================================ */
 const TITLES_A = ['Neon','Frost','Velvet','Echo','Prism','Cobalt','Lunar','Aether','Violet','Static',
                   'Halo','Onyx','Nova','Quartz','Zephyr','Sable','Cinder','Lumen','Nimbus','Pulse'];
@@ -613,11 +720,11 @@ const SONGS = [];
 (function buildSongs() {
   const rnd = mulberry32(20240607);
   for (let i = 0; i < 105; i++) {
-    const level = Math.floor(i / 7) + 1;          // 1..15，每级 7 首
+    const level = Math.floor(i / 7) + 1;
     const a = TITLES_A[i % 20];
     const b = TITLES_B[Math.floor(i / 20) % 20];
     const bpm = Math.round(64 + level * 7 + rnd() * 12);
-    const duration = Math.round(92 + rnd() * 38); // 92~130 秒，均 > 90s
+    const duration = Math.round(92 + rnd() * 38); // 92~130s
     SONGS.push({
       id: 's' + i, index: i,
       title: a + ' ' + b,
@@ -630,19 +737,19 @@ const SONG_MAP = {};
 SONGS.forEach(s => SONG_MAP[s.id] = s);
 
 /* ============================================================
-   谱面生成器
+   谱面生成器（v2.0：完全去除长按音符，纯点击单点谱面）
    ============================================================ */
 function generateChart(song, level) {
   const rnd = mulberry32((song.seed + level * 7919) >>> 0);
   const beat = 60000 / song.bpm;
-  const step = beat / 4;                 // 16 分音符网格
+  const step = beat / 4; // 16分网格
   const leadIn = 1800;
   const tail = 1400;
   const total = song.duration * 1000;
   const playEnd = total - tail;
 
-  const nps = 1.0 + level * 0.55;        // 每秒音符数
-  const p = clamp(nps * step / 1000, 0.05, 0.9);
+  const nps = 1.0 + level * 0.52;
+  const p = clamp(nps * step / 1000, 0.06, 0.9);
 
   const notes = [];
   let lastLane = -1;
@@ -652,30 +759,25 @@ function generateChart(song, level) {
     const t = Math.round(leadIn + i * step);
     if (rnd() < p) {
       let lane = Math.floor(rnd() * 4);
-      if (lane === lastLane && rnd() < 0.72) {
+      if (lane === lastLane && rnd() < 0.74) {
         lane = (lane + 1 + Math.floor(rnd() * 3)) % 4;
       }
       lastLane = lane;
 
-      const lnChance = 0.018 + level * 0.008;
-      if (level >= 2 && rnd() < lnChance) {
-        const lenSteps = 2 + Math.floor(rnd() * (2 + level * 0.6));
-        const endT = Math.min(t + lenSteps * step, playEnd);
-        const hold = Math.round(endT - t);
-        if (hold >= step * 1.5) {
-          notes.push({ time: t, lane, hold });
-          i += Math.max(1, Math.round(lenSteps * 0.75));
-          continue;
-        }
+      // 高难度偶尔双押配置
+      const chordChance = level >= 8 ? (level - 7) * 0.018 : 0;
+      if (rnd() < chordChance) {
+        const lane2 = (lane + 1 + Math.floor(rnd() * 3)) % 4;
+        notes.push({ time: t, lane: lane });
+        notes.push({ time: t, lane: lane2 });
+      } else {
+        notes.push({ time: t, lane });
       }
-      notes.push({ time: t, lane, hold: 0 });
     }
     i++;
   }
   return notes;
 }
-
-/* 关卡专用 16 级终极谱面 */
 function generateUltimateChart(song) {
   return generateChart(song, 16);
 }
@@ -793,12 +895,10 @@ class MusicPlayer {
       if (r() < 0.35) this.hat(t + this.beat * 0.25);
     }
 
-    // 低音
     const bassRoot = MUSIC_SCALE[Math.floor(r() * 4)] / 2;
     this.bass(t0, bassRoot);
     this.bass(t0 + this.beat * 2, bassRoot * (r() < 0.5 ? 1 : 1.5));
 
-    // 主旋律
     for (let i = 0; i < 8; i++) {
       if (r() < 0.52) {
         const t = t0 + i * this.beat / 2;
@@ -930,7 +1030,7 @@ function defaultAccount(uid, pw, pid) {
     coins: 0,
     owned: ['c0'],
     equipped: 'c0',
-    scores: {},              // key: songId:level -> {acs,rank,power,combo,maxCombo,time}
+    scores: {},
     stage: { current: 1, cleared: [], tags: [] },
     stats: {
       plays: 0, totalNotes: 0, big: 0, small: 0, great: 0, miss: 0,
@@ -938,6 +1038,17 @@ function defaultAccount(uid, pw, pid) {
     },
     power: 0,
   };
+}
+
+/* 兼容旧存档字段 */
+function upgradeAccount(a) {
+  a.settings = Object.assign({ speed: 4, offset: 0, hitSound: 'click', laneScale: 1, volume: 0.55 }, a.settings || {});
+  a.owned = a.owned || ['c0'];
+  if (!a.owned.includes('c0')) a.owned.unshift('c0');
+  if (!CHAR_MAP[a.equipped]) a.equipped = 'c0';
+  a.stage = a.stage || { current: 1, cleared: [], tags: [] };
+  a.stats = a.stats || { plays:0,totalNotes:0,big:0,small:0,great:0,miss:0,maxLevelCleared:0,totalDuration:0 };
+  return a;
 }
 
 /* ============================================================
@@ -991,15 +1102,16 @@ $('#btn-auth').onclick = () => {
     DB.session = uidv;
     saveDB();
     showAuthMsg('注册成功', true);
-    setTimeout(() => { getAC(); go('scr-home'); }, 400);
+    setTimeout(() => { getAC(); go('scr-home'); }, 350);
   } else {
     const acc = DB.accounts[uidv];
     if (!acc) return showAuthMsg('账号不存在');
     if (acc.password !== hash(pw)) return showAuthMsg('密码错误');
+    upgradeAccount(acc);
     DB.session = uidv;
     saveDB();
     showAuthMsg('登录成功', true);
-    setTimeout(() => { getAC(); go('scr-home'); }, 400);
+    setTimeout(() => { getAC(); go('scr-home'); }, 350);
   }
 };
 function showAuthMsg(t, ok) {
@@ -1007,9 +1119,11 @@ function showAuthMsg(t, ok) {
   m.textContent = t;
   m.classList.toggle('ok', !!ok);
 }
-// 自动恢复会话
+
+/* 自动恢复会话 */
 (function restoreSession() {
   loadDB();
+  for (const k in DB.accounts) upgradeAccount(DB.accounts[k]);
   if (DB.session && DB.accounts[DB.session]) {
     $('#scr-auth').classList.remove('active');
     $('#scr-home').classList.add('active');
@@ -1065,7 +1179,7 @@ function renderSongList() {
   const list = $('#song-list');
   list.innerHTML = '';
   const arr = SONGS.filter(s => s.level === songFilter);
-  arr.forEach((s, i) => {
+  arr.forEach((s) => {
     const key = s.id + ':' + s.level;
     const sc = a.scores[key];
     const row = document.createElement('div');
@@ -1085,7 +1199,7 @@ function renderSongList() {
 }
 
 /* ============================================================
-   游戏引擎
+   游戏引擎（v2.0：无长按音符 + 实时底板/音符长度缩放）
    ============================================================ */
 const PERFECT_SMALL_WIN = 90;
 const GREAT_WIN = 150;
@@ -1127,6 +1241,7 @@ function initCanvas() {
   cctx = canvas.getContext('2d', { alpha: false });
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
 }
 function resizeCanvas() {
   if (!canvas) return;
@@ -1153,9 +1268,9 @@ function startGame(song, level, mode, stageNum) {
   G.stageNum = stageNum;
   G.speed = clamp(a.settings.speed, 0.5, 10);
   G.offset = a.settings.offset || 0;
-  G.laneScale = a.settings.laneScale || 1;
+  G.laneScale = clamp(a.settings.laneScale || 1, 0.6, 1.6);
   G.hitSound = a.settings.hitSound || 'click';
-  G.perfectWin = 25 + ch.bonus;             // 最大 60
+  G.perfectWin = Math.min(60, 25 + ch.bonus); // 严格限制不超过 ±60ms
   G.items = ch.items;
   G.itemUsed = 0;
   G.pressed = [false, false, false, false];
@@ -1165,17 +1280,18 @@ function startGame(song, level, mode, stageNum) {
   G.floaters = [];
 
   G.chart = level === 16 ? generateUltimateChart(song) : generateChart(song, level);
+  // 保证同一时刻时间有序
+  G.chart.sort((x, y) => x.time - y.time);
   G.state = G.chart.map(n => ({
-    time: n.time, lane: n.lane, hold: n.hold,
+    time: n.time, lane: n.lane,
     judged: false, registered: false, result: null,
-    holding: false, holdEnd: 0,
   }));
   G.total = G.state.length;
   G.endTime = song.duration * 1000;
 
   $('#hud-title').textContent = song.title;
   $('#hud-lv').textContent = 'LV.' + level;
-  $('#hud-score').textContent = '0';
+  $('#hud-score').textContent = '0%';
   $('#hud-combo').textContent = '';
   $('#progress-line').style.width = '0%';
 
@@ -1204,7 +1320,6 @@ function gameLoop() {
   updateGame();
   renderGame();
 
-  // HUD
   const pct = clamp(t / G.endTime * 100, 0, 100);
   $('#progress-line').style.width = pct + '%';
   const remain = Math.max(0, Math.ceil((G.endTime - t) / 1000));
@@ -1220,6 +1335,7 @@ function registerResult(n, res) {
   if (n.registered) return;
   n.registered = true;
 
+  // 道具抵消 GREAT 或 MISS 判定
   if ((res === 'great' || res === 'miss') && G.items > 0) {
     G.items--;
     G.itemUsed++;
@@ -1253,8 +1369,6 @@ function updateHud() {
 
 function updateGame() {
   const jt = G.judgeTime;
-
-  // 漏判
   for (let i = 0; i < G.state.length; i++) {
     const n = G.state[i];
     if (n.judged) continue;
@@ -1263,15 +1377,6 @@ function updateGame() {
       n.result = 'miss';
       registerResult(n, 'miss');
     } else break;
-  }
-
-  // 长按音符结束
-  for (let i = 0; i < G.state.length; i++) {
-    const n = G.state[i];
-    if (n.holding && G.time >= n.holdEnd) {
-      n.holding = false;
-      registerResult(n, n.result || 'miss');
-    }
   }
 }
 
@@ -1298,49 +1403,40 @@ function pressLane(lane) {
 
     n.judged = true;
     n.result = res;
-
-    if (n.hold > 0) {
-      n.holding = true;
-      n.holdEnd = n.time + n.hold;
-    } else {
-      registerResult(n, res);
-    }
+    registerResult(n, res);
   }
 }
 
 function releaseLane(lane) {
   G.pressed[lane] = false;
-  if (!G.running) return;
-  for (let i = 0; i < G.state.length; i++) {
-    const n = G.state[i];
-    if (n.holding && n.lane === lane) {
-      if (G.time < n.holdEnd - 60) n.result = 'miss';
-      n.holding = false;
-      registerResult(n, n.result || 'miss');
-      break;
-    }
-  }
 }
 
-/* ---------- 渲染 ---------- */
+/* ---------- 渲染（纯点击音符，音符纵向长度受底板缩放实时影响） ---------- */
 function renderGame() {
   const W = CW, H = CH;
   cctx.fillStyle = '#08080a';
   cctx.fillRect(0, 0, W, H);
 
-  const laneAreaW = Math.min(W * 0.92, 460 * G.laneScale);
+  const safeTop = 58;
+  const safeBot = 34;
+
+  // 谱面底板宽高随 laneScale 实时缩放
+  const laneAreaW = Math.min(W * 0.90, 430 * G.laneScale);
   const laneW = laneAreaW / 4;
   const x0 = (W - laneAreaW) / 2;
-  const trackH = H * 0.76;
-  const hitY = H * 0.82;
+  const trackH = (H - safeTop - safeBot) * 0.74 * clamp(0.88 + (G.laneScale - 1) * 0.12, 0.82, 1.02);
+  const hitY = H - safeBot - H * 0.10;
 
-  // 轨道背景
+  // 轨道底板背景
+  cctx.fillStyle = '#0a0a0d';
+  cctx.fillRect(x0, 0, laneAreaW, H);
   for (let i = 0; i < 4; i++) {
-    cctx.fillStyle = (i % 2 === 0) ? '#0b0b0e' : '#0d0d11';
+    cctx.fillStyle = (i % 2 === 0) ? '#0c0c10' : '#101015';
     cctx.fillRect(x0 + i * laneW, 0, laneW, H);
   }
-  // 分隔线
-  cctx.strokeStyle = '#17171c';
+
+  // 轨道纵向分隔线
+  cctx.strokeStyle = '#1d1d24';
   cctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
     cctx.beginPath();
@@ -1357,61 +1453,51 @@ function renderGame() {
   cctx.lineTo(x0 + laneAreaW, hitY);
   cctx.stroke();
 
-  // 判定光晕
+  // 按下光效
   for (let i = 0; i < 4; i++) {
     if (G.pressed[i]) {
-      const grd = cctx.createLinearGradient(0, hitY - 40, 0, hitY + 20);
+      const grd = cctx.createLinearGradient(0, hitY - 48, 0, hitY + 16);
       grd.addColorStop(0, 'rgba(255,255,255,0)');
-      grd.addColorStop(1, 'rgba(255,255,255,0.18)');
+      grd.addColorStop(1, 'rgba(255,255,255,0.20)');
       cctx.fillStyle = grd;
-      cctx.fillRect(x0 + i * laneW, hitY - 40, laneW, 60);
+      cctx.fillRect(x0 + i * laneW, hitY - 48, laneW, 64);
     }
   }
 
   const fallTime = 2000 / G.speed;
   const pxPerMs = trackH / fallTime;
-  const nw = laneW * 0.8;
+  const nw = laneW * 0.78;
   const pad = (laneW - nw) / 2;
-  const headH = 14;
+  // 音符纵向长短随底板可视化系数实时变化
+  const noteH = 16 * clamp(0.75 + (G.laneScale - 0.6) * 0.45, 0.75, 1.45);
 
   for (let i = 0; i < G.state.length; i++) {
     const n = G.state[i];
     if (n.registered) continue;
 
     const y = hitY - (n.time - G.time) * pxPerMs;
-    if (y < -H && n.hold === 0) continue;
-    if (y > H + 200) continue;
+    if (y < -40 || y > H + 60) continue;
 
     const nx = x0 + n.lane * laneW + pad;
 
-    // 长条
-    if (n.hold > 0) {
-      const hlen = n.hold * pxPerMs * G.laneScale;
-      const tailY = y + hlen;
+    cctx.fillStyle = n.judged ? 'rgba(255,255,255,0.28)' : '#ffffff';
+    roundRect(cctx, nx, y - noteH / 2, nw, noteH, 5);
+    cctx.fill();
 
-      cctx.fillStyle = n.holding ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.16)';
-      cctx.fillRect(nx, Math.max(y, -40), nw, Math.max(0, tailY - Math.max(y, -40)));
-
-      // 尾部
-      cctx.fillStyle = n.judged ? 'rgba(255,255,255,0.3)' : '#cfcfd8';
-      cctx.fillRect(nx, tailY - 6, nw, 8);
-    }
-
-    // 头部
-    if (y > -60 && y < H + 40) {
-      cctx.fillStyle = n.judged ? 'rgba(255,255,255,0.3)' : '#ffffff';
-      roundRect(cctx, nx, y - headH / 2, nw, headH, 5);
-      cctx.fill();
+    // 内部高光条
+    if (!n.judged) {
+      cctx.fillStyle = 'rgba(0,0,0,0.18)';
+      cctx.fillRect(nx + 3, y - noteH / 2 + 2, nw - 6, 2);
     }
   }
 
   // 判定飘字
   const now = G.time;
-  G.floaters = G.floaters.filter(f => now - f.t < 700);
+  G.floaters = G.floaters.filter(f => now - f.t < 680);
   for (const f of G.floaters) {
-    const age = (now - f.t) / 700;
+    const age = (now - f.t) / 680;
     const alpha = 1 - age;
-    const fy = hitY - 46 - age * 40;
+    const fy = hitY - 46 - age * 38;
     const fx = x0 + f.lane * laneW + laneW / 2;
     cctx.globalAlpha = alpha;
     cctx.fillStyle = f.res === 'miss' ? '#666' : f.res === 'great' ? '#b0b0bb' : '#ffffff';
@@ -1436,7 +1522,7 @@ function roundRect(ctx, x, y, w, h, r) {
 /* ---------- 输入 ---------- */
 function laneFromX(clientX) {
   const W = CW;
-  const laneAreaW = Math.min(W * 0.92, 460 * G.laneScale);
+  const laneAreaW = Math.min(W * 0.90, 430 * G.laneScale);
   const laneW = laneAreaW / 4;
   const x0 = (W - laneAreaW) / 2;
   const rel = clientX - x0;
@@ -1445,8 +1531,7 @@ function laneFromX(clientX) {
   return clamp(Math.floor(rel / laneW), 0, 3);
 }
 
-const pointerMap = new Map(); // pointerId -> lane
-
+const pointerMap = new Map();
 canvas.addEventListener('pointerdown', e => {
   e.preventDefault();
   const lane = laneFromX(e.clientX);
@@ -1465,7 +1550,6 @@ canvas.addEventListener('pointerup', handlePointerUp);
 canvas.addEventListener('pointercancel', handlePointerUp);
 canvas.addEventListener('pointerleave', handlePointerUp);
 
-// 键盘
 const KEYMAP = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3 };
 const keyDown = {};
 window.addEventListener('keydown', e => {
@@ -1518,7 +1602,6 @@ function finishGame() {
   const coins = coinReward(rank, G.level);
   const power = powerOf(G.level, acs);
 
-  // 存档
   a.stats.plays++;
   a.stats.totalNotes += total;
   a.stats.big += c.big;
@@ -1542,7 +1625,6 @@ function finishGame() {
     };
   }
 
-  // 闯关进度
   let stageCleared = false;
   if (G.mode === 'stage' && G.stageNum > 0) {
     if (acs >= 60) {
@@ -1553,7 +1635,6 @@ function finishGame() {
       if (a.stage.current < G.stageNum + 1 && G.stageNum < 100) {
         a.stage.current = G.stageNum + 1;
       }
-      // 奖励关标签
       if (isRewardStage(G.stageNum)) {
         const tag = stageTagName(G.stageNum);
         if (!a.stage.tags.includes(tag)) {
@@ -1730,18 +1811,15 @@ function renderRank() {
         ${r.tags.length ? `<div class="tagline">${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
       </div>
       <div class="val">
-        <div class="a">${isPower ? fmt(r.val, 2) : fmt(r.val, 2) + (rankTab === 'acs' ? '%' : '')}</div>
+        <div class="a">${fmt(r.val, 2)}${rankTab === 'acs' ? '%' : ''}</div>
       </div>
     `;
     list.appendChild(div);
   });
 }
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
 
 /* ============================================================
-   商城
+   商城（四张角色立绘）
    ============================================================ */
 function renderShop() {
   const a = curAcc();
@@ -1756,14 +1834,18 @@ function renderShop() {
     card.className = 'shop-card' + (owned ? ' owned' : '') + (equipped ? ' equipped' : '');
     card.innerHTML = `
       ${equipped ? '<div class="equip-badge">使用中</div>' : ''}
-      <div class="shop-art">${charArt(c)}</div>
+      <div class="shop-art">
+        ${getCharVisual(c, false)}
+        <button class="art-upload-btn" data-upload="${c.id}">换图</button>
+      </div>
       <div class="shop-info">
         <div class="nm">${c.name}</div>
         <div class="pr">${owned ? '已拥有' : c.price + ' 璀璨币'}</div>
         <div class="st">${c.desc}</div>
       </div>
     `;
-    card.onclick = () => {
+    card.onclick = (e) => {
+      if (e.target && e.target.dataset && e.target.dataset.upload) return;
       if (owned) {
         if (equipped) return toast('该角色已在使用中');
         a.equipped = c.id;
@@ -1787,6 +1869,13 @@ function renderShop() {
     };
     grid.appendChild(card);
   });
+
+  $$('[data-upload]', grid).forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      pickCharacterImage(btn.dataset.upload);
+    };
+  });
 }
 
 /* ============================================================
@@ -1794,29 +1883,19 @@ function renderShop() {
    ============================================================ */
 function computeRadar(a) {
   const s = a.stats;
-  const plays = Math.max(1, s.plays);
-
-  // 准确度
   const totalNotes = Math.max(1, s.totalNotes);
   const accScore = (s.big * 1.0 + s.small * 0.98 + s.great * 0.6) / totalNotes * 100;
-
-  // 速度：最高通关难度
   const speedScore = clamp(s.maxLevelCleared / 16 * 100, 0, 100);
 
-  // 稳定度：最大连击占比
-  let maxComboRatio = 0;
-  let cnt = 0;
+  let maxComboRatio = 0, cnt = 0;
   for (const k in a.scores) {
     const sc = a.scores[k];
     maxComboRatio += sc.maxCombo / Math.max(1, sc.combo + 1);
     cnt++;
   }
   const stableScore = cnt > 0 ? clamp(maxComboRatio / cnt * 100, 0, 100) : 0;
-
-  // 耐力：累计时长
   const staminaScore = clamp(s.totalDuration / 1800 * 100, 0, 100);
 
-  // 技巧：高难度通关数
   let hardClears = 0;
   for (const k in a.scores) {
     const lv = parseInt(k.split(':')[1], 10);
@@ -1881,12 +1960,11 @@ function renderProfile() {
   const radar = computeRadar(a);
   const ch = CHAR_MAP[a.equipped];
   const body = $('#profile-body');
-
   const playedCount = Object.keys(a.scores).length;
 
   body.innerHTML = `
     <div class="profile-head">
-      <div class="avatar">${charArt(ch)}</div>
+      <div class="avatar">${getCharVisual(ch, true)}</div>
       <div>
         <div class="pn">${escapeHtml(a.playerId)}</div>
         <div class="pu">UID ${a.uid} · ${DEVICE_TAG}</div>
@@ -1982,14 +2060,11 @@ function renderStages() {
     list.appendChild(row);
   }
 
-  // 绑定事件
   $$('[data-play]', list).forEach(btn => {
     btn.onclick = e => {
       e.stopPropagation();
       const st = parseInt(btn.dataset.play, 10);
-      const song = stageSong(st);
-      const lv = stageLevel(st);
-      startGame(song, lv, 'stage', st);
+      startGame(stageSong(st), stageLevel(st), 'stage', st);
     };
   });
   $$('[data-skip]', list).forEach(btn => {
@@ -2014,8 +2089,77 @@ function renderStages() {
 }
 
 /* ============================================================
-   设置
+   设置（含谱面底板大小实时可视化预览）
    ============================================================ */
+function drawStagePreview(cv, laneScale) {
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const W = cv.clientWidth || 320;
+  const H = cv.clientHeight || 210;
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  ctx.fillStyle = '#070709';
+  ctx.fillRect(0, 0, W, H);
+
+  const laneWTotal = Math.min(W * 0.90, 240 * laneScale);
+  const laneW = laneWTotal / 4;
+  const x0 = (W - laneWTotal) / 2;
+  const hitY = H - 34;
+  const noteH = 12 * clamp(0.75 + (laneScale - 0.6) * 0.45, 0.75, 1.45);
+
+  // 底板
+  ctx.fillStyle = '#0c0c10';
+  ctx.fillRect(x0, 0, laneWTotal, H);
+  for (let i = 0; i < 4; i++) {
+    ctx.fillStyle = i % 2 === 0 ? '#0c0c10' : '#111116';
+    ctx.fillRect(x0 + i * laneW, 0, laneW, H);
+  }
+
+  // 分隔线
+  ctx.strokeStyle = '#1f1f27';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x0 + i * laneW, 0);
+    ctx.lineTo(x0 + i * laneW, H);
+    ctx.stroke();
+  }
+
+  // 判定线
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x0, hitY);
+  ctx.lineTo(x0 + laneWTotal, hitY);
+  ctx.stroke();
+
+  // 模拟下落音符
+  const demo = [
+    { lane: 0, y: hitY - 78 },
+    { lane: 1, y: hitY - 128 },
+    { lane: 2, y: hitY - 44 },
+    { lane: 3, y: hitY - 102 },
+    { lane: 0, y: hitY - 165 },
+  ];
+  const nw = laneW * 0.78;
+  const pad = (laneW - nw) / 2;
+
+  demo.forEach(d => {
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, x0 + d.lane * laneW + pad, d.y - noteH / 2, nw, noteH, 4);
+    ctx.fill();
+  });
+
+  // 标注文字
+  ctx.fillStyle = '#666';
+  ctx.font = '11px -apple-system,sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('底板宽度 ' + fmt(laneWTotal, 0) + 'px · 音符长 ' + fmt(noteH, 1) + 'px', 12, 20);
+}
+
 function renderSettings() {
   const a = curAcc();
   const s = a.settings;
@@ -2023,6 +2167,22 @@ function renderSettings() {
 
   body.innerHTML = `
     <div class="card">
+      <div class="set-row">
+        <div>
+          <div class="sl">谱面底板大小（实时可视化）</div>
+          <div class="sd">0.60 - 1.60 · 同步改变轨道宽度与音符长短</div>
+        </div>
+        <div class="sr">
+          <input type="range" id="set-lane" min="0.6" max="1.6" step="0.05" value="${s.laneScale}">
+          <div class="val" id="val-lane">${fmt(s.laneScale, 2)}</div>
+        </div>
+      </div>
+      <div class="preview-box">
+        <canvas id="stage-preview"></canvas>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
       <div class="set-row">
         <div>
           <div class="sl">流速</div>
@@ -2047,17 +2207,6 @@ function renderSettings() {
 
       <div class="set-row">
         <div>
-          <div class="sl">轨道可视化</div>
-          <div class="sd">影响轨道宽度与音符长短</div>
-        </div>
-        <div class="sr">
-          <input type="range" id="set-lane" min="0.6" max="1.6" step="0.05" value="${s.laneScale}">
-          <div class="val" id="val-lane">${fmt(s.laneScale, 2)}</div>
-        </div>
-      </div>
-
-      <div class="set-row">
-        <div>
           <div class="sl">音量</div>
           <div class="sd">0 - 100</div>
         </div>
@@ -2077,10 +2226,11 @@ function renderSettings() {
     </div>
 
     <div class="card" style="margin-top:12px;">
-      <div class="label">显示</div>
+      <div class="label">屏幕与异形屏适配</div>
       <div style="font-size:12px;color:#8a8a94;line-height:2;letter-spacing:.03em;">
-        分辨率：${window.screen.width} × ${window.screen.height} @${Math.round(window.devicePixelRatio * 100)}%<br>
-        渲染：requestAnimationFrame · 支持 120Hz<br>
+        逻辑分辨率：${window.screen.width} × ${window.screen.height} @${Math.round(window.devicePixelRatio * 100)}%<br>
+        异形屏安全区：顶部 58pt+ / 底部 26pt+<br>
+        渲染：requestAnimationFrame · 120Hz 支持<br>
         设备：${DEVICE_TAG}
       </div>
     </div>
@@ -2094,6 +2244,17 @@ function renderSettings() {
     </div>
   `;
 
+  const preview = $('#stage-preview');
+  drawStagePreview(preview, s.laneScale);
+
+  $('#set-lane').oninput = (e) => {
+    const v = parseFloat(e.target.value);
+    a.settings.laneScale = v;
+    $('#val-lane').textContent = fmt(v, 2);
+    drawStagePreview(preview, v);
+    ensureSave();
+  };
+
   const bind = (id, key, fmtFn, suffix) => {
     const el = $('#' + id);
     const label = $('#val-' + id.split('-')[1]);
@@ -2106,7 +2267,6 @@ function renderSettings() {
   };
   bind('set-speed', 'speed', v => fmt(v, 1));
   bind('set-offset', 'offset', v => v, 'ms');
-  bind('set-lane', 'laneScale', v => fmt(v, 2));
   bind('set-vol', 'volume', v => Math.round(v * 100));
 
   $('#set-hitsound').onchange = e => {
@@ -2117,27 +2277,30 @@ function renderSettings() {
 }
 
 /* ============================================================
-   启动
+   启动与异形屏防误触
    ============================================================ */
 document.addEventListener('touchmove', e => {
   if (currentScreen === 'scr-game') e.preventDefault();
 }, { passive: false });
 
-// 防止双击缩放
 let lastTouch = 0;
 document.addEventListener('touchend', e => {
   const now = Date.now();
-  if (now - lastTouch < 300) e.preventDefault();
+  if (now - lastTouch < 280) e.preventDefault();
   lastTouch = now;
 }, { passive: false });
 
-// 页面隐藏时保存
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) ensureSave();
 });
 window.addEventListener('beforeunload', ensureSave);
+window.addEventListener('resize', () => {
+  if (currentScreen === 'scr-settings') {
+    const pv = $('#stage-preview');
+    if (pv && curAcc()) drawStagePreview(pv, curAcc().settings.laneScale);
+  }
+});
 
-// 初始化已完成：如果登录会话恢复后没有显示主页，则确保渲染
 if (currentScreen === 'scr-home') renderHome();
 </script>
 </body>
