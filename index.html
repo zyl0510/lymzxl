@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>五线谱认谱练习</title>
+<title>五线谱认谱练习 v2</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -35,9 +35,10 @@
     display: flex; background: #e5e5ea; border-radius: 12px; padding: 3px; gap: 3px;
   }
   .seg button {
-    flex: 1; border: 0; background: transparent; padding: 11px 4px;
-    border-radius: 9px; font-size: 15px; font-weight: 600; color: #1c1c1e;
+    flex: 1; border: 0; background: transparent; padding: 11px 2px;
+    border-radius: 9px; font-size: 14px; font-weight: 600; color: #1c1c1e;
     font-family: inherit; cursor: pointer; transition: all .15s;
+    white-space: nowrap;
   }
   .seg button.on { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.13); }
 
@@ -47,21 +48,27 @@
     margin-top: 12px; cursor: pointer; transition: transform .1s, opacity .1s;
   }
   .primary:active { transform: scale(.98); opacity: .85; }
-  .hint { text-align: center; color: #8e8e93; font-size: 13px; margin-top: 16px; line-height: 1.6; }
+  .hint { text-align: center; color: #8e8e93; font-size: 13px; margin-top: 16px; line-height: 1.7; }
 
   /* ---------- 答题页 ---------- */
+  #screenQuiz { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .topbar {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 14px; font-weight: 600; color: #8e8e93; padding: 0 4px;
+    font-size: 14px; font-weight: 600; color: #8e8e93; padding: 0 2px;
   }
   #scoreText { color: #007aff; }
+  #resetBtn {
+    background: #e5e5ea; border: 0; border-radius: 8px; padding: 5px 11px;
+    font-size: 13px; font-weight: 600; color: #1c1c1e; font-family: inherit; cursor: pointer;
+  }
+  #resetBtn:active { opacity: .6; }
   .progressbar {
     height: 5px; background: #e5e5ea; border-radius: 3px; margin: 10px 0 4px; overflow: hidden;
   }
   #bar { height: 100%; width: 0; background: #007aff; border-radius: 3px; transition: width .25s ease; }
 
   .card {
-    background: #fff; border-radius: 20px; padding: 16px 12px;
+    background: #fff; border-radius: 20px; padding: 14px 10px;
     box-shadow: 0 2px 14px rgba(0,0,0,.06); margin: 18px 0 14px;
   }
   #staffBox { width: 100%; }
@@ -73,8 +80,8 @@
   .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .opt {
     background: #fff; border: 2px solid #e5e5ea; border-radius: 15px;
-    padding: 18px 6px; font-size: 21px; font-weight: 700; font-family: inherit;
-    color: #1c1c1e; cursor: pointer; min-height: 62px;
+    padding: 15px 6px; font-size: 21px; font-weight: 700; font-family: inherit;
+    color: #1c1c1e; cursor: pointer; min-height: 60px;
     transition: transform .1s, background .15s, border-color .15s;
   }
   .opt:active { transform: scale(.96); }
@@ -105,6 +112,30 @@
     margin-top: 10px; cursor: pointer;
   }
   .secondary:active { opacity: .7; }
+
+  /* ---------- 重置确认浮层 ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 32px;
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  }
+  .overlay.show { display: flex; }
+  .dialog {
+    background: #fff; border-radius: 18px; padding: 22px 20px;
+    width: 100%; max-width: 300px; text-align: center;
+    animation: pop .18s ease;
+  }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .dialog-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .dialog-text { font-size: 14px; color: #8e8e93; line-height: 1.5; margin-bottom: 18px; }
+  .dialog-actions { display: flex; gap: 10px; }
+  .dialog-actions button {
+    flex: 1; border: 0; border-radius: 12px; padding: 13px; font-size: 16px;
+    font-weight: 700; font-family: inherit; cursor: pointer;
+  }
+  #cancelReset { background: #e5e5ea; color: #1c1c1e; }
+  #confirmReset { background: #ff3b30; color: #fff; }
 </style>
 </head>
 <body>
@@ -119,6 +150,7 @@
     <div class="seg" id="modeSeg">
       <button type="button" data-v="note" class="on">认音符</button>
       <button type="button" data-v="clef">认谱号</button>
+      <button type="button" data-v="value">认时值</button>
       <button type="button" data-v="combo">组合</button>
     </div>
   </div>
@@ -135,9 +167,11 @@
   <button class="primary" id="startBtn">开始练习</button>
 
   <div class="hint">
-    认音符：高音谱表上的音符 → 选出音名<br>
-    认谱号：看谱号 → 选出谱号名称<br>
-    组合：随机谱号 + 音符 → 选出音名
+    认音符：音符 → 唱名（do re mi fa sol la si）<br>
+    认谱号：谱号 → 谱号名称<br>
+    认时值：音符 / 休止符 → 名称或拍数<br>
+    组合：谱号 + 音符 → 唱名或时值<br>
+    难度越高，音域越宽、选项越多
   </div>
 </div>
 
@@ -146,6 +180,7 @@
   <div class="topbar">
     <span id="progressText">1 / 100</span>
     <span id="scoreText">正确 0</span>
+    <button type="button" id="resetBtn">重置</button>
   </div>
   <div class="progressbar"><div id="bar"></div></div>
 
@@ -167,9 +202,21 @@
   <button class="secondary" id="backBtn">返回设置</button>
 </div>
 
+<!-- ============ 重置确认 ============ -->
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <div class="dialog-title">重置关卡</div>
+    <div class="dialog-text">当前进度将清空，从第 1 题重新开始。</div>
+    <div class="dialog-actions">
+      <button type="button" id="cancelReset">取消</button>
+      <button type="button" id="confirmReset">重置</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ============================================================
-   工具函数
+   基础工具
    ============================================================ */
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[rnd(a.length)];
@@ -183,196 +230,346 @@ function shuffle(a) {
 }
 
 /* ============================================================
-   音名数据
+   音名 / 唱名
    ============================================================ */
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-const CLEF_NAME = { treble: '高音谱号', bass: '低音谱号', alto: '中音谱号' };
+const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
 
-/**
- * step: 0 = 五线谱最下面一条线
- * 高音谱号 step 0 = E4；低音谱号 step 0 = G2
- */
+/* ============================================================
+   谱号信息（Unicode 字符绘制）
+   ============================================================ */
+const CLEF_INFO = {
+  treble: { name: '高音谱号', glyph: '𝄞', y: 78, size: 58 },
+  bass:   { name: '低音谱号', glyph: '𝄢', y: 54, size: 60 },
+  alto:   { name: '中音谱号', glyph: '𝄡', y: 66, size: 56 },
+};
+
+/* ============================================================
+   音符时值
+   ============================================================ */
+const NOTE_TYPES = {
+  whole:   { name: '全音符',       beats: 4,     diff: 0 },
+  half:    { name: '二分音符',     beats: 2,     diff: 0 },
+  quarter: { name: '四分音符',     beats: 1,     diff: 0 },
+  eighth:  { name: '八分音符',     beats: 0.5,   diff: 1 },
+  '16th':  { name: '十六分音符',   beats: 0.25,  diff: 1 },
+  '32nd':  { name: '三十二分音符', beats: 0.125, diff: 2 },
+};
+
+/* ============================================================
+   休止符
+   ============================================================ */
+const RESTS = {
+  whole:   { name: '全休止符',       beats: 4,     glyph: '𝄻', diff: 0 },
+  half:    { name: '二分休止符',     beats: 2,     glyph: '𝄼', diff: 0 },
+  quarter: { name: '四分休止符',     beats: 1,     glyph: '𝄽', diff: 0 },
+  eighth:  { name: '八分休止符',     beats: 0.5,   glyph: '𝄾', diff: 1 },
+  '16th':  { name: '十六分休止符',   beats: 0.25,  glyph: '𝄿', diff: 1 },
+  '32nd':  { name: '三十二分休止符', beats: 0.125, glyph: '𝅀', diff: 2 },
+};
+
+const DIFF_LEVEL = { easy: 0, medium: 1, hard: 2 };
+
+/* 拍数显示（含附点后的分数） */
+const BEAT_LABEL = {
+  4: '4拍', 2: '2拍', 1: '1拍',
+  0.5: '1/2拍', 0.25: '1/4拍', 0.125: '1/8拍',
+  6: '6拍', 3: '3拍',
+  1.5: '3/2拍', 0.75: '3/4拍', 0.375: '3/8拍', 0.1875: '3/16拍',
+};
+const beatLabel = b => BEAT_LABEL[b] || (b + '拍');
+
+/* ============================================================
+   谱表坐标计算
+   step 0 = 最下面一条线
+   高音谱号 step 0 = E4 ；低音谱号 step 0 = G2
+   ============================================================ */
+const STAFF_BOTTOM = 90;
+const yOf = s => STAFF_BOTTOM - 6 * s;
+
 function stepToNote(clef, s) {
   const baseIdx = clef === 'treble' ? 2 : 4;
   const baseOct = clef === 'treble' ? 4 : 2;
   const tot = baseIdx + s;
   const idx = ((tot % 7) + 7) % 7;
   const oct = baseOct + Math.floor(tot / 7);
-  return { letter: LETTERS[idx], octave: oct };
+  return { idx, octave: oct, solfege: SOLFEGE[idx], letter: LETTERS[idx] };
 }
 
 /* ============================================================
-   谱号绘制路径
-   五线谱：底线 y=78，线间距 12
-   高音谱号 G 线 y=66 / 低音谱号 F 线 y=42 / 中音谱号 C 线 y=54
+   SVG 绘制
    ============================================================ */
-function spiralPath(cx, cy, r0, r1, a0, a1, steps) {
-  let d = '';
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const a = (a0 + (a1 - a0) * t) * Math.PI / 180;
-    const r = r0 + (r1 - r0) * t;
-    const x = cx + r * Math.cos(a);
-    const y = cy + r * Math.sin(a);
-    d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+function drawNote(g, note) {
+  const { s, type, dotted } = note;
+  const y = yOf(s);
+  const cx = 122;
+  const filled = type !== 'whole' && type !== 'half';
+
+  /* 加线 */
+  if (s < 0) {
+    for (let k = -2; k >= s; k -= 2) {
+      g.push(`<line x1="104" y1="${yOf(k)}" x2="140" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.3" stroke-linecap="round"/>`);
+    }
   }
-  return d;
+  if (s > 8) {
+    for (let k = 10; k <= s; k += 2) {
+      g.push(`<line x1="104" y1="${yOf(k)}" x2="140" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.3" stroke-linecap="round"/>`);
+    }
+  }
+
+  /* 符干 */
+  const stemUp = s < 4;
+  const stemX = stemUp ? cx + 7.4 : cx - 7.4;
+  const stemTop = y - 38;
+  const stemBot = y + 38;
+
+  if (type !== 'whole') {
+    g.push(`<line x1="${stemX}" y1="${y}" x2="${stemX}" y2="${stemUp ? stemTop : stemBot}" stroke="#1c1c1e" stroke-width="2.2" stroke-linecap="round"/>`);
+  }
+
+  /* 符尾 */
+  const nFlags = type === 'eighth' ? 1 : type === '16th' ? 2 : type === '32nd' ? 3 : 0;
+  for (let i = 0; i < nFlags; i++) {
+    if (stemUp) {
+      const fy = stemTop + i * 8;
+      g.push(`<path d="M ${stemX} ${fy} C ${stemX + 13} ${fy + 5}, ${stemX + 15} ${fy + 13}, ${stemX + 4} ${fy + 20}" fill="none" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round"/>`);
+    } else {
+      const fy = stemBot - i * 8;
+      g.push(`<path d="M ${stemX} ${fy} C ${stemX + 13} ${fy - 5}, ${stemX + 15} ${fy - 13}, ${stemX + 4} ${fy - 20}" fill="none" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round"/>`);
+    }
+  }
+
+  /* 符头 */
+  if (filled) {
+    g.push(`<ellipse cx="${cx}" cy="${y}" rx="7.6" ry="5.4" fill="#1c1c1e" transform="rotate(-22 ${cx} ${y})"/>`);
+  } else {
+    g.push(`<ellipse cx="${cx}" cy="${y}" rx="7.6" ry="5.4" fill="#fff" stroke="#1c1c1e" stroke-width="2.4" transform="rotate(-22 ${cx} ${y})"/>`);
+  }
+
+  /* 附点 */
+  if (dotted) {
+    g.push(`<circle cx="${cx + 16}" cy="${y}" r="2.4" fill="#1c1c1e"/>`);
+  }
 }
 
-function trebleClefPath() {
-  // 螺旋：绕 G 线（y=66）
-  let d = spiralPath(56, 66, 3, 11, 90, 630, 90);
-  // 主干 + 顶部弯钩（螺旋结束点约在 56,55）
-  d += ' C 56 44 61 34 59 23 C 57 13 44 11 42 21';
-  // 底部尾巴
-  d += ' M 56 76 C 56 86 48 93 40 91 C 34 89 34 83 38 80';
-  return d;
+function drawRest(g, rest) {
+  const r = RESTS[rest.id];
+  g.push(`<text x="122" y="64" font-size="52" text-anchor="middle" dominant-baseline="central" fill="#1c1c1e" font-family="'Bravura','Noto Music','Apple Symbols','Segoe UI Symbol',serif">${r.glyph}</text>`);
 }
 
-function bassClefPath() {
-  return 'M 46 42 C 46 30 60 24 66 34 C 74 46 66 62 52 72 C 44 78 40 82 38 84';
-}
-
-function altoClefPath() {
-  return 'M 44 24 L 44 84 M 52 24 L 52 84 M 64 44 C 52 42 52 66 64 64';
-}
-
-const TREBLE_PATH = trebleClefPath();
-const BASS_PATH = bassClefPath();
-const ALTO_PATH = altoClefPath();
-
-/* ============================================================
-   绘制五线谱 SVG
-   ============================================================ */
-const STAFF_BOTTOM = 78; // 最下面一条线的 y
-
-function staffSVG(clef, note) {
-  const yOf = s => STAFF_BOTTOM - 6 * s;
+function staffSVG(spec) {
   const g = [];
 
-  // 五条线
+  /* 五线 */
   for (let i = 0; i < 5; i++) {
     const y = STAFF_BOTTOM - 12 * i;
-    g.push(`<line x1="22" y1="${y}" x2="184" y2="${y}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
+    g.push(`<line x1="18" y1="${y}" x2="186" y2="${y}" stroke="#2c2c2e" stroke-width="1.3" stroke-linecap="round"/>`);
   }
 
-  // 谱号
-  if (clef === 'treble') {
-    g.push(`<path d="${TREBLE_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
-  } else if (clef === 'bass') {
-    g.push(`<path d="${BASS_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`);
-    g.push(`<circle cx="30" cy="36" r="3.2" fill="#1c1c1e"/>`);
-    g.push(`<circle cx="30" cy="48" r="3.2" fill="#1c1c1e"/>`);
-  } else if (clef === 'alto') {
-    g.push(`<path d="${ALTO_PATH}" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"/>`);
+  /* 谱号 */
+  if (spec.clef) {
+    const c = CLEF_INFO[spec.clef];
+    g.push(`<text x="46" y="${c.y}" font-size="${c.size}" text-anchor="middle" dominant-baseline="central" fill="#1c1c1e" font-family="'Bravura','Noto Music','Apple Symbols','Segoe UI Symbol',serif">${c.glyph}</text>`);
   }
 
-  // 音符
-  if (note) {
-    const s = note.s;
-    const y = yOf(s);
-    const x = 120;
+  /* 音符 / 休止符 */
+  if (spec.note) drawNote(g, spec.note);
+  if (spec.rest) drawRest(g, spec.rest);
 
-    // 加线
-    if (s < 0) {
-      for (let k = -2; k >= s; k -= 2) {
-        g.push(`<line x1="102" y1="${yOf(k)}" x2="138" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
-      }
-    }
-    if (s > 8) {
-      for (let k = 10; k <= s; k += 2) {
-        g.push(`<line x1="102" y1="${yOf(k)}" x2="138" y2="${yOf(k)}" stroke="#2c2c2e" stroke-width="1.4" stroke-linecap="round"/>`);
-      }
-    }
-
-    // 符干
-    if (s >= 4) {
-      g.push(`<line x1="${x - 7.4}" y1="${y}" x2="${x - 7.4}" y2="${y + 34}" stroke="#1c1c1e" stroke-width="2.2" stroke-linecap="round"/>`);
-    } else {
-      g.push(`<line x1="${x + 7.4}" y1="${y}" x2="${x + 7.4}" y2="${y - 34}" stroke="#1c1c1e" stroke-width="2.2" stroke-linecap="round"/>`);
-    }
-
-    // 符头
-    g.push(`<ellipse cx="${x}" cy="${y}" rx="7.8" ry="5.8" fill="#1c1c1e" transform="rotate(-22 ${x} ${y})"/>`);
-
-    // 临时升降号
-    if (note.accidental) {
-      const sym = note.accidental === '#' ? '♯' : '♭';
-      g.push(`<text x="99" y="${y + 9}" font-size="28" text-anchor="middle" fill="#1c1c1e">${sym}</text>`);
-    }
-  }
-
-  return `<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${g.join('')}</svg>`;
+  return `<svg viewBox="0 -15 200 175" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${g.join('')}</svg>`;
 }
 
 /* ============================================================
-   出题
+   选项生成
    ============================================================ */
-const RANGES = {
-  easy:   [0, 8],    // 五线谱内
-  medium: [-2, 10],  // ±1 条加线
-  hard:   [-3, 11],  // ±2 条加线
-};
-
 function buildOptions(answer, pool, n) {
+  const uniq = [...new Set(pool)];
   const out = [answer];
-  const rest = shuffle(pool.filter(x => x !== answer));
+  const rest = shuffle(uniq.filter(x => x !== answer));
   for (const x of rest) {
     if (out.length >= n) break;
-    if (!out.includes(x)) out.push(x);
+    out.push(x);
   }
   return shuffle(out);
 }
 
+const optCountFor = lv => (lv === 0 ? 4 : lv === 1 ? 6 : 8);
+
+/* ============================================================
+   出题
+   ============================================================ */
 function makeQuestion() {
-  const mode = S.mode;
-  const diff = S.diff;
-
-  /* ---- 认谱号 ---- */
-  if (mode === 'clef') {
-    const pool = diff === 'easy' ? ['treble', 'bass'] : ['treble', 'bass', 'alto'];
-    const clef = pick(pool);
-    return {
-      clef,
-      note: null,
-      prompt: '这是什么谱号？',
-      answer: CLEF_NAME[clef],
-      options: shuffle(pool.map(c => CLEF_NAME[c])),
-    };
+  const lv = DIFF_LEVEL[S.diff];
+  switch (S.mode) {
+    case 'clef':  return makeClefQ(lv);
+    case 'value': return makeValueQ(lv);
+    case 'combo': return makeComboQ(lv);
+    default:      return makeNoteQ(lv);
   }
+}
 
-  /* ---- 认音符 / 组合 ---- */
-  const clef = mode === 'combo' ? pick(['treble', 'bass']) : 'treble';
-  const [lo, hi] = RANGES[diff];
-  const s = lo + rnd(hi - lo + 1);
+/* ---- 认谱号 ---- */
+function makeClefQ(lv) {
+  const pool = lv === 0 ? ['treble', 'bass'] : ['treble', 'bass', 'alto'];
+  const clef = pick(pool);
+  return {
+    spec: { clef, note: null, rest: null },
+    prompt: '这是什么谱号？',
+    answer: CLEF_INFO[clef].name,
+    options: shuffle(pool.map(c => CLEF_INFO[c].name)),
+  };
+}
 
-  let acc = null;
-  if (diff === 'hard' && Math.random() < 0.22) {
-    acc = Math.random() < 0.5 ? '#' : 'b';
-  }
+/* ---- 认音符 ---- */
+function makeNoteQ(lv) {
+  const clef = 'treble';
+  const range = lv === 0 ? [0, 8] : lv === 1 ? [-2, 10] : [-3, 11];
+  const s = range[0] + rnd(range[1] - range[0] + 1);
+
+  const typeIds = Object.keys(NOTE_TYPES).filter(k => NOTE_TYPES[k].diff <= lv);
+  const type = pick(typeIds);
+  const dotted = lv >= 1 && Math.random() < 0.2;
 
   const n = stepToNote(clef, s);
-  const accChar = acc === '#' ? '♯' : acc === 'b' ? '♭' : '';
-  const answer = diff === 'easy' ? n.letter : (n.letter + accChar + n.octave);
+  const withOct = lv === 2;
+  const answer = withOct ? n.solfege + n.octave : n.solfege;
 
   let pool;
-  if (diff === 'easy') {
-    pool = LETTERS.slice();
-  } else {
+  if (withOct) {
     pool = [];
-    for (let k = Math.max(lo, s - 4); k <= Math.min(hi, s + 4); k++) {
-      if (k === s) continue;
+    for (let k = range[0]; k <= range[1]; k++) {
       const m = stepToNote(clef, k);
-      pool.push(m.letter + m.octave);
+      pool.push(m.solfege + m.octave);
     }
+    pool = [...new Set(pool)];
+  } else {
+    pool = SOLFEGE.slice();
   }
 
   return {
-    clef,
-    note: { s, accidental: acc },
+    spec: { clef, note: { s, type, dotted }, rest: null },
     prompt: '这个音符叫什么？',
     answer,
-    options: buildOptions(answer, pool, 4),
+    options: buildOptions(answer, pool, optCountFor(lv)),
+  };
+}
+
+/* ---- 认时值 ---- */
+function makeValueQ(lv) {
+  const clef = 'treble';
+  const isRest = Math.random() < 0.45;
+
+  if (isRest) {
+    const ids = Object.keys(RESTS).filter(k => RESTS[k].diff <= lv);
+    const id = pick(ids);
+    const r = RESTS[id];
+    const askName = Math.random() < 0.55;
+
+    if (askName) {
+      const pool = ids.map(k => RESTS[k].name);
+      return {
+        spec: { clef, note: null, rest: { id } },
+        prompt: '这是什么休止符？',
+        answer: r.name,
+        options: buildOptions(r.name, pool, optCountFor(lv)),
+      };
+    }
+    const pool = lv === 0 ? ['4拍', '2拍', '1拍'] : ['4拍', '2拍', '1拍', '1/2拍', '1/4拍', '1/8拍'];
+    const ans = beatLabel(r.beats);
+    return {
+      spec: { clef, note: null, rest: { id } },
+      prompt: '这个休止符休止几拍？',
+      answer: ans,
+      options: buildOptions(ans, pool, optCountFor(lv)),
+    };
+  }
+
+  /* 音符时值 */
+  const typeIds = Object.keys(NOTE_TYPES).filter(k => NOTE_TYPES[k].diff <= lv);
+  const type = pick(typeIds);
+  const t = NOTE_TYPES[type];
+  const askName = Math.random() < 0.55;
+  const dotted = !askName && lv >= 1 && Math.random() < 0.25;
+  const s = 3 + rnd(4); // 3 ~ 6
+
+  if (askName) {
+    const pool = typeIds.map(k => NOTE_TYPES[k].name);
+    return {
+      spec: { clef, note: { s, type, dotted: false }, rest: null },
+      prompt: '这是什么音符？',
+      answer: t.name,
+      options: buildOptions(t.name, pool, optCountFor(lv)),
+    };
+  }
+
+  const beats = dotted ? t.beats * 1.5 : t.beats;
+  const ans = beatLabel(beats);
+  const pool = lv === 0
+    ? ['4拍', '2拍', '1拍']
+    : ['4拍', '2拍', '1拍', '1/2拍', '1/4拍', '1/8拍', '6拍', '3拍', '3/2拍', '3/4拍', '3/8拍'];
+
+  return {
+    spec: { clef, note: { s, type, dotted }, rest: null },
+    prompt: '这个音符是几拍？',
+    answer: ans,
+    options: buildOptions(ans, pool, optCountFor(lv)),
+  };
+}
+
+/* ---- 组合 ---- */
+function makeComboQ(lv) {
+  const clef = pick(['treble', 'bass']);
+  const range = lv === 0 ? [0, 8] : lv === 1 ? [-2, 10] : [-3, 11];
+  const s = range[0] + rnd(range[1] - range[0] + 1);
+
+  const typeIds = Object.keys(NOTE_TYPES).filter(k => NOTE_TYPES[k].diff <= lv);
+  const type = pick(typeIds);
+  const t = NOTE_TYPES[type];
+
+  const askPitch = Math.random() < 0.55;
+
+  if (askPitch) {
+    const n = stepToNote(clef, s);
+    const answer = n.solfege + n.octave;
+    const pool = [];
+    for (let k = range[0]; k <= range[1]; k++) {
+      for (const c of ['treble', 'bass']) {
+        const m = stepToNote(c, k);
+        pool.push(m.solfege + m.octave);
+      }
+    }
+    return {
+      spec: { clef, note: { s, type, dotted: false }, rest: null },
+      prompt: '这个音符叫什么？',
+      answer,
+      options: buildOptions(answer, pool, optCountFor(lv)),
+    };
+  }
+
+  const askName = Math.random() < 0.5;
+  const dotted = !askName && lv >= 1 && Math.random() < 0.2;
+
+  if (askName) {
+    const pool = typeIds.map(k => NOTE_TYPES[k].name);
+    return {
+      spec: { clef, note: { s, type, dotted: false }, rest: null },
+      prompt: '这是什么音符？',
+      answer: t.name,
+      options: buildOptions(t.name, pool, optCountFor(lv)),
+    };
+  }
+
+  const beats = dotted ? t.beats * 1.5 : t.beats;
+  const ans = beatLabel(beats);
+  const pool = lv === 0
+    ? ['4拍', '2拍', '1拍']
+    : ['4拍', '2拍', '1拍', '1/2拍', '1/4拍', '1/8拍', '6拍', '3拍', '3/2拍', '3/4拍', '3/8拍'];
+
+  return {
+    spec: { clef, note: { s, type, dotted }, rest: null },
+    prompt: '这个音符是几拍？',
+    answer: ans,
+    options: buildOptions(ans, pool, optCountFor(lv)),
   };
 }
 
@@ -390,6 +587,8 @@ const S = {
   wrong: [],
 };
 
+let timer = null;
+
 /* ============================================================
    页面切换
    ============================================================ */
@@ -405,7 +604,7 @@ function showScreen(name) {
 function renderQuestion() {
   const q = S.cur;
 
-  document.getElementById('staffBox').innerHTML = staffSVG(q.clef, q.note);
+  document.getElementById('staffBox').innerHTML = staffSVG(q.spec);
   document.getElementById('prompt').textContent = q.prompt;
   document.getElementById('progressText').textContent = `${S.idx + 1} / ${S.total}`;
   document.getElementById('scoreText').textContent = `正确 ${S.correct}`;
@@ -413,10 +612,15 @@ function renderQuestion() {
 
   const box = document.getElementById('options');
   box.innerHTML = '';
+
+  const n = q.options.length;
+  const fs = n >= 8 ? '16px' : n >= 6 ? '18px' : '21px';
+
   q.options.forEach(opt => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'opt';
+    btn.style.fontSize = fs;
     btn.textContent = opt;
     btn.addEventListener('click', () => handleAnswer(opt, btn));
     box.appendChild(btn);
@@ -447,7 +651,8 @@ function handleAnswer(opt, btn) {
 
   document.getElementById('scoreText').textContent = `正确 ${S.correct}`;
 
-  setTimeout(() => {
+  timer = setTimeout(() => {
+    timer = null;
     S.idx++;
     if (S.idx >= S.total) {
       showResult();
@@ -460,9 +665,10 @@ function handleAnswer(opt, btn) {
 }
 
 /* ============================================================
-   开始 / 结束
+   开始 / 重置 / 结果
    ============================================================ */
 function startQuiz() {
+  if (timer) { clearTimeout(timer); timer = null; }
   S.idx = 0;
   S.correct = 0;
   S.wrong = [];
@@ -525,6 +731,18 @@ document.querySelectorAll('.seg').forEach(seg => {
 document.getElementById('startBtn').addEventListener('click', startQuiz);
 document.getElementById('againBtn').addEventListener('click', startQuiz);
 document.getElementById('backBtn').addEventListener('click', () => showScreen('Start'));
+
+/* 重置关卡 */
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.getElementById('overlay').classList.add('show');
+});
+document.getElementById('cancelReset').addEventListener('click', () => {
+  document.getElementById('overlay').classList.remove('show');
+});
+document.getElementById('confirmReset').addEventListener('click', () => {
+  document.getElementById('overlay').classList.remove('show');
+  startQuiz();
+});
 </script>
 </body>
 </html>
